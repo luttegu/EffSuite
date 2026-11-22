@@ -1,6 +1,7 @@
 """Regression test validating Marinelli beaker calculation against MEFFTRAN laboratory reference dataset (Sample M-001 on D2)."""
 import math
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -32,6 +33,10 @@ class MefftranValidationMarinelliTests(unittest.TestCase):
             "components": [{"formula": "C6H10O5", "weight": 1.0}],
         }
         create_material(comp_def, library=data_dir)
+        # polypropylene is a laboratory material (not an original MEFFTRAN one): use the test copy.
+        fixture = Path(__file__).parent / "data" / "materials"
+        for folder in ("Composition", "Material"):
+            shutil.copyfile(fixture / folder / "polypropylene.txt", data_dir / folder / "polypropylene.txt")
 
         # 2. Reference calibration points from D2 / M1_1000.CAL
         cal_points = [
