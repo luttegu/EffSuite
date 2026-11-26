@@ -1,5 +1,4 @@
 """Regression test validating Marinelli beaker calculation against MEFFTRAN laboratory reference dataset (Sample M-001 on D2)."""
-import math
 from pathlib import Path
 import shutil
 import tempfile
