@@ -28,6 +28,20 @@ class ClassicGuiTests(unittest.TestCase):
             self.window.cancel_event.set();deadline=time.monotonic()+15
             while self.window.thread is not None and time.monotonic()<deadline:QTest.qWait(10);time.sleep(.002)
         self.window.dirty=False;self.window.close();self.app.processEvents();self.temporary.cleanup()
+    def test_project_saved_as_eff_reopens(self):
+        from effsuite.app_cli import example_path
+        import zipfile
+        self.window.apply_project(json.loads(example_path("marinelli").read_text()))
+        target=self.root/"saved.eff"
+        with patch("effsuite.gui.QFileDialog.getSaveFileName",return_value=(str(target),"")):self.window.save_project(True)
+        self.assertTrue(zipfile.is_zipfile(target))
+        self.window.new_project();self.window.load_project_file(target)
+        self.assertEqual(self.errors,[]);self.assertEqual(self.window.current_mode(),"marinelli");self.assertEqual(self.window.project_path,target)
+        legacy=self.root/"old.json";legacy.write_text(example_path("well").read_text());before=legacy.read_bytes()
+        self.window.load_project_file(legacy)
+        with patch("effsuite.gui.QFileDialog.getSaveFileName",return_value=(str(self.root/"old.eff"),"")) as dialog:self.window.save_project()
+        dialog.assert_called_once();self.assertEqual(legacy.read_bytes(),before)
+        self.assertTrue(zipfile.is_zipfile(self.root/"old.eff"));self.assertEqual(self.window.project_path,self.root/"old.eff")
     def test_original_tab_names_and_model_field_counts(self):
         self.assertEqual([self.window.tabs.tabText(i) for i in range(self.window.tabs.count())],["Start","Detector","Standard && Sample","Efficiency","Certificate","Library"])
         from effsuite.app_cli import example_path

@@ -115,7 +115,7 @@ EffSuite_CLI.exe cylinder ^
 If a workflow is saved from the GUI (or generated programmatically as JSON), execute it directly with optional inline overrides:
 
 ```bash
-EffSuite_CLI.exe run "C:\Projects\Sample_001.effsuite.json" ^
+EffSuite_CLI.exe run "C:\Projects\Sample_001.eff" ^
   --out "C:\Calculations\Job126\Results" ^
   --output-cal "C:\Calculations\Job126\Transferred.CAL" ^
   --output-nlb "C:\Calculations\Job126\Corrected.NLB" ^
@@ -191,7 +191,7 @@ Run any command with `--help` for its full option list.
 | `--sample-diameter`| Float (mm) | Overrides the outer container diameter [mm]. |
 | `--sample-gap` | Float (mm) | Overrides the sample-to-detector positioning gap [mm]. |
 | `--out` | String (directory) | Destination directory for audit manifests, tables, and logs. Default: `<user folder>\Results\<timestamp>`, where the user folder is `C:\GENIE2K\EffSuite` when that folder exists or Genie 2000 is installed (`C:\GENIE2K` exists), otherwise `Documents\EffSuite` (`%USERPROFILE%\EffSuite` when Documents is synchronised by OneDrive); `EFFSUITE_ROOT` overrides all of these (see "User folder" in the User Guide). |
-| `--save-project` | String (path) | Saves the resolved project JSON, to repeat the run with `run`. |
+| `--save-project` | String (path) | Saves the resolved project as `.eff` (another extension is replaced by `.eff`), to repeat the run with `run`. |
 | `--workers` | Integer | Number of worker processes: `0` = automatic (number of CPUs minus 2, at least 1), `1` = serial single-process. |
 | `--plot-geometry`| Flag or file path | Generates a CAD axial cross-section diagram with all dimensions as PNG/PDF. |
 | `--verify-serial`| Flag | Cross-verifies parallel outputs against a serial reference run for audit validation. |

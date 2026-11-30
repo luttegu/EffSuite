@@ -145,7 +145,7 @@ EffSuite has a headless CLI (`EffSuite_CLI.exe` or `CLI.bat`) for batch automati
 
 ### 1. Re-running a saved GUI project
 ```cmd
-CLI.bat run "C:\MyLab\Soil_Sample_01.effsuite.json" --out "C:\MyLab\Results_01"
+CLI.bat run "C:\MyLab\Soil_Sample_01.eff" --out "C:\MyLab\Results_01"
 ```
 
 ### 2. Complete analysis (cylindrical geometry)

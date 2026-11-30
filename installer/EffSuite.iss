@@ -59,6 +59,7 @@ UninstallDisplayName={#MyAppName} {#MyAppVersion}
 CloseApplications=yes
 RestartApplications=no
 ChangesEnvironment=yes
+ChangesAssociations=yes
 
 ; --- Version Metadata Embedded in Setup.exe ---
 VersionInfoVersion={#MyAppVersion}
@@ -76,6 +77,7 @@ Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}:"; Flags: unchecked
 Name: "addtopath"; Description: "Add the EffSuite folder to the user PATH (run EffSuite_CLI.exe from any terminal)"; GroupDescription: "System Integration:"; Flags: unchecked
+Name: "associate"; Description: "Open EffSuite project files (.eff) with EffSuite"; GroupDescription: "System Integration:"
 
 [Dirs]
 Name: "{app}"
@@ -132,6 +134,14 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\{#MyApp
 ; EffSuite standard environment pointer
 Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "EFFSUITE_ROOT"; ValueData: "{app}"; Flags: uninsdeletevalue noerror; Check: UsesAppAsRoot
 
+; .eff project files. EffSuite becomes the default only when no other program
+; owns .eff; otherwise it is only added to the Open with list.
+Root: HKA; Subkey: "Software\Classes\.eff"; ValueType: string; ValueName: ""; ValueData: "EffSuite.Project"; Flags: uninsdeletevalue; Tasks: associate; Check: EffExtensionFree
+Root: HKA; Subkey: "Software\Classes\.eff\OpenWithProgids"; ValueType: string; ValueName: "EffSuite.Project"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associate
+Root: HKA; Subkey: "Software\Classes\EffSuite.Project"; ValueType: string; ValueName: ""; ValueData: "EffSuite project"; Flags: uninsdeletekey; Tasks: associate
+Root: HKA; Subkey: "Software\Classes\EffSuite.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"; Tasks: associate
+Root: HKA; Subkey: "Software\Classes\EffSuite.Project\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: associate
+
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\docs\USER_GUIDE.md"; Description: "Open the EffSuite User Guide"; Flags: postinstall shellexec skipifsilent unchecked
@@ -161,6 +171,13 @@ begin
   Result := CompareText(Copy(AddBackslash(ExpandConstant('{app}')), 1, 11), 'C:\GENIE2K\') = 0;
   if (not Result) and RegQueryStringValue(HKCU, 'Environment', 'EFFSUITE_ROOT', Existing) then
     Result := CompareText(RemoveBackslashUnlessRoot(Existing), RemoveBackslashUnlessRoot(ExpandConstant('{app}'))) = 0;
+end;
+
+function EffExtensionFree: Boolean;
+var
+  Owner: string;
+begin
+  Result := (not RegQueryStringValue(HKA, 'Software\Classes\.eff', '', Owner)) or (Owner = '') or (Owner = 'EffSuite.Project');
 end;
 
 function GetEnvRootKey: Integer;
