@@ -14,7 +14,7 @@ import sys
 from .model_io import ASSETS, COMMON_DATA, MODES, material_names, mode_name, find_model, read_model, calibration_rows, normalize_nuclides, default_material_density
 from .parallel_coincidence import CoincidenceError, _publish_new
 from .paths import get_results_dir, get_data_dir
-from .suite import VERSION, engine_folder, run_project, validate_project
+from .suite import VERSION, engine_folder, read_project_file, run_project, validate_project, write_project_file
 
 
 def default_output():
@@ -23,8 +23,8 @@ def default_output():
 
 
 def load_project(path):
-    """Read and check a project file (.json)."""
-    return validate_project(json.loads(Path(path).read_text(encoding="utf-8")))
+    """Read and check a project file (.eff or .json)."""
+    return validate_project(read_project_file(path))
 
 
 def _add_tcs_uncertainty_args(c):
@@ -75,7 +75,7 @@ def _add_common_calc_args(c):
     c.add_argument("--output-ctf", type=Path, metavar="FILE.CTF", help="Also copy the exported corrected .CTF to this file")
     c.add_argument("--plot-geometry", nargs="?", const="geometry.png", metavar="PNG_OR_PDF", help="Save the axial cross-section drawing with all dimensions (default: geometry.png in the result folder)")
     c.add_argument("--out", type=Path, metavar="DIR", help="Result folder (default: <EffSuite user folder>/Results/<timestamp>)")
-    c.add_argument("--save-project", type=Path, metavar="FILE", help="Save the resolved project JSON, to repeat the run with 'effsuite run'")
+    c.add_argument("--save-project", type=Path, metavar="FILE", help="Save the resolved project as .eff, to repeat the run with 'effsuite run'")
     c.add_argument("--workers", type=int, metavar="N", default=0, help="Worker processes: 0 = automatic, 1 = serial")
     c.add_argument("--software", choices=["genie", "gammavision"], help="Library software (default: auto-detect; .LIB = GammaVision)")
     c.add_argument("--data-dir", type=Path, metavar="DIR", help="Data directory (default: your data folder, see 'config')")
@@ -136,7 +136,7 @@ def parser():
     batch_cmd.add_argument("--data-dir", type=Path, metavar="DIR", help="Default data directory for the batch")
     batch_cmd.add_argument("--plot-geometry", action="store_true", help="Also save geometry.png with all dimensions for each sample")
 
-    run = sub.add_parser("run", help="Execute a saved GUI/CLI project JSON (with optional CLI overrides)")
+    run = sub.add_parser("run", help="Execute a saved GUI/CLI project (.eff or .json), with optional CLI overrides")
     run.add_argument("project", type=Path)
     run.add_argument("--out", type=Path)
     run.add_argument("--workers", type=int)
@@ -516,7 +516,7 @@ def interactive_cli():
     print_cli_banner()
     while True:
         print("Operations:")
-        print("  [1] Run a saved project (.json), or drop a file here")
+        print("  [1] Run a saved project (.eff / .json), or drop a file here")
         print("  [2] Run a batch (.csv / .json table)")
         print("  [3] Run a built-in validation example (cylinder / Marinelli / well)")
         print("  [4] Check dependencies and engines (doctor)")
@@ -535,17 +535,17 @@ def interactive_cli():
 
         candidate_path = Path(choice)
         if candidate_path.is_file():
-            if candidate_path.suffix.lower() == ".json":
+            if candidate_path.suffix.lower() in {".eff", ".json"}:
                 return _run_interactive_project(candidate_path)
             elif candidate_path.suffix.lower() == ".csv":
                 return _run_interactive_batch(candidate_path)
             else:
-                print(f"[ERROR] Unsupported file format '{candidate_path.suffix}'. Expected .json or .csv\n")
+                print(f"[ERROR] Unsupported file format '{candidate_path.suffix}'. Expected .eff, .json or .csv\n")
                 continue
 
         if choice == "1":
             try:
-                p_in = input("Path to the project .json file (or drop it here): ").strip().strip('"').strip("'")
+                p_in = input("Path to the project .eff or .json file (or drop it here): ").strip().strip('"').strip("'")
             except (KeyboardInterrupt, EOFError):
                 return 0
             if not p_in:
@@ -748,9 +748,7 @@ def _command_calculation(args, progress):
         mode = mode_name(args.command)
         project = _build_project_from_args(mode, args, progress=progress)
         if args.save_project:
-            with args.save_project.open("x", encoding="utf-8") as f:
-                json.dump(project, f, indent=2)
-                f.write("\n")
+            write_project_file(args.save_project, project, exclusive=True)
     out_dir = args.out or default_output()
     result = run_project(project, out_dir, progress=progress)
     _copy_direct_outputs(result, output_cal=getattr(args, "output_cal", None), output_nlb=getattr(args, "output_nlb", None), output_ctf=getattr(args, "output_ctf", None))
@@ -767,11 +765,11 @@ def main(argv=None):
     """Command-line entry point; returns the exit code (0 = success)."""
     argv = list(sys.argv[1:] if argv is None else argv)
 
-    # A single file argument (drag and drop onto EffSuite_CLI.exe) runs a .json project or a .csv batch.
+    # A single file argument (drag and drop onto EffSuite_CLI.exe) runs an .eff/.json project or a .csv batch.
     if len(argv) == 1 and not argv[0].startswith("-"):
         candidate = Path(argv[0].strip('"').strip("'"))
         if candidate.is_file():
-            if candidate.suffix.lower() == ".json":
+            if candidate.suffix.lower() in {".eff", ".json"}:
                 argv = ["run", str(candidate)]
             elif candidate.suffix.lower() == ".csv":
                 argv = ["batch", str(candidate)]

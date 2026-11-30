@@ -27,6 +27,8 @@ import sys
 import tempfile
 import threading
 import time
+import zipfile
+import zlib
 from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
@@ -38,6 +40,9 @@ from .model_io import (ASSETS, COMMON_DATA, MODES, canonical_nuclide, material_r
 from .parallel_coincidence import (CalculationCancelled, CoincidenceError, SharedInputs,
                                    _publish_new, _terminate, calculate_parallel)
 from . import tcs_uncertainty
+
+# Name of the JSON file inside a zipped (.eff) project file.
+PROJECT_MEMBER = "project.json"
 
 # Fortran programs that prepare the efficiency curves for the summing calculation, in order.
 PREP = ("mine", "energy", "total", "scatter", "buildup", "eta", "ptt", "efficiency")
@@ -720,6 +725,38 @@ def _publish_folder(work: Path, output: Path) -> None:
             time.sleep(0.08)
     shutil.copytree(work, output)
     shutil.rmtree(work, ignore_errors=True)
+
+
+def read_project_file(path) -> dict:
+    """Read a project file: zipped (.eff) or plain JSON (EffSuite 0.5.4 and older)."""
+    path = Path(path)
+    try:
+        # Detected from the content, so a renamed file still opens.
+        if zipfile.is_zipfile(path):
+            with zipfile.ZipFile(path) as archive:
+                text = archive.read(PROJECT_MEMBER).decode("utf-8")
+        else:
+            text = path.read_text(encoding="utf-8")
+        return json.loads(text)
+    except (zipfile.BadZipFile, zlib.error, KeyError, ValueError) as exc:
+        raise CoincidenceError(f"{path.name} is not a readable EffSuite project: {exc}") from exc
+
+
+def write_project_file(path, project: dict, *, exclusive=False) -> Path:
+    """Write a zipped project file and return its path, which always ends in ``.eff``.
+
+    Plain JSON projects are read only, never written. ``exclusive`` refuses to
+    overwrite an existing file.
+    """
+    path = Path(path)
+    if path.suffix.lower() != ".eff":
+        path = path.with_suffix(".eff")
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(PROJECT_MEMBER, json.dumps(project, indent=2) + "\n")
+    with path.open("xb" if exclusive else "wb") as f:
+        f.write(buffer.getvalue())
+    return path
 
 
 def run_project(project: dict, output: Path, *, cancel=None, progress=None) -> dict:

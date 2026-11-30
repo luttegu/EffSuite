@@ -205,12 +205,17 @@ Each calculation creates a new result folder:
 The folder also holds the native logs and a snapshot of the inputs used. A
 cancelled or failed calculation publishes no result folder.
 
-**Projects.** A saved project (`*.effsuite.json`) contains the detector and
-source values, the calibration, the nuclides and the u(C) inputs. It can be
-re-run without the GUI:
+**Projects.** A saved project (`*.eff`) contains the detector and
+source values, the calibration, the nuclides and the u(C) inputs. An `.eff`
+file is a ZIP archive holding one `project.json`; rename it to `.zip` to read
+the JSON. Projects saved as `.json` by EffSuite 0.5.4 and older still open, read
+only: **Save** asks for a new `.eff` file name and the `.json` file is not
+changed. The Windows installer can register
+`.eff` files to open with EffSuite (task "Open EffSuite project files"). A
+project can be re-run without the GUI:
 
 ```bat
-CLI.bat run your_project.effsuite.json --out your_new_result_folder
+CLI.bat run your_project.eff --out your_new_result_folder
 ```
 
 Genie templates and a custom data folder are stored as paths, so keep those

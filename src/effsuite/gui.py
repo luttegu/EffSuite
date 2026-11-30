@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget,
 
 from .model_io import (MODES, fields, read_model, model_bytes, calibration_rows, normalize_nuclides, default_material_density,
                        find_material_file, material_names)
-from .suite import VERSION, run_project, validate_project
+from .suite import VERSION, read_project_file, run_project, validate_project, write_project_file
 from .parallel_coincidence import CalculationCancelled, CoincidenceError
 from . import tcs_uncertainty
 from . import updater
@@ -1900,16 +1900,19 @@ class MainWindow(QMainWindow):
         self.tabs.setCurrentIndex(1)
         self.append_log(f"Loaded built-in example: {name}")
     def open_project(self, *unused):
-        """Open a saved project file (.json)."""
-        filename, _ = QFileDialog.getOpenFileName(self, "Open project", str(documents("Projects")), "EffSuite projects (*.json)")
+        """Choose a saved project file and open it."""
+        filename, _ = QFileDialog.getOpenFileName(self, "Open project", str(documents("Projects")), "EffSuite projects (*.eff *.json)")
         if filename:
-            try:
-                self.apply_project(json.loads(Path(filename).read_text()))
-                self.project_path = Path(filename)
-                self.tabs.setCurrentIndex(1)
-                self.append_log(f"Opened project: {Path(filename).name}")
-            except Exception as exc:
-                self.error(exc)
+            self.load_project_file(filename)
+    def load_project_file(self, filename):
+        """Open the project file ``filename``."""
+        try:
+            self.apply_project(read_project_file(filename))
+            self.project_path = Path(filename)
+            self.tabs.setCurrentIndex(1)
+            self.append_log(f"Opened project: {Path(filename).name}")
+        except Exception as exc:
+            self.error(exc)
     def save_project(self, save_as=False, *unused):
         """Save the project (asks for a file name the first time, or with save_as=True)."""
         try:
@@ -1917,16 +1920,17 @@ class MainWindow(QMainWindow):
         except Exception as exc:
             self.error("Load/enter detector and sample models before saving: "+str(exc))
             return
-        if save_as or self.project_path is None:
-            filename, _ = QFileDialog.getSaveFileName(self, "Save project",
-                                                      str(documents("Projects")/"project.effsuite.json"), "EffSuite projects (*.json)")
+        # A .json project (EffSuite 0.5.4 and older) is read only: Save asks for an .eff name.
+        if save_as or self.project_path is None or self.project_path.suffix.lower() != ".eff":
+            suggested = self.project_path.with_suffix(".eff") if self.project_path else documents("Projects")/"project.eff"
+            filename, _ = QFileDialog.getSaveFileName(self, "Save project", str(suggested), "EffSuite projects (*.eff)")
             if not filename:
                 return
             target = Path(filename)
         else:
             target = self.project_path
         try:
-            target.write_text(json.dumps(project, indent=2)+"\n")
+            target = write_project_file(target, project)
         except OSError as exc:
             self.error(f"Could not save the project to {target}: {exc}")
             return
@@ -2617,8 +2621,8 @@ class MainWindow(QMainWindow):
         event.accept()
 
 
-def main():
-    """Start the graphical program."""
+def main(project_file=None):
+    """Start the graphical program, optionally opening ``project_file``."""
     import sys
     multiprocessing.freeze_support()
     if sys.platform == "win32":
@@ -2635,6 +2639,8 @@ def main():
     app.setWindowIcon(get_app_icon())
     window = MainWindow()
     window.show()
+    if project_file:
+        window.load_project_file(project_file)
     # Started from main(), not MainWindow.__init__, so tests never reach the network.
     QTimer.singleShot(3000, window.auto_check_for_updates)
     return app.exec()

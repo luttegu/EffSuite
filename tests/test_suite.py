@@ -12,7 +12,7 @@ import unittest
 from effsuite.app_cli import example_path
 from effsuite.model_io import calibration_rows,normalize_nuclides,fields
 from effsuite.parallel_coincidence import CoincidenceError,CalculationCancelled
-from effsuite.suite import run_project,validate_project
+from effsuite.suite import read_project_file,run_project,validate_project,write_project_file
 
 
 class SuiteTests(unittest.TestCase):
@@ -169,6 +169,25 @@ class SuiteTests(unittest.TestCase):
         vals_json = validate_model("marinelli", "sample", [100.0, 80.0, 90.0, 2.0, 2.0, "aluminium", "plexiglass"])
         self.assertEqual(len(vals_json), 8)
         self.assertAlmostEqual(vals_json[7], 2.7, places=4)
+
+
+class ProjectFileTests(unittest.TestCase):
+    def test_eff_is_zipped_and_json_is_only_read(self):
+        import zipfile
+        from effsuite.app_cli import load_project
+        project=json.loads(example_path("cylinder").read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            eff=Path(folder)/"p.eff";plain=Path(folder)/"legacy.json"
+            write_project_file(eff,project);plain.write_text(json.dumps(project))
+            self.assertTrue(zipfile.is_zipfile(eff))
+            self.assertEqual(write_project_file(Path(folder)/"q.json",project),Path(folder)/"q.eff")
+            self.assertFalse((Path(folder)/"q.json").exists())
+            self.assertEqual(read_project_file(eff),project)
+            self.assertEqual(read_project_file(plain),project)
+            self.assertEqual(load_project(eff)["geometry"],"cylindrical")
+            with self.assertRaises(FileExistsError):write_project_file(eff,project,exclusive=True)
+            bad=Path(folder)/"bad.eff";bad.write_bytes(b"PK broken")
+            with self.assertRaises(CoincidenceError):read_project_file(bad)
 
 
 class ReportWithoutSvgBackendTests(unittest.TestCase):
