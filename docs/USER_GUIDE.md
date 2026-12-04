@@ -1,4 +1,4 @@
-# EffSuite User Guide — v0.5.4
+# EffSuite User Guide — v0.6.0
 
 > **Spectrometry software.** EffSuite reads and writes **Canberra / Mirion
 > Genie 2000** files (`.CAL`, `.NLB`, `.CTF`) and **ORTEC GammaVision** files
