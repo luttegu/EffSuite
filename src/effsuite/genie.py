@@ -287,7 +287,7 @@ def export_copy(source, destination, result: dict, kind: str) -> dict:
     """Write a corrected copy of a Genie file to a NEW file ``destination``.
 
     kind "cal": efficiency points replaced by the transferred sample efficiency.
-    kind "nlb"/"ctf": abundances / emission rates divided by the summing factor.
+    kind "nlb"/"ctf": abundances / emission rates divided by the TCS correction factor.
     The copy is written, saved, reopened and checked before it is published.
     """
     source, destination = Path(source).resolve(), Path(destination).resolve()

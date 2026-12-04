@@ -28,7 +28,7 @@ def load_project(path):
 
 
 def _add_tcs_uncertainty_args(c):
-    """Options of the TCS (summing factor) uncertainty; None means "keep the project/default value"."""
+    """Options of the TCS correction factor uncertainty; None means "keep the project/default value"."""
     g = c.add_argument_group("TCS uncertainty (see docs/TCS_UNCERTAINTY.md)")
     g.add_argument("--tcs-u-peak", type=float, metavar="PERCENT",
                    help="Relative standard uncertainty of the computed peak efficiency (default 5)")
