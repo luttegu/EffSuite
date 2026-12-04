@@ -1,6 +1,8 @@
 # Release Notes
 
-## EffSuite (next release)
+## EffSuite 0.6.0 (December 2026)
+
+Project files as `.eff`, and "TCS correction factor" as the name of C. The engines and all results are identical to 0.5.0.
 
 - **Compared with EFFTRAN and MEFFTRAN on routine measurements.** 759 routine sample analyses of 2026 were recalculated and compared with the laboratory's EFFTRAN 4.7.3 / MEFFTRAN 1.6.1 results: transferred efficiency median −0.004 % (99.99 % within ±1 %), TCS correction factors median 0.000 % (99.98 % within ±1 %). Summary in [docs/VALIDATION.md](docs/VALIDATION.md); well detectors will be checked later.
 - **Wording:** the factor C is now called "TCS correction factor" in the GUI (results table column, tooltips, help), the HTML report (column and chart axis) and the documentation. It was "summing factor" or "activity multiplier". Values are unchanged.
