@@ -226,6 +226,7 @@ Every difference from the original programs is documented in [CHANGES_FROM_ORIGI
 | [Changes from the Originals](docs/CHANGES_FROM_ORIGINALS.md) | Every physics, source and data difference from EFFTRAN, MEFFTRAN and WEFFTRAN |
 | [Well Spatial Model](docs/WELL_SPATIAL_MODEL.md) | The well-detector summing model and its evidence |
 | [Validation](docs/VALIDATION.md) | What is tested, and what remains before routine use |
+| [Comparison with EFFTRAN and MEFFTRAN](docs/COMPARISON_EFFTRAN_MEFFTRAN.md) | 759 routine analyses recalculated: efficiency and TCS correction factor differences |
 | [Architecture](docs/ARCHITECTURE.md) | Code structure, modules, repository layout, builds |
 | [Release Notes](RELEASE_NOTES.md) | Changes per version |
 | [Third-Party Notices](THIRD_PARTY_NOTICES.md) | Licences and original notices |
