@@ -6,7 +6,7 @@ The main entry point is run_project(). In short, it:
 1. checks the project (validate_project);
 2. prepares a working folder with the models and material files
    (_prepare_folder) and runs the efficiency transfer (_run_transfer);
-3. calculates the coincidence summing factors (_run_summing): the original
+3. calculates the TCS correction factors (_run_summing): the original
    Fortran engines for cylindrical and Marinelli samples, the ray-traced
    spatial model (well_spatial.py) for well detectors;
 4. matches the factors to the lines of the user's nuclide library;
@@ -377,7 +377,7 @@ def _draw_report_chart(result: dict) -> str:
                 axis.scatter([r["energy_keV"] for r in points], [r["activity_multiplier"] for r in points], s=12, label=name)
         axis.set_yscale("log")
         axis.axhline(1, color="gray", linewidth=.8)
-        axis.set_ylabel("Activity multiplier")
+        axis.set_ylabel("TCS correction factor C")
         axis.legend()
     axis.set_xlabel("Energy [keV]")
     axis.grid(True, which="both", alpha=.2)
@@ -430,7 +430,7 @@ def render_report(result: dict) -> str:
         f"{_report_chart(result)}{_exports_table(result)}"
         "<h2>Efficiency transfer</h2><table><tr><th>E / keV</th><th>Standard efficiency</th><th>Sample efficiency</th>"
         f"<th>Transfer factor</th></tr>{efficiency_rows}</table>"
-        "<h2>True coincidence summing</h2><table><tr><th>Nuclide</th><th>E / keV</th><th>Activity multiplier C</th>"
+        "<h2>True coincidence summing</h2><table><tr><th>Nuclide</th><th>E / keV</th><th>TCS correction factor C</th>"
         f"<th>u(C) / % (k=1)</th><th>Status</th></tr>{summing_rows}</table>{_tcs_report_note(result)}"
         "<p>Original inputs, intermediate files and engine hashes are included with results.json. Legacy uncertainty "
         "percentages preserve the original transfer routine's assumptions; they are not a complete uncertainty budget.</p></html>")
@@ -666,7 +666,7 @@ def _match_library_lines(library_rows: list[dict], calculated: list[dict], missi
 
 
 def _run_summing(mode: str, project: dict, work: Path, data_root: Path, stop, progress, result: dict) -> None:
-    """Calculate the summing factors; fill result["summing"] (and result["raw_coin"])."""
+    """Calculate the TCS correction factors; fill result["summing"] (and result["raw_coin"])."""
     folder = work / "summing"
     _prepare_folder(mode, project, folder, "sample", stop, progress)
     if mode == "well":

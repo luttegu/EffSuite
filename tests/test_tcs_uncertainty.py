@@ -1,4 +1,4 @@
-"""TCS (summing factor) uncertainty: settings, propagation formula and engine runs."""
+"""TCS correction factor uncertainty: settings, propagation formula and engine runs."""
 import csv
 import json
 import math

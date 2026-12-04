@@ -1136,7 +1136,7 @@ class MainWindow(QMainWindow):
                                  ("transfer", "Efficiency transfer only",
                                   "Computes F_ε(E) = ε_sample / ε_standard and exports the transferred Sample .CAL / .EFT"),
                                  ("summing", "True coincidence summing only",
-                                  "Computes cascade summing factors C and exports the corrected .NLB / .LIB or .CTF")]:
+                                  "Computes TCS correction factors C and exports the corrected .NLB / .LIB or .CTF")]:
             radio = PaintedRadio(title)
             group.addButton(radio)
             bl.addWidget(radio)
@@ -1342,7 +1342,7 @@ class MainWindow(QMainWindow):
             layout.addLayout(self._tcs_input_row(kind))
             table = QTableWidget(0, 5)
             table.setAlternatingRowColors(True)
-            table.setHorizontalHeaderLabels(["Nuclide", "Energy E [keV]", "Summing factor C", "u(C) [%] (k=1)", "Not computed"])
+            table.setHorizontalHeaderLabels(["Nuclide", "Energy E [keV]", "TCS correction factor C", "u(C) [%] (k=1)", "Not computed"])
             table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
             table.horizontalHeader().setStretchLastSection(True)
             table.setColumnWidth(0, 140)
@@ -1392,7 +1392,7 @@ class MainWindow(QMainWindow):
             widgets[key] = box
         enabled = QCheckBox("Calculate u(C)")
         enabled.setToolTip("On: each calculation also computes u(C) (four extra engine runs, about one second).\n"
-                           "Off: no u(C) column. The summing factors are the same either way.")
+                           "Off: no u(C) column. The TCS correction factors are the same either way.")
         enabled.setChecked(self.tcs_settings["enabled"])
         enabled.toggled.connect(partial(self._tcs_setting_changed, "enabled"))
         row.addWidget(enabled)
@@ -1403,7 +1403,7 @@ class MainWindow(QMainWindow):
     def _tcs_setting_changed(self, key, value):
         """Store a TCS uncertainty input and show the same value on the other summing page.
 
-        These inputs change only u(C), never the summing factors or the
+        These inputs change only u(C), never the TCS correction factors or the
         efficiency transfer, so the results stay on screen: u(C) is
         recalculated at once from the sensitivities of the last calculation.
         """
@@ -1674,7 +1674,7 @@ class MainWindow(QMainWindow):
              "<ul>"
              "<li><b>Complete analysis</b> (recommended): efficiency transfer (Standard → Sample) and true coincidence summing corrections in one run. Exports the transferred Sample <code>.CAL</code> (Genie 2000) or <code>.EFT</code> (GammaVision), and the summing-corrected nuclide library (<code>.NLB</code> / <code>.LIB</code>) or Genie certificate (<code>.CTF</code>).</li>"
              "<li><b>Efficiency transfer only</b>: computes the transfer factors <i>F<sub>ε</sub>(E) = ε<sub>sample</sub>(E) / ε<sub>standard</sub>(E)</i> and exports the Sample <code>.CAL</code> or <code>.EFT</code>.</li>"
-             "<li><b>True coincidence summing only</b>: computes the cascade summing factors <i>C</i> (<i>A<sub>corr</sub> = C · A</i>) for the Sample geometry. No reference calibration is needed.</li>"
+             "<li><b>True coincidence summing only</b>: computes the TCS correction factors <i>C</i> (<i>A<sub>corr</sub> = C · A</i>) for the Sample geometry. No reference calibration is needed.</li>"
              "</ul>"
              "<p><b>2. Detector</b>: load a detector model (<code>Data/Detector/*.txt</code>) or enter the crystal, dead layer, window and housing dimensions in mm. The cross-section drawing follows the inputs and shows all dimensions.</p>"
              "<p><b>3. Standard &amp; Sample</b> (<b>Sample</b> with coincidence summing only): load or edit the <b>Sample</b> (measured geometry) and the <b>Standard</b> (reference calibration geometry). The Standard is only needed for efficiency transfer; with <b>True coincidence summing only</b> its column is hidden. Enter the apparent <b>Source density [g/cm³]</b> on this page (filled in when you choose a material), or click <b>Edit</b> next to a material to define a new composition.</p>"
@@ -1727,7 +1727,7 @@ class MainWindow(QMainWindow):
              "</div>"
              + gammavision_note +
              "<p><b>Physics engines:</b> EFFTRAN 5.1 and MEFFTRAN 2.0 (2026), and WEFFTRAN (2018), by Tim Vidmar (<a href='https://efftran.github.io/'>https://efftran.github.io/</a>), with NIST XCOM photon cross-sections.</p>"
-             "<p><b>Additions:</b> coincidence summing factors for all library nuclides in one pass, computed in parallel worker processes; spatial quadrature integration for well detectors.</p>"
+             "<p><b>Additions:</b> TCS correction factors for all library nuclides in one pass, computed in parallel worker processes; spatial quadrature integration for well detectors.</p>"
              f"<p><b>User folder (data and results):</b> <code>{get_effsuite_root()}</code><br>"
              "Default: <code>C:\\GENIE2K\\EffSuite</code> when Genie 2000 is installed, otherwise <code>Documents\\EffSuite</code>.</p>"
              "<p><b>Qualification:</b> beta version, for evaluation and qualification. When you set up or change a detector or sample model, check the models and transfer factors against reference standards.</p>"
