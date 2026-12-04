@@ -73,7 +73,8 @@ on Windows 11 with the installed CamDatasource component.
 23 sample materials) were recalculated with EffSuite 0.5.4 and compared point
 by point with the laboratory's EFFTRAN 4.7.3 and MEFFTRAN 1.6.1 results. Each
 analysis used the same detector model, reference calibration, filling height,
-mass and material.
+mass and material. Full report:
+[COMPARISON_EFFTRAN_MEFFTRAN.md](COMPARISON_EFFTRAN_MEFFTRAN.md).
 
 - **Transferred efficiency.** 9,538 calibration points: median difference
   −0.004 %, SD 0.10 %, 99.99 % within ±1 %.
