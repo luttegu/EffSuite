@@ -204,6 +204,12 @@
     .compare-notes { margin-top: 24px; padding-left: 18px; font-size: 14px; line-height: 22px; color: var(--text-2); max-width: 48rem; }
     .compare-notes li + li { margin-top: 6px; }
     .compare-link { margin-top: 24px; font-size: 14px; }
+    .compare-howto { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hairline-strong); max-width: 48rem; }
+    .compare-howto h3 { font-size: 16px; font-weight: 500; line-height: 24px; margin-bottom: 8px; }
+    .compare-howto p, .compare-howto dd { font-size: 14px; line-height: 22px; color: var(--text-2); }
+    .compare-howto dl { margin-top: 12px; }
+    .compare-howto dt { font-size: 14px; line-height: 22px; color: var(--text); font-weight: 500; margin-top: 10px; }
+    .compare-howto dd { margin: 2px 0 0; }
 
     /* Vendor systems */
     .systems { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -535,6 +541,19 @@
           <li>No detector, container or material shows a systematic offset.</li>
           <li>Well detectors (WEFFTRAN) are not included in this comparison; they will be checked later.</li>
         </ul>
+
+        <div class="compare-howto">
+          <h3>How to read the table</h3>
+          <p>Each compared value gives a relative difference <i>d</i> = (EffSuite − reference) / reference × 100 %, where the reference is the EFFTRAN or MEFFTRAN result. A positive <i>d</i> means EffSuite gives the larger value.</p>
+          <dl>
+            <dt>Median difference</dt>
+            <dd>The middle value of all differences: half are below it, half above. It shows whether EffSuite is systematically higher or lower. −0.004 % means a typical efficiency of 0.020000 becomes 0.019999. Unlike the mean, it is not pulled off by a few extreme values.</dd>
+            <dt>Standard deviation (the spread)</dt>
+            <dd>How much the individual differences scatter around the median: the median shows an offset of the whole set, the spread how far single values can differ. About two standard deviations cover most values, so most efficiencies differ by less than 0.2 % and most TCS correction factors by less than 0.1 %. The spread is not zero because the engine versions differ, the old results were stored with 5 significant digits, and the attenuation data differ slightly at low energy.</dd>
+            <dt>Within ±1 %</dt>
+            <dd>The share of all compared values that agree to better than 1 %.</dd>
+          </dl>
+        </div>
         <p class="compare-link"><a href="https://github.com/luttegu/EffSuite/blob/main/docs/VALIDATION.md" target="_blank" rel="noopener">Validation evidence</a></p>
       </div>
     </section>
