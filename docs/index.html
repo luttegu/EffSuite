@@ -193,6 +193,18 @@
     .feature-lead p { font-size: 15px; line-height: 24px; max-width: 48rem; }
     .feature-lead .feature-formats { margin-top: 16px; font-size: 13px; line-height: 20px; color: var(--text-3); }
 
+    /* Validation */
+    .compare-wrap { overflow-x: auto; }
+    .compare { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .compare th { font-weight: 400; font-size: 12px; color: var(--text-3); text-align: right; padding: 0 0 10px 24px; border-bottom: 1px solid var(--hairline-strong); }
+    .compare td { text-align: right; padding: 14px 0 14px 24px; border-bottom: 1px solid var(--hairline); font-family: var(--mono); font-size: 14px; color: var(--text-2); white-space: nowrap; }
+    .compare th:first-child, .compare td:first-child { text-align: left; padding-left: 0; }
+    .compare td:first-child { font-family: inherit; font-size: 15px; color: var(--text); }
+    .compare td.c { color: var(--text); font-weight: 500; }
+    .compare-notes { margin-top: 24px; padding-left: 18px; font-size: 14px; line-height: 22px; color: var(--text-2); max-width: 48rem; }
+    .compare-notes li + li { margin-top: 6px; }
+    .compare-link { margin-top: 24px; font-size: 14px; }
+
     /* Vendor systems */
     .systems { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .system {
@@ -339,6 +351,7 @@
       <nav class="nav-links" aria-label="Main">
         <a href="#overview">Overview</a>
         <a href="#spectrometry">Formats</a>
+        <a href="#validation">Validation</a>
         <a href="#cli">Command line</a>
         <a href="#download">Download</a>
         <a href="https://github.com/luttegu/EffSuite" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
@@ -367,7 +380,7 @@
           </div>
         </div>
 
-        <figure class="result" aria-label="Example result: Co-60 spectrum with summing factors">
+        <figure class="result" aria-label="Example result: Co-60 spectrum with TCS correction factors">
           <div class="result-head">
             <span><strong>Co-60</strong> · water, 55 mm, ρ 1.000 g/cm³</span>
             <span>Example</span>
@@ -431,8 +444,8 @@
             <p class="feature-formats"><span class="tag">.CAL</span> <span class="tag">.EFT</span> <span class="tag">.csv</span> 2 to 93 points, exported as .CAL or .EFT</p>
           </div>
           <div class="feature">
-            <h3>Summing factors in parallel</h3>
-            <p>Cascade coincidence summing factors for every nuclide in the library, computed in one pass across separate worker processes instead of a serial workbook loop. Each factor carries its relative standard uncertainty u(C).</p>
+            <h3>TCS correction factors in parallel</h3>
+            <p>True coincidence summing (TCS) correction factors for every nuclide in the library, computed in one pass across separate worker processes instead of a serial workbook loop. Each factor carries its relative standard uncertainty u(C).</p>
           </div>
           <div class="feature">
             <h3>NIST XCOM cross-sections</h3>
@@ -472,7 +485,7 @@
             <p>Works through the CAM interface, with registered 32-bit and 64-bit type libraries.</p>
             <ul class="files">
               <li><span class="tag">.CAL</span><span>Efficiency transferred to the sample geometry, written as <code>*_sample.CAL</code></span></li>
-              <li><span class="tag">.NLB</span><span>Each line's abundance divided by its summing factor C, written as <code>*_corrected.NLB</code></span></li>
+              <li><span class="tag">.NLB</span><span>Each line's abundance divided by its TCS correction factor C, written as <code>*_corrected.NLB</code></span></li>
               <li><span class="tag">.CTF</span><span>Certificate emission rates updated, written as <code>*_corrected.CTF</code></span></li>
             </ul>
             <ul class="system-notes">
@@ -495,6 +508,34 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="validation">
+      <div class="container">
+        <div class="section-head">
+          <h2>Compared with EFFTRAN and MEFFTRAN on routine measurements</h2>
+          <p class="section-desc">EffSuite was compared with EFFTRAN 4.7.3 and MEFFTRAN 1.6.1 on 759 routine sample analyses measured in 2026 (9 HPGe detectors, 8 containers, 23 sample materials). Each analysis was recalculated with the same detector model, reference calibration, filling height, mass and material, and the results were compared point by point.</p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">Compared</th><th scope="col">Median difference</th><th scope="col">Standard deviation</th><th scope="col">Within ±1 %</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Transferred efficiency</td><td>9,538 calibration points</td><td class="c">−0.004 %</td><td>0.10 %</td><td>99.99 %</td></tr>
+              <tr><td>TCS correction factor</td><td>164,152 nuclide lines</td><td class="c">0.000 %</td><td>0.05 %</td><td>99.98 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="compare-notes">
+          <li>Differences are about 100 times smaller than the 3 % uncertainty of the reference calibrations.</li>
+          <li>No detector, container or material shows a systematic offset.</li>
+          <li>Well detectors (WEFFTRAN) are not included in this comparison; they will be checked later.</li>
+        </ul>
+        <p class="compare-link"><a href="https://github.com/luttegu/EffSuite/blob/main/docs/VALIDATION.md" target="_blank" rel="noopener">Validation evidence</a></p>
       </div>
     </section>
 

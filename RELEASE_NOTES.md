@@ -2,6 +2,7 @@
 
 ## EffSuite (next release)
 
+- **Compared with EFFTRAN and MEFFTRAN on routine measurements.** 759 routine sample analyses of 2026 were recalculated and compared with the laboratory's EFFTRAN 4.7.3 / MEFFTRAN 1.6.1 results: transferred efficiency median −0.004 % (99.99 % within ±1 %), TCS correction factors median 0.000 % (99.98 % within ±1 %). Summary in [docs/VALIDATION.md](docs/VALIDATION.md); well detectors will be checked later.
 - **Project files are now `.eff`.** A project is saved as a ZIP archive with one `project.json` inside. Projects saved as `.json` still open in the GUI and with `run`, read only: **Save** asks for a new `.eff` file name and leaves the `.json` file unchanged. `--save-project` always writes `.eff`.
 - **Windows installer:** new task "Open EffSuite project files (.eff) with EffSuite" (selected by default). Double-clicking an `.eff` file opens it in the GUI. If another program already owns `.eff`, it stays the default and EffSuite is added to the **Open with** list.
 

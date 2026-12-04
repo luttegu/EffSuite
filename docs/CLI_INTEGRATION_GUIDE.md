@@ -216,7 +216,7 @@ In addition to the destination files specified by `--output-cal` and `--output-n
 1. **`results.json`**:
    Calculation manifest containing:
    - Numerical efficiency transfer values for all calibration points.
-   - The summing factor $C$ of every line, with its status.
+   - The TCS correction factor $C$ of every line, with its status.
    - The relative standard uncertainty of each factor, `tcs_u_rel_percent`, with its components and sensitivity coefficients, plus a `tcs_uncertainty` section recording the settings and method.
    - SHA-256 hashes of all engine executables, data files, and inputs.
    - Runtime diagnostics and timings.

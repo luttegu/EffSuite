@@ -26,13 +26,13 @@ programs and the real XCOM, and cover:
 - **Laboratory benchmark cases.**
   - `test_validation_cylinder.py`: cylinder, against a reference
     laboratory dataset (D3; compared with EFFTRAN 4.8, transfer factors
-    within ±0.0001, summing factors within ±0.0004 over 247 lines).
+    within ±0.0001, TCS correction factors within ±0.0004 over 247 lines).
   - `test_validation_marinelli.py`: Marinelli, against the D2 laboratory
     dataset.
   - `test_validation_well.py`: well, against an EGSnrc Monte Carlo
     benchmark (17 nuclides, 41 lines), with the extended 12-field detector
     inputs.
-- **Summing-factor uncertainty u(C)**: see below.
+- **TCS correction factor uncertainty u(C)**: see below.
 - **GUI** (offscreen Qt):
   - tabs and forms, and density auto-fill on material selection;
   - background calculation, cancellation, and full input-precision round
@@ -67,6 +67,25 @@ programs and the real XCOM, and cover:
 Real Genie 2000 CAM round trips (`.NLB`, `.CTF`, `.CAL`) were also executed
 on Windows 11 with the installed CamDatasource component.
 
+## Comparison with EFFTRAN and MEFFTRAN on routine measurements
+
+759 routine sample analyses measured in 2026 (9 HPGe detectors, 8 containers,
+23 sample materials) were recalculated with EffSuite 0.5.4 and compared point
+by point with the laboratory's EFFTRAN 4.7.3 and MEFFTRAN 1.6.1 results. Each
+analysis used the same detector model, reference calibration, filling height,
+mass and material.
+
+- **Transferred efficiency.** 9,538 calibration points: median difference
+  −0.004 %, SD 0.10 %, 99.99 % within ±1 %.
+- **TCS correction factors.** 164,152 nuclide lines: median 0.000 %, SD 0.05 %,
+  99.98 % within ±1 %.
+- **Acceptance.** The criteria were fixed in advance (|median| ≤ 0.5 % and
+  ≥ 95 % of points within ±1 %, per detector × container × material). They
+  are met by 162 of 163 efficiency groups and 157 of 158 TCS groups.
+- Reference values that disagreed with the reference program's own results for
+  the same set-up were left out.
+- Well detectors (WEFFTRAN) are not included; they will be checked later.
+
 ## Verified in v0.3.0
 
 - **Compiled well ray tracing (`raytrace`).** Compared with the Python
@@ -75,7 +94,7 @@ on Windows 11 with the installed CamDatasource component.
   - peak and total efficiencies agree to 7·10⁻¹⁴ relative, and 511 keV pair
     probabilities to 1.1·10⁻¹⁴;
   - the saturation check gives the same result;
-  - in the W1 complete analysis, the summing factors (277 lines) agree to
+  - in the W1 complete analysis, the TCS correction factors (277 lines) agree to
     1.8·10⁻¹⁵ and the transferred efficiencies (41 lines) to 1.3·10⁻¹⁵.
 
   The permanent test `test_fortran_raytrace_matches_python` requires
@@ -89,7 +108,7 @@ on Windows 11 with the installed CamDatasource component.
   mechanical reformatting was checked by an identical program structure
   (AST).
 
-## Summing-factor uncertainty u(C)
+## TCS correction factor uncertainty u(C)
 
 u(C) ([TCS_UNCERTAINTY.md](TCS_UNCERTAINTY.md)) is an EffSuite addition with
 no original reference. `tests/test_tcs_uncertainty.py` checks it against
@@ -179,15 +198,15 @@ Model assumptions that remain:
 - **Transfer uncertainty:** cylinder and Marinelli combine the reference
   uncertainty with the Monte Carlo statistics; wells keep the original fixed
   0.5 % + 0.5 % terms.
-- **Summing-factor uncertainty u(C):** depends on assumed efficiency
+- **TCS correction factor uncertainty u(C):** depends on assumed efficiency
   uncertainties and excludes decay data.
 - None of these is a complete uncertainty budget.
 
 Still needed before routine use:
 
 - Controlled comparison with the laboratory's own original EFFTRAN/MEFFTRAN
-  cases (identical models, materials, calibration and decay data), beyond the
-  three benchmark cases above.
+  cases: done for the cylinder and Marinelli geometries (759 analyses of 2026,
+  see above). Still open for the well model.
 - Independent physical measurements or reference calculations for the well
   model over the intended geometry, energy and material range.
 - Systematic testing of the installed program (PyInstaller build, Inno Setup
