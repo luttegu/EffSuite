@@ -77,7 +77,7 @@ v0.2.0, a single 8/16/64/128 refinement was used.)
 
 The default `rtol = 0.01` is a numerical test, **not a 1 % uncertainty
 claim**. The change of *C* under refinement is, however, used as the
-numerical component of the summing-factor uncertainty u(C) (see
+numerical component of the TCS correction factor uncertainty u(C) (see
 [TCS_UNCERTAINTY.md](TCS_UNCERTAINTY.md)).
 
 ## Parallel execution
@@ -189,7 +189,7 @@ v0.3.0 changes, checked on DET007:
 
 | Change | Effect |
 |---|---|
-| Compiled ray tracing | summing factors agree with the Python version to 1.8·10⁻¹⁵ |
+| Compiled ray tracing | TCS correction factors agree with the Python version to 1.8·10⁻¹⁵ |
 | Separate direction and point refinement | reported factors change by at most 0.037 % |
 | Speed and memory | 12.5 s and 0.9 GB, instead of 108 s and 12 GB |
 

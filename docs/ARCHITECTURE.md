@@ -62,7 +62,7 @@ cancellation, time limits and SHA-256 hashes recorded in `results.json`.
 | `parallel_coincidence.py` | parallel runner of the cylinder/Marinelli `coincidence` program; also `effsuite-coincidence` |
 | `well_spatial.py` | well summing: convergence checks, report; also `effsuite-well-spatial` |
 | `spatial_summing.py` | well response (ray tracing, scattering, pair probabilities) and per-point cascade counts |
-| `tcs_uncertainty.py` | summing-factor uncertainty u(C): settings, sensitivity runs, combination |
+| `tcs_uncertainty.py` | TCS correction factor uncertainty u(C): settings, sensitivity runs, combination |
 | `well_parallel.py` | legacy WEFFTRAN subtraction calculation with the original stages (`effsuite-well-coincidence`) |
 | `correction_diagnostics.py` | audit of WEFFTRAN's printed intermediate values |
 | `software.py` | chooses the vendor backend per file (`.LIB`/`.EFT` = GammaVision, otherwise Genie; `--software` or `EFFSUITE_SOFTWARE` override) |

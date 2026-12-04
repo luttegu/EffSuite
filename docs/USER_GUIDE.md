@@ -18,9 +18,9 @@ On the **Start** page, choose what to calculate:
 
 | Choice | Needs | Produces |
 |---|---|---|
-| **Complete analysis** (recommended) | detector, standard and sample, reference calibration, nuclides | transferred calibration and summing factors |
+| **Complete analysis** (recommended) | detector, standard and sample, reference calibration, nuclides | transferred calibration and TCS correction factors |
 | **Efficiency transfer only** | detector, standard and sample, reference calibration | transferred sample calibration (`.CAL` / `.EFT`) |
-| **True coincidence summing only** | detector, sample, nuclides or a library | summing factors and a corrected `.NLB` / `.CTF` / `.LIB` |
+| **True coincidence summing only** | detector, sample, nuclides or a library | TCS correction factors and a corrected `.NLB` / `.CTF` / `.LIB` |
 
 At the top of the window, set **Geometry** (EFFTRAN 5.1 for cylinders,
 MEFFTRAN 2.0 for Marinelli beakers, WEFFTRAN for well detectors),
@@ -122,7 +122,7 @@ In **Library** (or **Certificate**), either type the nuclides
 needed. Parent and continuation decay records stay together, and workers run
 in separate processes and private folders.
 
-The table shows the summing factor *C*, where *A*<sub>corrected</sub> = *C* · *A*.
+The table shows the TCS correction factor *C*, where *A*<sub>corrected</sub> = *C* · *A*.
 A factor below 1 is allowed, for summing-in. It also shows **u(C)** (see
 below) and an asterisk `*` for lines without a usable factor.
 
@@ -153,7 +153,7 @@ integrated counts.
 
 Details: [WELL_SPATIAL_MODEL.md](WELL_SPATIAL_MODEL.md).
 
-### Uncertainty of the summing factors, u(C)
+### Uncertainty of the TCS correction factors, u(C)
 
 The original EFFTRAN, MEFFTRAN and WEFFTRAN give no uncertainty for *C*.
 EffSuite adds the relative standard uncertainty **u(C)** (k = 1, percent). It

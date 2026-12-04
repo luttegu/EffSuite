@@ -28,12 +28,12 @@ the test evidence in [VALIDATION.md](VALIDATION.md).
   1.4) and a higher-precision output format (section 1.9 for the update). The physics model is unchanged.
   A Python layer runs the stages in private folders and runs nuclides in
   parallel.
-* **Well detectors.** The original subtraction formula for the summing factor
+* **Well detectors.** The original subtraction formula for the TCS correction factor
   can give negative or near-singular factors for tall samples (section 2.2).
   EffSuite replaces it with a spatial integration of predicted counts and a
   ray-traced well response (sections 2.3 and 2.4). The legacy calculation
   remains available for comparison.
-* **New in EffSuite** (section 3): an uncertainty for every summing factor,
+* **New in EffSuite** (section 3): an uncertainty for every TCS correction factor,
   direct Genie 2000 and GammaVision file handling, XCOM material generation, a
   desktop GUI and a CLI replacing the Excel workbooks, and parallel,
   reproducible, hashed calculations.
@@ -214,7 +214,7 @@ transferred efficiencies equal those of the upstream `transfer.exe`; energies an
 Compared with the earlier EffSuite double-precision build, total efficiency
 changes by 2·10⁻⁵ (relative), peak efficiency by up to 0.35 %, P/T by up to
 0.43 % and *C* by up to 6·10⁻⁴ (0.2 %). The Linux build
-gives the same files, except 5 of 5,665 summing factors that differ by
+gives the same files, except 5 of 5,665 TCS correction factors that differ by
 1·10⁻⁷ (relative). The DET952 Marinelli validation case still agrees with the
 laboratory MEFFTRAN results within 0.002.
 
@@ -271,7 +271,7 @@ calculation uses the spatial model below.
 
 ### 2.2 The tall-sample defect
 
-The original computes the summing factor in `correct.f` by subtraction:
+The original computes the TCS correction factor in `correct.f` by subtraction:
 
   *C* = emissions / (peak − emissions2 + emissions)
 
@@ -344,8 +344,8 @@ Residuals versus the Monte Carlo (sample: 58.46 mm water vial; standard:
 | Quantity | Original WEFFTRAN | EffSuite |
 |---|---|---|
 | Transfer factor | +2.2 % to +5.3 % on all 41 lines | mean +1.3 %, RMS 1.9 %, maximum ≈ 4 % |
-| Summing factor, 2-photon cascades (Co-60, Bi-214, Cs-134) | −6 % to −14 % | ≈ −5 % to −14 % |
-| Summing factor, 3–4-photon cascades (Ba-133, Eu-152) | −15 % to −26 % | ≈ −15 % to −26 % |
+| TCS correction factor, 2-photon cascades (Co-60, Bi-214, Cs-134) | −6 % to −14 % | ≈ −5 % to −14 % |
+| TCS correction factor, 3–4-photon cascades (Ba-133, Eu-152) | −15 % to −26 % | ≈ −15 % to −26 % |
 
 The remaining summing deficit comes mainly from detector details that the
 7-field WEFFTRAN input cannot describe. The optional inputs in section 2.5
@@ -385,7 +385,7 @@ Rays distinguish active germanium from dead layers, which only absorb. Photons
 leaving the crystal can Compton-backscatter from the holder: a fraction
 ≈ 0.40 returns with *E*′ = *E* / (1 + 1.4 *E* / 511 keV), that is 150 to
 290 keV, where germanium absorbs strongly. This raises the total efficiency
-without changing the primary peaks, and brings the DET007 summing factors to
+without changing the primary peaks, and brings the DET007 TCS correction factors to
 90–100 % of the Monte Carlo values. The GUI shows the optional groups and
 draws the mount cup in the cross-section view.
 
@@ -412,7 +412,7 @@ folder can replace it):
 
 ## 3. New in EffSuite (no original equivalent)
 
-### 3.1 Uncertainty of the summing factors, u(C)
+### 3.1 Uncertainty of the TCS correction factors, u(C)
 
 The original `coin.f` writes `nuclide, energy, factor`, and `correct.f` writes
 `energy, factor`. The *Coincidence Summing* workbooks show only "Correction

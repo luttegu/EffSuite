@@ -181,7 +181,7 @@ The `tcs_uncertainty` section of `results.json` records the settings, the
 equation, the numerical component used, the Monte Carlo uncertainty
 (cylinder/Marinelli) and the list of effects not included. `report.html`
 shows a **u(C) / % (k=1)** column and a short paragraph with the inputs. The
-GUI shows **u(C) [%] (k=1)** next to the summing factor.
+GUI shows **u(C) [%] (k=1)** next to the TCS correction factor.
 
 ### Example
 
@@ -222,7 +222,7 @@ fields are **not** changed. Add u(C) to your activity budget yourself, from
 * In the GUI, changing u(ε peak), u(ε total) or the correlation after a
   calculation updates the u(C) column at once, without a new run. The stored
   sensitivity coefficients and numerical term do not depend on these inputs,
-  so the values equal those of a new calculation. The summing factors and the
+  so the values equal those of a new calculation. The TCS correction factors and the
   efficiency transfer stay on screen. The saved result folder keeps the values
   of the last run; run again to save the new ones. Unticking **Calculate
   u(C)** only hides the column. A result calculated with it unticked has no

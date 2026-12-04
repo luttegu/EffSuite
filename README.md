@@ -78,7 +78,7 @@ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
 1. **Original Fortran physics**: the EFFTRAN 5.1 and MEFFTRAN 2.0 engines run unchanged apart from small numerical safeguards and a higher-precision output format. Wells use a new spatial summing model that fixes the original's tall-sample failure.
 2. **Desktop GUI (Qt)**: the original workbook tabs as forms, with automatic 1080p/4K scaling, a dimensioned cross-section, efficiency charts and a calculation log.
 3. **Parallel coincidence summing**: summing correction factors *C* for every nuclide of a library in one run, on all CPU cores (`workers = 0`: number of CPUs minus 2).
-4. **Summing-factor uncertainty**: a relative standard uncertainty u(C) for every factor, which the original programs do not provide ([details](docs/TCS_UNCERTAINTY.md)).
+4. **TCS correction factor uncertainty**: a relative standard uncertainty u(C) for every factor, which the original programs do not provide ([details](docs/TCS_UNCERTAINTY.md)).
 5. **Genie 2000 and GammaVision**: reads `.CAL` efficiency calibrations, `.NLB` nuclide libraries and `.CTF` certificates, and writes verified corrected copies (the library dialog opens in `C:\GENIE2K\CAMFILES` when that folder exists). GammaVision `.LIB` and `.EFT` files are handled in pure Python.
 6. **NIST XCOM materials**: composition editor and automatic XCOM 3.1 attenuation tables; the 19 original EFFTRAN / MEFFTRAN materials are bundled; your own materials live in your data folder (changeable with **Tools → Default data folder…** or `CLI.bat config --data-dir`).
 7. **Command line**: `EffSuite_CLI.exe` (or `python -m effsuite.app_cli`) for scripts, LIMS integration and batch runs.
@@ -130,7 +130,7 @@ The GUI tabs follow the order of a gamma spectrometry analysis:
 * **Detector**: crystal dimensions, dead layers, core hole, end cap and materials, with a dimensioned cross-section that updates as you type.
 * **Standard & Sample**: the sample and the standard side by side (filling height, container, density, matrix). With True coincidence summing only, the tab is renamed **Sample**, only the sample is needed and the Standard column is hidden.
 * **Efficiency**: import the standard calibration (Genie `.CAL`, GammaVision `.EFT`, CSV/text), transfer it to the sample, see the efficiency curves, and export the sample `.CAL` / `.EFT`.
-* **Library / Certificate**: open a Genie `.NLB` / `.CTF` or a GammaVision `.LIB`, or type nuclides (`Co-60, Cs-134, Eu-152`). Calculates the summing factors *C* and their uncertainty u(C), and exports corrected Genie or GammaVision (`.LIB` + `_gv.txt`) files.
+* **Library / Certificate**: open a Genie `.NLB` / `.CTF` or a GammaVision `.LIB`, or type nuclides (`Co-60, Cs-134, Eu-152`). Calculates the TCS correction factors *C* and their uncertainty u(C), and exports corrected Genie or GammaVision (`.LIB` + `_gv.txt`) files.
 * **Material Editor** (separate window, opened with **Materials…** or **Edit** on the Detector and Standard & Sample pages): create materials from chemical formulas and a density; **Apply** generates the XCOM attenuation table and updates the material lists, while the other pages stay usable.
 * **Log**: engine stages, warnings and convergence diagnostics as the calculation runs.
 * **Menus**: File (projects, result folder), Tools (Material Editor…, Default data folder…), Help (guides, Disclaimer…, About EffSuite, Check for updates…, Check for updates at startup).
@@ -202,9 +202,9 @@ Every difference from the original programs is documented in [CHANGES_FROM_ORIGI
 | :--- | :--- | :--- |
 | **Sample bulk density (`rho`)** | Added in EFFTRAN 4.9–5.0 / MEFFTRAN 1.8–1.9 (absent in WEFFTRAN) | 8-line source density scaling ($\rho / \rho_0$) across Cylindrical, Marinelli, and Well (`WEFFTRAN`) with validated loop bounds, `Point.txt` guard, and GUI auto-fill |
 | **Transfer uncertainty** | Fixed 0.5% standard/sample placeholders in older versions | Monte Carlo propagation ($u = \sqrt{u_{\mathrm{ref}}^2 + (100 s_{\mathrm{std}})^2 + (100 s_{\mathrm{sample}})^2}$) for Cylindrical (EFFTRAN 5.1) and Marinelli (MEFFTRAN 2.0); wells keep the original 0.5% terms |
-| **Summing factor uncertainty** | None: factors are given without uncertainty | Relative standard uncertainty u(C) for every factor, propagated from the peak and total efficiency uncertainties through engine-computed sensitivity coefficients, plus the engine's numerical uncertainty (see [TCS_UNCERTAINTY.md](docs/TCS_UNCERTAINTY.md)) |
+| **TCS correction factor uncertainty** | None: factors are given without uncertainty | Relative standard uncertainty u(C) for every factor, propagated from the peak and total efficiency uncertainties through engine-computed sensitivity coefficients, plus the engine's numerical uncertainty (see [TCS_UNCERTAINTY.md](docs/TCS_UNCERTAINTY.md)) |
 | **Coincidence summing** | One nuclide at a time, run from Excel | All library nuclides in one run, in parallel native processes (unchanged Fortran cascade calculation) |
-| **Numerical format** | 3-decimal fixed format (`f15.3`) in `coin.txt` | Scientific format (`e23.15`) to preserve small positive summing factors |
+| **Numerical format** | 3-decimal fixed format (`f15.3`) in `coin.txt` | Scientific format (`e23.15`) to preserve small positive TCS correction factors |
 | **Token handling** | Failed on denormalized or empty tokens | Strict token parser (Fortran `D` exponents accepted); since v0.3.0 a NaN or infinite engine value stops the calculation instead of being replaced by $10^{-15}$ |
 | **WEFFTRAN spatial patch** | Zero-volume integration defect on tall samples | Full spatial integration over cylinder and well volume, eliminating negative/near-singular factors |
 | **Ray-tracing boundary** | Critical ray boundary condition bugs in well cavity | Fixed Fortran boundary crossing in `path_fixed.f` |
@@ -221,7 +221,7 @@ Every difference from the original programs is documented in [CHANGES_FROM_ORIGI
 | :--- | :--- |
 | [User Guide](docs/USER_GUIDE.md) | Using the desktop program: transfer, summing, export, results |
 | [Materials and XCOM](docs/MATERIALS.md) | Creating materials, changing sample density |
-| [Summing-Factor Uncertainty](docs/TCS_UNCERTAINTY.md) | Method, inputs and limits of u(C) |
+| [TCS Correction Factor Uncertainty](docs/TCS_UNCERTAINTY.md) | Method, inputs and limits of u(C) |
 | [CLI Integration Guide](docs/CLI_INTEGRATION_GUIDE.md) | Command line, exit codes, calling EffSuite from other software |
 | [Changes from the Originals](docs/CHANGES_FROM_ORIGINALS.md) | Every physics, source and data difference from EFFTRAN, MEFFTRAN and WEFFTRAN |
 | [Well Spatial Model](docs/WELL_SPATIAL_MODEL.md) | The well-detector summing model and its evidence |
