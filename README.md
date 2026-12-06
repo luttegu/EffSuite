@@ -1,7 +1,7 @@
 # EffSuite — Gamma Spectrometry Efficiency Transfer & Summing Suite
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.6.0-yellow.svg" alt="Version 0.6.0" />
+  <img src="https://img.shields.io/badge/Version-0.6.1-yellow.svg" alt="Version 0.6.1" />
   <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg" alt="Python Version" />
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-0078D6.svg" alt="Windows Platform" />
   <img src="https://img.shields.io/badge/Genie%202000-CAM%20%7C%20CAL%20%7C%20NLB%20%7C%20CTF-8A2BE2.svg" alt="Genie 2000 Integration" />
@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/License-GPL--3.0%20%2F%20Vidmar%20Attribution-orange.svg" alt="License" />
 </p>
 
-*EffSuite (v0.6.0) built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.*
+*EffSuite (v0.6.1) built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.*
 
 ---
 
@@ -129,11 +129,11 @@ The GUI tabs follow the order of a gamma spectrometry analysis:
 * **Start**: choose Complete analysis, Efficiency transfer only or True coincidence summing only; load an example or a saved project.
 * **Detector**: crystal dimensions, dead layers, core hole, end cap and materials, with a dimensioned cross-section that updates as you type.
 * **Standard & Sample**: the sample and the standard side by side (filling height, container, density, matrix). With True coincidence summing only, the tab is renamed **Sample**, only the sample is needed and the Standard column is hidden.
-* **Efficiency**: import the standard calibration (Genie `.CAL`, GammaVision `.EFT`, CSV/text), transfer it to the sample, see the efficiency curves, and export the sample `.CAL` / `.EFT`.
+* **Efficiency**: import the standard calibration (Genie `.CAL`, GammaVision `.EFT`, CSV/text), transfer it to the sample, see the efficiency curves, and export the sample `.CAL` / `.EFT` (the export buttons become available once the calculation has produced the file).
 * **Library / Certificate**: open a Genie `.NLB` / `.CTF` or a GammaVision `.LIB`, or type nuclides (`Co-60, Cs-134, Eu-152`). Calculates the TCS correction factors *C* and their uncertainty u(C), and exports corrected Genie or GammaVision (`.LIB` + `_gv.txt`) files.
 * **Material Editor** (separate window, opened with **Materials…** or **Edit** on the Detector and Standard & Sample pages): create materials from chemical formulas and a density; **Apply** generates the XCOM attenuation table and updates the material lists, while the other pages stay usable.
 * **Log**: engine stages, warnings and convergence diagnostics as the calculation runs.
-* **Menus**: File (projects, result folder), Tools (Material Editor…, Default data folder…), Help (guides, Disclaimer…, About EffSuite, Check for updates…, Check for updates at startup).
+* **Menus**: File (projects, result folder), Tools (Material Editor…, Default data folder…), Help (Workflow guide with F1, other guides, Disclaimer…, About EffSuite, Check for updates…, Check for updates at startup).
 
 Step-by-step instructions: [User Guide](docs/USER_GUIDE.md).
 
@@ -287,4 +287,4 @@ Build_Installer.bat
 * **NIST XCOM**: Photon cross-sections database developed by M.J. Berger and J.H. Hubbell, National Institute of Standards and Technology (NIST). Its program notice grants permission for **non-commercial use only**.
 * **Qt / PySide6** (LGPL-3.0), **libquadmath** (LGPL-2.1) and the Python packages: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-*EffSuite (v0.6.0) built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.*
+*EffSuite (v0.6.1) built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.*

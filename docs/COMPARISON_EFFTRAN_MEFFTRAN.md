@@ -1,6 +1,6 @@
 # EffSuite compared with EFFTRAN and MEFFTRAN on routine measurements
 
-Calculated with EffSuite 0.5.4; engines and results are unchanged in 0.6.0 · 759 routine sample analyses from 5 January to 27 November 2026 · December 2026
+Calculated with EffSuite 0.5.4; engines and results are unchanged in 0.6.1 · 759 routine sample analyses from 5 January to 27 November 2026 · December 2026
 
 ## Summary
 

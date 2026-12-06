@@ -191,7 +191,6 @@ QTabBar::tab:selected {{
     color: {TEXT};
     border: 1px solid {CONTROL_BORDER};
     border-radius: 7px;
-    font-weight: 600;
 }}
 QTabBar::tab:disabled {{
     color: {TEXT_TERTIARY};
@@ -236,7 +235,7 @@ QHeaderView::section {{
     border: none;
     border-bottom: 1px solid {SEPARATOR};
     border-right: 1px solid {HAIRLINE};
-    font-weight: 600;
+    font-weight: 500;
 }}
 QHeaderView::section:vertical {{
     border-bottom: 1px solid {HAIRLINE};
@@ -475,7 +474,6 @@ QPushButton[role="tinted"] {{
     background-color: {ACCENT_TINT};
     color: {ACCENT_TEXT};
     border: 1px solid {ACCENT_TINT};
-    font-weight: 600;
 }}
 QPushButton[role="tinted"]:hover {{
     background-color: {ACCENT_TINT_HOVER};
@@ -492,7 +490,6 @@ QPushButton[role="danger"] {{
     background-color: {DANGER_TINT};
     color: {DANGER_TEXT};
     border: 1px solid {DANGER_TINT};
-    font-weight: 600;
 }}
 QPushButton[role="danger"]:hover {{
     background-color: {DANGER_TINT_HOVER};
@@ -655,11 +652,6 @@ QLabel[role="pageTitle"] {{
     font-weight: 600;
     color: {TEXT};
 }}
-QLabel[role="stepTitle"] {{
-    font-size: 10.5pt;
-    font-weight: 600;
-    color: {TEXT};
-}}
 QLabel[role="secondary"] {{
     color: {TEXT_SECONDARY};
 }}
@@ -680,7 +672,7 @@ QLabel[role="fieldLabel"] {{
 }}
 QLabel[role="columnHeader"] {{
     color: {TEXT_SECONDARY};
-    font-weight: 600;
+    font-weight: 500;
     padding: 4px 2px;
 }}
 QLabel[role="chip"] {{
@@ -691,7 +683,6 @@ QLabel[role="chip"] {{
     font-size: 9pt;
 }}
 QLabel[role="status"] {{
-    font-weight: 600;
     color: {TEXT};
 }}
 QLabel[role="helpText"] {{

@@ -1,5 +1,17 @@
 # Release Notes
 
+## EffSuite 0.6.1 (December 2026)
+
+GUI layout and behaviour. The engines and all results are unchanged.
+
+- **Export buttons** stay greyed out until the file they export exists (after the calculation, and for a corrected library or certificate only once its `.NLB` / `.LIB` / `.CTF` is open). Their tooltip says what is missing. Before, they were always active and showed an error when clicked too early.
+- **One title per page:** each step page shows "Step N of M" above a single title, instead of a page title and a step line with the same text.
+- **Fewer strong buttons:** the import buttons (**Import standard efficiency…**, **Open library…**, **Open Genie certificate…**) are now tinted, so the **Next** / **Run** button is the only solid one on a page. Fewer labels are bold.
+- **Result tables:** the columns share the width and each header is aligned like its values. An empty library or certificate table says how to fill it.
+- **Disclaimer** shown as a caution (amber), not as an error (red).
+- **Large geometry view:** the dimension list is shown once, in the drawing; the panel below it now only shows input errors.
+- The top-bar **Help** button is removed; **Help → Workflow guide** opens with F1.
+
 ## EffSuite 0.6.0 (December 2026)
 
 Project files as `.eff`, and "TCS correction factor" as the name of C. The engines and all results are identical to 0.5.0.

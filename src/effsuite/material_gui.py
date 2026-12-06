@@ -63,7 +63,7 @@ class MaterialEditor(QWidget):
         # Which form field "Apply" selects the material in (set by set_target).
         self.target_label = QLabel()
         self.target_label.setTextFormat(Qt.TextFormat.RichText)
-        self.target_label.setProperty("notice", "info")
+        set_role(self.target_label, "secondary")
         bar.addWidget(self.target_label)
         self.set_target(None)
         return bar

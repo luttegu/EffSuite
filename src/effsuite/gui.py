@@ -9,8 +9,8 @@ from pathlib import Path
 import threading
 import time
 
-from PySide6.QtCore import QObject, QThread, Signal, Slot, Qt, QTimer, QRect, QSize, QPointF
-from PySide6.QtGui import QAction, QFont, QPainter, QPen, QColor, QIcon, QTextCharFormat, QTextCursor
+from PySide6.QtCore import QObject, QThread, Signal, Slot, Qt, QTimer, QRect, QSize, QPointF, QEvent
+from PySide6.QtGui import QAction, QKeySequence, QFont, QPainter, QPen, QColor, QIcon, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget,
                                QVBoxLayout, QHBoxLayout, QGridLayout, QFormLayout, QGroupBox, QLabel, QLineEdit, QComboBox, QPushButton, QTabWidget, QTableWidget, QTableWidgetItem, QHeaderView, QFileDialog, QMessageBox, QPlainTextEdit, QSpinBox, QDoubleSpinBox, QCheckBox, QSplitter, QScrollArea, QStyledItemDelegate, QFrame, QRadioButton, QButtonGroup, QDialog, QListView, QSizePolicy, QProgressDialog, QTextBrowser)
 
@@ -143,6 +143,18 @@ def _field_label(label, unit):
     lbl.setToolTip(f"{label} ({unit})")
     set_role(lbl, "fieldLabel")
     return lbl
+
+
+def _page_title(text):
+    """Page title label."""
+    heading = QLabel(text)
+    heading.setTextFormat(Qt.TextFormat.PlainText)
+    set_role(heading, "pageTitle")
+    # Large text reads better slightly tightened (Qt style sheets cannot set tracking).
+    hfont = heading.font()
+    hfont.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 98.5)
+    heading.setFont(hfont)
+    return heading
 
 
 def form_value(edit, label, unit):
@@ -480,6 +492,35 @@ def _num_item(text, *, editable=True, bold=False, bg=None, fg=None,
     return item
 
 
+def _align_headers(table, alignments):
+    """Align each column header like the values below it."""
+    for column, alignment in enumerate(alignments):
+        table.horizontalHeaderItem(column).setTextAlignment(alignment|Qt.AlignmentFlag.AlignVCenter)
+
+
+class _EmptyHint(QLabel):
+    """Centred hint shown over a table while it has no rows."""
+    def __init__(self, table, text):
+        super().__init__(text, table.viewport())
+        set_role(self, "secondary")
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setWordWrap(True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self.table = table
+        table.viewport().installEventFilter(self)
+        model = table.model()
+        model.rowsInserted.connect(self._update)
+        model.rowsRemoved.connect(self._update)
+        model.modelReset.connect(self._update)
+        self._update()
+    def eventFilter(self, watched, event):
+        if event.type()==QEvent.Type.Resize:
+            self.setGeometry(watched.rect())
+        return False
+    def _update(self, *unused):
+        self.setVisible(self.table.rowCount()==0)
+
+
 class CalibrationTable(QTableWidget):
     def keyPressEvent(self, event):
         """Ctrl+V pastes a block of cells copied from Excel or a text file."""
@@ -644,6 +685,9 @@ class MainWindow(QMainWindow):
         # offered from the start (not only after a mode change).
         self.refresh_materials()
         self._loading = False
+        # Start with focus on the step tabs, so no input field shows a focus ring
+        # before the user has touched anything.
+        self.tabs.setFocus()
         QTimer.singleShot(100, self.check_first_run_disclaimer)
     def _build_top_bar(self, outer):
         """Top bar: geometry, software, workers, data folder and help buttons."""
@@ -698,11 +742,6 @@ class MainWindow(QMainWindow):
         self.workers.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.workers.setMinimumWidth(96)
         top.addWidget(self.workers)
-        sep_v3 = set_role(QFrame(), "vseparator")
-        top.addWidget(sep_v3)
-        help_btn = QPushButton("Help")
-        help_btn.clicked.connect(lambda:self.show_help_dialog("workflow"))
-        top.addWidget(help_btn)
         outer.addWidget(top_frame)
     def _build_tabs_and_log(self, outer):
         """The step tabs and, below them, the status line and the log panel."""
@@ -798,6 +837,8 @@ class MainWindow(QMainWindow):
             if pixmap is not None:
                 with_icon(action, pixmap)
             action.triggered.connect(topic)
+            if label=="Workflow guide":
+                action.setShortcut(QKeySequence(Qt.Key.Key_F1))
             help_menu.addAction(action)
         help_menu.addSeparator()
         action = QAction("Check for updates…", self)
@@ -829,17 +870,17 @@ class MainWindow(QMainWindow):
         vl.setSpacing(12)
 
         banner = QFrame()
-        banner.setProperty("notice", "danger")
+        banner.setProperty("notice", "warning")
         bl = QVBoxLayout(banner)
         bl.setContentsMargins(16, 14, 16, 14)
         bl.setSpacing(6)
         t = QLabel("<b>Disclaimer</b>")
-        t.setStyleSheet(f"font-size:12pt;color:{theme.DANGER_TEXT};")
+        t.setStyleSheet(f"font-size:12pt;color:{theme.WARNING_TEXT};")
         bl.addWidget(t)
 
         msg = QLabel(
-            f"<p style='color:{theme.TEXT};font-size:10pt;line-height:1.45;margin:0;'>"
-            "Provided strictly on an <b>AS-IS</b> basis. <b>G. Lutter accepts NO responsibility or liability</b> "
+            f"<p style='color:{theme.TEXT};font-size:10pt;margin:0;'>"
+            "Provided strictly on an <b>AS-IS</b> basis. <b>G. Lutter accepts no responsibility or liability</b> "
             "under any circumstances for incorrect calculations, inaccurate analytical results, or damages resulting from software use. "
             "Users must independently verify all results."
             "</p>"
@@ -849,7 +890,7 @@ class MainWindow(QMainWindow):
         vl.addWidget(banner)
 
         note = QLabel(
-            f"<p style='font-size:9.5pt;color:{theme.TEXT_SECONDARY};margin:0;line-height:1.4;'>"
+            f"<p style='font-size:9.5pt;color:{theme.TEXT_SECONDARY};margin:0;'>"
             f"<b>EffSuite v{VERSION}</b>, built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.<br>"
             f"Physics engines based on EFFTRAN / MEFFTRAN / WEFFTRAN by Tim Vidmar and NIST XCOM."
             f"</p>"
@@ -880,8 +921,8 @@ class MainWindow(QMainWindow):
     def current_mode(self):
         """The selected geometry: "cylindrical", "marinelli" or "well"."""
         return self.mode.currentData()
-    def _page(self, title, scrollable=True):
-        """An empty tab page (optionally scrollable) with a title."""
+    def _page(self, title=None, scrollable=True):
+        """An empty tab page (optionally scrollable), with a title unless the step banner carries it."""
         outer = QWidget()
         outer.setObjectName("Page")
         outer_layout = QVBoxLayout(outer)
@@ -892,13 +933,8 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout(body)
         layout.setContentsMargins(16, 6, 16, 10)
         layout.setSpacing(8)
-        heading = QLabel(title)
-        set_role(heading, "pageTitle")
-        # Large text reads better slightly tightened (Qt style sheets cannot set tracking).
-        hfont = heading.font()
-        hfont.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 98.5)
-        heading.setFont(hfont)
-        layout.addWidget(heading)
+        if title:
+            layout.addWidget(_page_title(title))
         if scrollable:
             scroll = QScrollArea()
             scroll.setWidgetResizable(True)
@@ -934,20 +970,24 @@ class MainWindow(QMainWindow):
             keys.append(self.summing_source)
         return keys
     def _step_banner(self, key, title_text, description="", input_req=None, extra_widgets=None):
-        """Step line at the top of a page: step number and title, expected input, page buttons."""
+        """Page heading: "Step N of M" above the page title, expected input, page buttons."""
         frame = QFrame()
         frame.setObjectName("StepBanner")
         fl = QHBoxLayout(frame)
         fl.setContentsMargins(0, 0, 0, 0)
         fl.setSpacing(8)
-        h = QLabel(f"<b>{title_text}</b>")
-        set_role(h, "stepTitle")
-        fl.addWidget(h)
-        self._banners[key] = (h, title_text)
+        heading = QVBoxLayout()
+        heading.setSpacing(0)
+        step = set_role(QLabel(), "caption")
+        title = _page_title(title_text)
+        heading.addWidget(step)
+        heading.addWidget(title)
+        fl.addLayout(heading)
+        self._banners[key] = (step, title, title_text)
         if input_req:
             req = QLabel(f"Input: <span style='color:{theme.TEXT}'>{input_req}</span>")
             set_role(req, "chip")
-            fl.addWidget(req)
+            fl.addWidget(req, 0, Qt.AlignmentFlag.AlignBottom)
         fl.addStretch()
         if extra_widgets:
             for w in extra_widgets:
@@ -999,15 +1039,16 @@ class MainWindow(QMainWindow):
             self.tabs.setTabVisible(self.tab_index(key), key in keys)
         total = len(keys)-1
         if "source" in self._banners:
-            label, _ = self._banners["source"]
-            self._banners["source"] = (label, "Sample geometry (Standard not needed for coincidence summing)"
-                                       if self.workflow=="summing" else "Standard & Sample geometries")
+            step, title, _ = self._banners["source"]
+            self._banners["source"] = (step, title, "Sample geometry"
+                                       if self.workflow=="summing" else "Standard and Sample geometries")
             self.tabs.setTabText(self.tab_index("source"),
                                  "Sample" if self.workflow=="summing" else "Standard && Sample")   # "&&" shows a single "&"
         for i, key in enumerate(keys[1:], 1):
             if key in self._banners:
-                label, title = self._banners[key]
-                label.setText(f"<b>Step {i} of {total}: {title}</b>")
+                step, title, text = self._banners[key]
+                step.setText(f"Step {i} of {total}")
+                title.setText(text)
         summing_only = self.workflow=="summing"
         for key, button in self._nav_next.items():
             if key not in keys:
@@ -1044,6 +1085,7 @@ class MainWindow(QMainWindow):
         if hasattr(self, "btn_export_cal_on_sum"):
             for btn in self.btn_export_cal_on_sum.values():
                 btn.setVisible(self.workflow=="both")
+        self._sync_export_buttons()
     def needs_text(self):
         """HTML list of the files the chosen workflow needs (Start page)."""
         items = ["<b>Detector (.txt)</b> from <code>Data/Detector</code>",
@@ -1109,6 +1151,7 @@ class MainWindow(QMainWindow):
             old.deleteLater()
         self._banners = {}
         self._nav_next = {}
+        self._export_buttons = []   # (button, "cal" | "nlb" | "ctf" | "summing")
         self._workflow_radios = {}
         self._source_radios = {}
         mode = self.current_mode()
@@ -1198,7 +1241,7 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(page, "Start")
     def _build_detector_tab(self, mode):
         """The Detector page: model form and live geometry preview."""
-        page, layout = self._page("Detector geometry and materials")
+        page, layout = self._page()
         if mode=="well":
             untested_banner = QFrame()
             untested_banner.setProperty("notice", "warning")
@@ -1239,8 +1282,8 @@ class MainWindow(QMainWindow):
         return button
     def _build_source_tab(self, mode):
         """The Standard & Sample page: sample and standard forms and their preview."""
-        page, layout = self._page("Standard and Sample geometries")
-        layout.addWidget(self._step_banner("source", "Standard & Sample geometries", input_req="Data\\Standard\\*.txt",
+        page, layout = self._page()
+        layout.addWidget(self._step_banner("source", "Standard and Sample geometries", input_req="Data\\Standard\\*.txt",
                                            extra_widgets=[self._materials_button()]))
         self.source_hint = QLabel("Coincidence summing only needs the Sample. The Standard (reference "
                                   "calibration source) is used only for efficiency transfer, so it is hidden.")
@@ -1263,11 +1306,11 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(page, "Standard && Sample")   # "&&" shows a single "&"
     def _build_efficiency_tab(self):
         """The Efficiency page: reference calibration table, chart and export buttons."""
-        page, layout = self._page("Efficiency transfer")
-        layout.addWidget(self._step_banner("efficiency", "Reference efficiency calibration (.CAL / .EFT)",
+        page, layout = self._page()
+        layout.addWidget(self._step_banner("efficiency", "Efficiency transfer",
                                            input_req="Data\\Calibration\\*.CAL, *.EFT, *.txt, *.csv (0 &lt; ε &le; 1)"))
         controls = QHBoxLayout()
-        load = with_icon(set_role(QPushButton("Import standard efficiency (.CAL / .EFT / CSV)…"), "primary"), OPEN)
+        load = with_icon(set_role(QPushButton("Import standard efficiency (.CAL / .EFT / CSV)…"), "tinted"), OPEN)
         load.clicked.connect(self.import_calibration)
         transfer = with_icon(QPushButton("Calculate transfer only"), RUN)
         transfer.clicked.connect(partial(self.calculate, "transfer"))
@@ -1275,6 +1318,7 @@ class MainWindow(QMainWindow):
         export.clicked.connect(self.export_calibration)
         self.btn_export_sum_on_eff = with_icon(set_role(QPushButton("Export corrected library (.NLB / .LIB)…"), "tinted"), SAVE)
         self.btn_export_sum_on_eff.clicked.connect(lambda:self.export_genie(self.summing_source))
+        self._export_buttons += [(export, "cal"), (self.btn_export_sum_on_eff, "summing")]
         for b in (load, transfer, export, self.btn_export_sum_on_eff):
             controls.addWidget(b)
         controls.addStretch()
@@ -1284,13 +1328,13 @@ class MainWindow(QMainWindow):
         self.efficiency.setMinimumHeight(170)
         self.efficiency.setHorizontalHeaderLabels(["E [keV]",
                                                    "Standard ε", "Standard u [%]", "Sample ε (transferred)", "Sample u [%]", "Transfer factor F_ε"])
-        self.efficiency.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-        self.efficiency.horizontalHeader().setStretchLastSection(True)
+        # Equal stretched columns with right-aligned headers: a single stretched last
+        # column left its numbers far from the header text on wide windows.
+        self.efficiency.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        _align_headers(self.efficiency, [Qt.AlignmentFlag.AlignRight]*6)
         self.efficiency.itemChanged.connect(self.changed)
         layout.addWidget(self.efficiency, 3)
         self.efficiency.setItemDelegate(CalibrationDelegate(self.efficiency))
-        for column, width in enumerate((110, 190, 150, 200, 150, 180)):
-            self.efficiency.setColumnWidth(column, width)
         self.efficiency.verticalHeader().setDefaultSectionSize(25)
         self.chart = None
         try:
@@ -1308,11 +1352,11 @@ class MainWindow(QMainWindow):
     def _build_summing_tabs(self):
         """The Certificate and Library pages (only the one chosen on the Start page is shown)."""
         for kind, title in [("ctf", "Certificate"), ("nlb", "Library")]:
-            page, layout = self._page("True coincidence summing: "+("Genie certificate (.CTF)" if kind=="ctf" else "nuclide library (Genie .NLB / GammaVision .LIB)"))
+            page, layout = self._page()
             need = "Data\\Certificates\\*.CTF (Genie)" if kind=="ctf" else "Data\\NuclideLibrary\\*.NLB (Genie), *.LIB (GammaVision)"
             layout.addWidget(self._step_banner(kind, "Coincidence summing: "+("certificate (.CTF)" if kind=="ctf" else "nuclide library (.NLB / .LIB)"), input_req=need))
             bar = QHBoxLayout()
-            load = with_icon(set_role(QPushButton("Open "+("Genie certificate (.CTF)…" if kind=="ctf" else "library (.NLB / GammaVision .LIB)…")), "primary"), OPEN)
+            load = with_icon(set_role(QPushButton("Open "+("Genie certificate (.CTF)…" if kind=="ctf" else "library (.NLB / GammaVision .LIB)…")), "tinted"), OPEN)
             load.clicked.connect(partial(self.import_genie, kind))
             process = with_icon(QPushButton("Calculate summing only"), RUN)
             process.clicked.connect(partial(self.process_genie, kind))
@@ -1321,6 +1365,7 @@ class MainWindow(QMainWindow):
             export_cal = with_icon(set_role(QPushButton("Export sample efficiency (.CAL / .EFT)…"), "tinted"), SAVE)
             export_cal.clicked.connect(self.export_calibration)
             self.btn_export_cal_on_sum[kind] = export_cal
+            self._export_buttons += [(export, kind), (export_cal, "cal")]
             switch = QPushButton("Switch to "+("nuclide library (.NLB / .LIB)" if kind=="ctf" else "certificate (.CTF)"))
             other = "nlb" if kind=="ctf" else "ctf"
             switch.clicked.connect(lambda checked=False, o=other:(self.set_workflow(summing_source=o),
@@ -1335,7 +1380,7 @@ class MainWindow(QMainWindow):
                 self.nuclides.setPlaceholderText("e.g. Co-60, Cs-134, Eu-152, Ba-133, Y-88 (filled from the .NLB / .LIB)")
                 self.nuclides.textEdited.connect(self.changed)
                 nbar = QHBoxLayout()
-                nlbl = QLabel("<b>Nuclides:</b>")
+                nlbl = QLabel("Nuclides")
                 nbar.addWidget(nlbl)
                 nbar.addWidget(self.nuclides, 1)
                 layout.addLayout(nbar)
@@ -1343,12 +1388,14 @@ class MainWindow(QMainWindow):
             table = QTableWidget(0, 5)
             table.setAlternatingRowColors(True)
             table.setHorizontalHeaderLabels(["Nuclide", "Energy E [keV]", "TCS correction factor C", "u(C) [%] (k=1)", "Not computed"])
-            table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-            table.horizontalHeader().setStretchLastSection(True)
-            table.setColumnWidth(0, 140)
-            table.setColumnWidth(1, 160)
-            table.setColumnWidth(2, 190)
-            table.setColumnWidth(3, 150)
+            header = table.horizontalHeader()
+            header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+            header.setSectionResizeMode(4, QHeaderView.ResizeMode.Fixed)   # holds only "*"
+            table.setColumnWidth(4, 130)
+            right = Qt.AlignmentFlag.AlignRight
+            _align_headers(table, [Qt.AlignmentFlag.AlignLeft, right, right, right, Qt.AlignmentFlag.AlignHCenter])
+            _EmptyHint(table, "No lines yet. Open a Genie certificate (.CTF)" if kind=="ctf" else
+                       "No nuclides yet. Open a library (.NLB / .LIB), or type nuclides above and calculate")
             table.verticalHeader().setDefaultSectionSize(25)
             table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
             layout.addWidget(table, 1)
@@ -1367,7 +1414,7 @@ class MainWindow(QMainWindow):
     def _tcs_input_row(self, kind):
         """Inputs of the TCS uncertainty: u(ε_peak), u(ε_total), their correlation, on/off."""
         row = QHBoxLayout()
-        label = QLabel("<b>TCS uncertainty inputs:</b>")
+        label = QLabel("TCS uncertainty inputs")
         label.setToolTip("Relative standard uncertainties (k=1) of the peak and total efficiencies computed by the "
                          "detector model. They are propagated to u(C) through sensitivity coefficients. "
                          "Defaults are assumptions; enter your laboratory's values. See docs/TCS_UNCERTAINTY.md.")
@@ -1487,6 +1534,7 @@ class MainWindow(QMainWindow):
         self.certificate_file = None
         self.calibration_template = None
         self.last_task = None
+        self._sync_export_buttons()
         self.data_directory = data_dir
         self._show_data_directory()
         self.refresh_materials()
@@ -1888,6 +1936,7 @@ class MainWindow(QMainWindow):
         self.certificate_rows = []
         self.library_file = None
         self.certificate_file = None
+        self._sync_export_buttons()
         self.refresh_geometry()
         self.draw_chart()
     def load_example(self, *unused):
@@ -2089,6 +2138,7 @@ class MainWindow(QMainWindow):
         elif result["summing"]:
             self.tabs.setCurrentIndex(self.tab_index(self.summing_source))
         self._loading = False
+        self._sync_export_buttons()
         self.status.setText("Completed: "+result["output_directory"])
         self.append_log("Saved "+result["output_directory"])
         for warning in result["warnings"]:
@@ -2235,6 +2285,19 @@ class MainWindow(QMainWindow):
         if rows:
             self.nuclides.setText(", ".join(dict.fromkeys(str(r["nuclide"]) for r in rows)))
         self.calculate("summing")
+    def _sync_export_buttons(self):
+        """Enable an export button only once the result it writes exists."""
+        for button, kind in getattr(self, "_export_buttons", []):
+            if kind=="cal":
+                ready = bool(self.transfer_result)
+                why = "Calculate the efficiency transfer first"
+            else:
+                source = self.summing_source if kind=="summing" else kind
+                ready = bool(self.summing_result and (self.library_file if source=="nlb" else self.certificate_file))
+                why = ("Open the "+("library (.NLB / .LIB)" if source=="nlb" else "certificate (.CTF)")
+                       +" and calculate coincidence summing first")
+            button.setEnabled(ready)
+            button.setToolTip("" if ready else why)
     def populate_summing(self):
         """Fill the library and certificate tables (factor, or * when not corrected)."""
         from .software import match_factor
@@ -2271,6 +2334,7 @@ class MainWindow(QMainWindow):
                 table.setItem(i, 2, fac_item)
                 table.setItem(i, 3, u_item)
                 table.setItem(i, 4, ast_item)
+        self._sync_export_buttons()
     def _ask_new_export_path(self, title, default_path, extension, description, allow_csv=False):
         """Ask where to save an export. Only the file's real format is offered.
 

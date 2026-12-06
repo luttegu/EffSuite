@@ -84,6 +84,13 @@ class ClassicGuiTests(unittest.TestCase):
         self.assertEqual(self.window.summing_result["project"]["detector"],project["detector"])
         self.assertEqual(self.window.library_table.rowCount(),len(self.window.summing_result["summing"]))
         self.assertTrue((self.root/"result/results.json").exists())
+        # Exports are enabled only once their result exists: the sample efficiency now;
+        # not the library, since no .NLB / .LIB file was opened (typed nuclide list).
+        exports={kind:[b for b,k in self.window._export_buttons if k==kind] for kind in ("cal","nlb")}
+        self.assertTrue(all(b.isEnabled() for b in exports["cal"]))
+        self.assertFalse(any(b.isEnabled() for b in exports["nlb"]))
+        self.window.changed()
+        self.assertFalse(any(b.isEnabled() for b in exports["cal"]))
     def test_material_editor_runs_xcom_and_refreshes_model_choices(self):
         editor=self.window.material_editor
         editor.set_definition({'name':'GUI_test_water','density_g_cm3':1.,'components':[{'formula':'H2O','weight':1.}]})
@@ -187,7 +194,7 @@ class ClassicGuiTests(unittest.TestCase):
         self.assertEqual(preview.source.currentText(), 'Sample')
         for live in (preview, w.diagram.live_widget):
             self.assertFalse(live.source.model().item(live.source.findText('Standard')).isEnabled())
-        self.assertIn("Standard not needed", w._banners["source"][0].text())
+        self.assertEqual(w._banners["source"][1].text(), "Sample geometry")
         self.assertEqual(w._nav_next["detector"].text(), "Next: Sample")
         self.assertFalse([m for m in w.missing_items() if "Standard" in m[1]])
         # Back to complete analysis: the standard (with its values) returns.

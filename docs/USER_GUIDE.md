@@ -1,4 +1,4 @@
-# EffSuite User Guide — v0.6.0
+# EffSuite User Guide — v0.6.1
 
 > **Spectrometry software.** EffSuite reads and writes **Canberra / Mirion
 > Genie 2000** files (`.CAL`, `.NLB`, `.CTF`) and **ORTEC GammaVision** files
@@ -33,7 +33,7 @@ Then go through the tabs with **Start guided setup** and **Next**:
 materials are created in the **Material Editor** window (section 7).
 **Load built-in example** fills
 every tab with a working example, and **Open project…** opens a saved
-project.
+project. **Help → Workflow guide** (F1) describes each step.
 
 ### Software updates
 
@@ -271,7 +271,8 @@ the Genie CAM components registered. EffSuite tries the installed 32-bit and
   never overwritten.
 * **In the GUI.** The calculation itself exports the corrected files into its
   result folder. The **Export** buttons then copy that verified file to
-  the place you choose.
+  the place you choose. They stay greyed out until that file exists; their
+  tooltip says what is missing.
 * **`.CAL` template.** A `.CAL` export needs a vendor `.CAL` template with
   the same number of points as the transferred calibration. A `.CAL` imported
   as the reference supplies it; for a text/CSV calibration the GUI asks for

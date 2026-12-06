@@ -515,6 +515,7 @@ class GeometryDialog(QDialog):
         layout.addWidget(self.info)
         self.source.currentIndexChanged.connect(self.refresh)
         refresh.clicked.connect(self.refresh)
+        self.canvas.setFocus()   # no focus ring on the "Show" list at opening
         if hasattr(owner, 'detector_form'):
             owner.detector_form.changed.connect(self.refresh)
         if hasattr(owner, 'source_form'):
@@ -549,7 +550,11 @@ class GeometryDialog(QDialog):
             self.figure.clear()
             ax = self.figure.add_subplot(111)
             self.figure.subplots_adjust(left=.08, right=.66, bottom=.10, top=.92)
-            self.info.setText(draw_geometry(ax, self.owner.current_mode(), d, s, kind_label, compact=False))
+            # The figure already lists every dimension (and is what "Save" exports),
+            # so the panel below is only used for input errors.
+            draw_geometry(ax, self.owner.current_mode(), d, s, kind_label, compact=False)
+            self.info.hide()
             self.canvas.draw_idle()
         except Exception as exc:
             self.info.setText('Complete the detector inputs: '+str(exc))
+            self.info.show()
