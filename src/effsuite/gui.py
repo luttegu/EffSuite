@@ -10,6 +10,8 @@ import sys
 import threading
 import time
 
+import shiboken6
+
 from PySide6.QtCore import QObject, QThread, Signal, Slot, Qt, QTimer, QRect, QSize, QPointF, QEvent
 from PySide6.QtGui import QAction, QKeySequence, QFont, QPainter, QPen, QColor, QIcon, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget,
@@ -2710,7 +2712,12 @@ def main(project_file=None):
         window.load_project_file(project_file)
     # Started from main(), not MainWindow.__init__, so tests never reach the network.
     QTimer.singleShot(3000, window.auto_check_for_updates)
-    return app.exec()
+    code = app.exec()
+    # Delete the window and its dialogs while Python is still running. Left to
+    # PySide's exit handler, they were deleted during interpreter shutdown and
+    # the process crashed in pyside6.abi3.dll (seen after the first-run disclaimer).
+    shiboken6.delete(window)
+    return code
 
 
 if __name__=="__main__":

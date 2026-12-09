@@ -1,5 +1,9 @@
 # Release Notes
 
+## Unreleased
+
+- **Fixed: crash when closing the GUI** ("EffSuite_GUI.exe a cessé de fonctionner", fault in `pyside6.abi3.dll`). It happened after the window had closed, in sessions where a dialog had been opened, most often the first-run disclaimer right after installation. The window and its dialogs are now deleted before Python shuts down. Results were never affected.
+
 ## EffSuite 2026.12.09 (December 2026)
 
 - **Version from the build date**, as in GLysis2: `YYYY.MM.DD` (2026.12.09), then `2026.12.09.1`, `.2`, ... for the next builds the same day. `Build_Windows.bat` sets it. The main window title shows the build time `(compiled 2026-12-09 14:32)`, or `(sources)` when EffSuite runs from the sources. Dated versions are newer than 0.6.1 for **Help → Check for updates**.

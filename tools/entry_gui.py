@@ -12,8 +12,12 @@ if __name__=="__main__":
         # This log must also record a failed import of the package itself.
         path=Path.home()/"Documents/EffSuite/Logs"
     path.mkdir(parents=True,exist_ok=True)
+    # A raw descriptor no Python object owns: it stays open through interpreter
+    # shutdown, where PySide's exit cleanup can still crash. A file object from
+    # the with block below was already closed then, and the crash went unlogged.
+    import os
+    faulthandler.enable(os.open(path/"gui_startup.log",os.O_WRONLY|os.O_APPEND|os.O_CREAT))
     with (path/"gui_startup.log").open("a",encoding="utf-8",buffering=1) as log:
-        faulthandler.enable(log)
         try:
             from effsuite.gui import main
             # Windows passes the file here when an associated .eff file is opened.
