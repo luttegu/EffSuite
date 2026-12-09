@@ -1,4 +1,4 @@
-# EffSuite Architecture — v0.6.1
+# EffSuite Architecture
 
 *For developers. The physics is described in
 [CHANGES_FROM_ORIGINALS.md](CHANGES_FROM_ORIGINALS.md), and the well model in

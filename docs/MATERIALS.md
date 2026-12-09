@@ -1,4 +1,4 @@
-# Materials and XCOM — EffSuite 0.6.1
+# Materials and XCOM
 
 The original Material.xls takes up to ten chemical formulas, relative weights
 and a separately entered bulk density. Its Save action runs XCOM to create a
