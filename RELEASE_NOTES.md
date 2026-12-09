@@ -1,6 +1,6 @@
 # Release Notes
 
-## Unreleased
+## EffSuite 2026.12.09.2 (December 2026)
 
 - **Fixed: crash when closing the GUI** ("EffSuite_GUI.exe a cessé de fonctionner", fault in `pyside6.abi3.dll`). It happened after the window had closed, in sessions where a dialog had been opened, most often the first-run disclaimer right after installation. The window and its dialogs are now deleted before Python shuts down. Results were never affected.
 - **Fixed: "Open the EffSuite User Guide" failed after installation**, and the Start-menu documentation shortcuts did nothing: they opened `.md` files, which Windows has no program for by default. The build now converts the documentation to HTML pages (`docs\*.html`), and the shortcuts open them in the browser.
