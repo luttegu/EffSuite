@@ -1,6 +1,6 @@
 # Release Notes
 
-## Next release
+## EffSuite 2026.12.09 (December 2026)
 
 - **Version from the build date**, as in GLysis2: `YYYY.MM.DD` (2026.12.09), then `2026.12.09.1`, `.2`, ... for the next builds the same day. `Build_Windows.bat` sets it. The main window title shows the build time `(compiled 2026-12-09 14:32)`, or `(sources)` when EffSuite runs from the sources. Dated versions are newer than 0.6.1 for **Help → Check for updates**.
 
