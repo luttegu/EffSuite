@@ -247,7 +247,7 @@ EffSuite/
 ├── comparison/      # templates for the laboratory comparison tool
 ├── installer/       # Inno Setup script
 ├── third_party/     # original notices and licences
-└── *.bat            # Setup_Windows, Start_GUI, CLI, Run_Tests_Windows, Compare_Lab, Set_Version, Build_Windows, Build_Installer
+└── *.bat            # Setup_Windows, Start_GUI, CLI, Run_Tests_Windows, Compare_Lab, Build_Windows, Build_Installer
 ```
 
 Module-level details: [Architecture](docs/ARCHITECTURE.md).

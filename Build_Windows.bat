@@ -8,6 +8,9 @@ if not exist "%~dp0.venv\Scripts\python.exe" (
 pushd "%~dp0"
 ".venv\Scripts\python.exe" -m pip install pyinstaller
 if errorlevel 1 goto failed
+rem Version = compilation date (2026.12.09; 2026.12.09.1, .2, ... for the next builds the same day) and build time.
+".venv\Scripts\python.exe" tools\stamp_version.py
+if errorlevel 1 goto failed
 ".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean EffSuite.spec
 if errorlevel 1 goto failed
 for %%F in (README.md RELEASE_NOTES.md THIRD_PARTY_NOTICES.md) do copy /y "%%F" "dist\EffSuite\%%F" >nul

@@ -302,7 +302,7 @@ class ClassicGuiTests(unittest.TestCase):
     def test_window_title_and_icon_on_startup(self):
         # 1. Window title reflects current version
         from effsuite import __version__
-        self.assertIn(f"EffSuite v{__version__}", self.window.windowTitle())
+        self.assertIn(f"EffSuite {__version__}", self.window.windowTitle())
 
         # 2. Application icon is loaded and valid
         self.assertFalse(self.window.windowIcon().isNull())

@@ -6,8 +6,10 @@ Usage:
     python tools/set_version.py --show
 
 Examples:
-    python tools/set_version.py 0.4.1
-    python tools/set_version.py 1.0.0
+    python tools/set_version.py 2026.12.09
+    python tools/set_version.py 2026.12.09.1
+
+Build_Windows.bat sets the version to the compilation date (tools/stamp_version.py).
 """
 
 import argparse
@@ -16,6 +18,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def numeric_version(version: str) -> str:
+    """Four numbers without leading zeros, for the Windows file version (2026.12.09 -> 2026.12.9.0)."""
+    parts = [str(int(p)) for p in version.split(".")]
+    return ".".join(parts + ["0"] * (4 - len(parts)))
+
+
 VERSION_FILES = {
     # 1. Python package definition
     ROOT / "src/effsuite/__init__.py": [
@@ -23,11 +32,13 @@ VERSION_FILES = {
     ],
     # 2. Pyproject TOML
     ROOT / "pyproject.toml": [
-        (r'version\s*=\s*["\'][^"\']+["\']', 'version = "{version}"'),
+        # PEP 440 form, without leading zeros (2026.12.09 -> 2026.12.9)
+        (r'version\s*=\s*["\'][^"\']+["\']', lambda v: f'version = "{".".join(str(int(p)) for p in v.split("."))}"'),
     ],
     # 3. Inno Setup script
     ROOT / "installer/EffSuite.iss": [
         (r'#define MyAppVersion\s*["\'][^"\']+["\']', '#define MyAppVersion "{version}"'),
+        (r'#define MyAppNumVersion\s*["\'][^"\']+["\']', lambda v: f'#define MyAppNumVersion "{numeric_version(v)}"'),
     ],
     # 4. GitHub README badge & attribution
     ROOT / "README.md": [
@@ -80,7 +91,7 @@ def set_version(new_version: str) -> None:
 
 def main():
     parser = argparse.ArgumentParser(description="EffSuite Version Management Utility")
-    parser.add_argument("version", nargs="?", help="New version string, digits and dots only, e.g. '0.4.1' (the updater and Inno Setup need this form)")
+    parser.add_argument("version", nargs="?", help="New version, digits and dots only, e.g. '2026.12.09' (the updater and Inno Setup need this form)")
     parser.add_argument("--show", action="store_true", help="Show current version")
 
     args = parser.parse_args()

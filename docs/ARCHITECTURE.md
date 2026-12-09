@@ -119,7 +119,13 @@ EffSuite/
 ```bat
 Setup_Windows.bat                          :: create .venv and install dependencies
 .venv\Scripts\python.exe tools\run_tests.py :: all test modules in parallel (or Run_Tests_Windows.bat)
-Build_Windows.bat                          :: PyInstaller: dist\EffSuite\EffSuite_GUI.exe and EffSuite_CLI.exe
+Build_Windows.bat                          :: version = build date, then PyInstaller: dist\EffSuite\EffSuite_GUI.exe and EffSuite_CLI.exe
 Build_Installer.bat                        :: Inno Setup installer (installer\EffSuite.iss)
-python tools\set_version.py 0.6.1          :: set the version everywhere
+python tools\set_version.py 2026.12.09     :: set the version everywhere by hand
 ```
+
+The version is the compilation date. `Build_Windows.bat` runs `tools\stamp_version.py` before PyInstaller: the
+version becomes `YYYY.MM.DD` (2026.12.09), then `2026.12.09.1`, `.2`, ... for the next builds the same day, and
+`__build_time__` the date and time of the build. The main window title shows `(compiled 2026-12-09 14:32)` in the
+built program and `(sources)` when EffSuite runs from the sources. The installer's Windows file version has no
+leading zeros (`2026.12.9.1`); `pyproject.toml` gets the same PEP 440 form (`2026.12.9.1`).

@@ -1,6 +1,10 @@
 """EffSuite — Gamma spectrometry efficiency transfer and coincidence summing suite."""
 
+# Build_Windows.bat sets both (tools/stamp_version.py): the version is the compilation date, YYYY.MM.DD, then
+# YYYY.MM.DD.1, .2, ... for the next builds the same day; the build time is shown in the main window title
+# ("" before the first compilation).
 __version__ = "0.6.1"
+__build_time__ = ""
 
 import os
 

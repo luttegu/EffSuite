@@ -6,6 +6,7 @@ import json
 import math
 import multiprocessing
 from pathlib import Path
+import sys
 import threading
 import time
 
@@ -20,6 +21,7 @@ from .suite import VERSION, read_project_file, run_project, validate_project, wr
 from .parallel_coincidence import CalculationCancelled, CoincidenceError
 from . import tcs_uncertainty
 from . import updater
+from . import __build_time__
 from .qt_icons import icon, with_icon, OPEN, SAVE, FOLDER, RUN, STOP, NEXT, CLEAR, INFO, WARNING
 from . import gui_theme as theme
 from .gui_theme import app_stylesheet, set_role, set_size
@@ -654,7 +656,8 @@ class MainWindow(QMainWindow):
         self._pending_release = None
         self._download_dialog = None
         self._download_cancel = None
-        self.setWindowTitle(f"EffSuite v{VERSION} — EFFTRAN / MEFFTRAN / WEFFTRAN")
+        compiled = (f" (compiled {__build_time__})" if __build_time__ else "") if getattr(sys, "frozen", False) else " (sources)"
+        self.setWindowTitle(f"EffSuite {VERSION}{compiled} — EFFTRAN / MEFFTRAN / WEFFTRAN")
         screen = QApplication.primaryScreen()
         avail = screen.availableGeometry() if screen else None
         init_w = min(1920, int(avail.width()*0.96)) if avail else 1680

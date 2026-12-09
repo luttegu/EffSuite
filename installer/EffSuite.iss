@@ -5,6 +5,8 @@
 
 #define MyAppName "EffSuite"
 #define MyAppVersion "0.6.1"
+; Windows file version: numbers only, no leading zeros (tools/set_version.py)
+#define MyAppNumVersion "0.6.1.0"
 #define MyAppPublisher "GL"
 #define MyAppURL "https://github.com/luttegu/EffSuite"
 #define MyAppExeName "EffSuite_GUI.exe"
@@ -62,11 +64,11 @@ ChangesEnvironment=yes
 ChangesAssociations=yes
 
 ; --- Version Metadata Embedded in Setup.exe ---
-VersionInfoVersion={#MyAppVersion}
+VersionInfoVersion={#MyAppNumVersion}
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription=EffSuite Efficiency Transfer & True Coincidence Summing Suite (Beta)
 VersionInfoProductName={#MyAppName}
-VersionInfoProductVersion={#MyAppVersion}
+VersionInfoProductVersion={#MyAppNumVersion}
 VersionInfoCopyright=Copyright (C) 2026 {#MyAppPublisher}
 
 [Languages]
