@@ -34,6 +34,13 @@ if "%ISCC_PATH%"=="" (
     exit /b 1
 )
 
+rem The Start-menu documentation shortcuts open these pages; a dist folder
+rem built before they existed would leave the shortcuts pointing at nothing.
+".venv\Scripts\python.exe" -m pip install --quiet markdown
+if errorlevel 1 goto :failed
+".venv\Scripts\python.exe" tools\docs_to_html.py dist\EffSuite
+if errorlevel 1 goto :failed
+
 echo Using compiler: "!ISCC_PATH!"
 echo Compiling installer\EffSuite.iss...
 echo.

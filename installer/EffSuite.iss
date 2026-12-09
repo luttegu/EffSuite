@@ -115,11 +115,11 @@ Name: "{group}\Folders\Calculation Results"; Filename: "{app}\Results"; Check: U
 Name: "{group}\Folders\Application Directory"; Filename: "{app}"
 
 ; Technical Documentation Shortcuts
-Name: "{group}\Documentation\User Guide (Markdown)"; Filename: "{app}\docs\USER_GUIDE.md"
-Name: "{group}\Documentation\Materials Reference"; Filename: "{app}\docs\MATERIALS.md"
-Name: "{group}\Documentation\Summing Factor Uncertainty"; Filename: "{app}\docs\TCS_UNCERTAINTY.md"
-Name: "{group}\Documentation\Validation Report (D2, W1)"; Filename: "{app}\docs\VALIDATION.md"
-Name: "{group}\Documentation\Third-Party Notices"; Filename: "{app}\THIRD_PARTY_NOTICES.md"
+Name: "{group}\Documentation\User Guide"; Filename: "{app}\docs\USER_GUIDE.html"
+Name: "{group}\Documentation\Materials Reference"; Filename: "{app}\docs\MATERIALS.html"
+Name: "{group}\Documentation\Summing Factor Uncertainty"; Filename: "{app}\docs\TCS_UNCERTAINTY.html"
+Name: "{group}\Documentation\Validation Report (D2, W1)"; Filename: "{app}\docs\VALIDATION.html"
+Name: "{group}\Documentation\Third-Party Notices"; Filename: "{app}\THIRD_PARTY_NOTICES.html"
 Name: "{group}\Documentation\Licence (GPL-3.0-or-later)"; Filename: "{app}\LICENSE.txt"
 Name: "{group}\Documentation\Material Composition Template (Excel)"; Filename: "{app}\Material_Composition.xlsx"
 
@@ -146,7 +146,7 @@ Root: HKA; Subkey: "Software\Classes\EffSuite.Project\shell\open\command"; Value
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\docs\USER_GUIDE.md"; Description: "Open the EffSuite User Guide"; Flags: postinstall shellexec skipifsilent unchecked
+Filename: "{app}\docs\USER_GUIDE.html"; Description: "Open the EffSuite User Guide"; Flags: postinstall shellexec skipifsilent unchecked
 ; Silent upgrade started by the in-app updater (/RELAUNCH=1): restart EffSuite.
 Filename: "{app}\{#MyAppExeName}"; Flags: nowait skipifnotsilent runasoriginaluser; Check: RelaunchRequested
 
