@@ -40,11 +40,10 @@ VERSION_FILES = {
         (r'#define MyAppVersion\s*["\'][^"\']+["\']', '#define MyAppVersion "{version}"'),
         (r'#define MyAppNumVersion\s*["\'][^"\']+["\']', lambda v: f'#define MyAppNumVersion "{numeric_version(v)}"'),
     ],
-    # 4. GitHub README badge & attribution
+    # 4. GitHub README badge
     ROOT / "README.md": [
         (r'https://img\.shields\.io/badge/Version-[^\s"]+-yellow\.svg" alt="Version [^"]+"',
          lambda v: f'https://img.shields.io/badge/Version-{v.replace("-", "--")}-yellow.svg" alt="Version {v}"'),
-        (r'\*EffSuite \(v?[^\)]+\) built by', '*EffSuite ({version}) built by'),
     ],
 }
 
