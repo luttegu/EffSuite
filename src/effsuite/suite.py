@@ -424,7 +424,7 @@ def render_report(result: dict) -> str:
     return (
         f'<!doctype html><html><meta charset="utf-8"><title>EffSuite result</title><style>{REPORT_STYLE}</style>'
         f"<h1>{escape(result['engine_name'])} — calculation result</h1>"
-        f'<p class="notice">Beta build v{VERSION}. Experimental gamma spectrometry efficiency transfer and coincidence '
+        f'<p class="notice">Beta build {VERSION}. Experimental gamma spectrometry efficiency transfer and coincidence '
         "summing engine. Factors multiply activity; correction below one is permitted for summing-in.</p>"
         f"<p>Job: {escape(result['job_id'])}<br>Created: {escape(result['created'])}</p>"
         f"{_report_chart(result)}{_exports_table(result)}"

@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/License-GPL--3.0%20%2F%20Vidmar%20Attribution-orange.svg" alt="License" />
 </p>
 
-*EffSuite (v0.6.1) built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.*
+*EffSuite (0.6.1) built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.*
 
 ---
 
@@ -287,4 +287,4 @@ Build_Installer.bat
 * **NIST XCOM**: Photon cross-sections database developed by M.J. Berger and J.H. Hubbell, National Institute of Standards and Technology (NIST). Its program notice grants permission for **non-commercial use only**.
 * **Qt / PySide6** (LGPL-3.0), **libquadmath** (LGPL-2.1) and the Python packages: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-*EffSuite (v0.6.1) built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.*
+*EffSuite (0.6.1) built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.*

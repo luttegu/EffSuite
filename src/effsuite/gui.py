@@ -681,7 +681,7 @@ class MainWindow(QMainWindow):
         self._build_menus()
         self.workers.valueChanged.connect(self.changed)
         self.setStyleSheet(app_stylesheet())
-        self.append_log(f"EffSuite v{VERSION} started")
+        self.append_log(f"EffSuite {VERSION} started")
         self.append_log("EffSuite built by ChatGPT, Gemini and Claude under the supervision of G. Lutter")
         self.append_log(f"Data directory: {self.data_directory or 'bundled assets'}")
         # Fill the material lists now, so the laboratory's own materials are
@@ -894,7 +894,7 @@ class MainWindow(QMainWindow):
 
         note = QLabel(
             f"<p style='font-size:9.5pt;color:{theme.TEXT_SECONDARY};margin:0;'>"
-            f"<b>EffSuite v{VERSION}</b>, built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.<br>"
+            f"<b>EffSuite {VERSION}</b>, built by ChatGPT, Gemini and Claude under the supervision of G. Lutter.<br>"
             f"Physics engines based on EFFTRAN / MEFFTRAN / WEFFTRAN by Tim Vidmar and NIST XCOM."
             f"</p>"
         )

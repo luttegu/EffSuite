@@ -445,7 +445,7 @@ def print_cli_banner():
     """Print the program banner (name, version, engines, disclaimer)."""
     print("=" * 72)
     print("                 EffSuite gamma spectrometry CLI")
-    print(f"       Efficiency transfer and true coincidence summing (v{VERSION})")
+    print(f"       Efficiency transfer and true coincidence summing ({VERSION})")
     print("       EFFTRAN 5.1 • MEFFTRAN 2.0 • WEFFTRAN • NIST XCOM")
     print("=" * 72)
     print(" Supervisor : G. Lutter")

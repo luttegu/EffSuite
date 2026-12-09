@@ -44,7 +44,7 @@ VERSION_FILES = {
     ROOT / "README.md": [
         (r'https://img\.shields\.io/badge/Version-[^\s"]+-yellow\.svg" alt="Version [^"]+"',
          lambda v: f'https://img.shields.io/badge/Version-{v.replace("-", "--")}-yellow.svg" alt="Version {v}"'),
-        (r'\*EffSuite \(v[^\)]+\) built by', '*EffSuite (v{version}) built by'),
+        (r'\*EffSuite \(v?[^\)]+\) built by', '*EffSuite ({version}) built by'),
     ],
 }
 
