@@ -60,3 +60,8 @@ publisher/official_keys/*.pem
 CLAUDE.md
 # Local source archive script
 Make_EffSuite_Archive.cmd
+
+# Local AI assistant skills
+.agents/
+.claude/
+skills-lock.json
