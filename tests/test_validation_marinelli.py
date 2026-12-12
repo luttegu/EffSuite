@@ -1,4 +1,4 @@
-"""Regression test validating Marinelli beaker calculation against MEFFTRAN laboratory reference dataset (Sample M-001 on D2)."""
+"""Regression test validating Marinelli beaker calculation against a MEFFTRAN laboratory reference case."""
 from pathlib import Path
 import shutil
 import tempfile
@@ -9,7 +9,7 @@ from effsuite.suite import run_project
 
 
 class MefftranValidationMarinelliTests(unittest.TestCase):
-    """End-to-end regression validation for sample M-001 vs MEFFTRAN v1.6.1 in D2_M1."""
+    """End-to-end regression validation of a Marinelli sample vs MEFFTRAN v1.6.1."""
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -19,7 +19,7 @@ class MefftranValidationMarinelliTests(unittest.TestCase):
         self.temporary.cleanup()
 
     def test_mefftran_validation_marinelli_transfer_and_summing(self):
-        # 1. Self-contained Cellulose material definition matching sample M-001 bulk density (0.229 g/cm3)
+        # 1. Self-contained Cellulose material definition matching the sample bulk density (0.229 g/cm3)
         data_dir = self.root / "Data"
         data_dir.mkdir()
         (data_dir / "Composition").mkdir()
@@ -37,7 +37,7 @@ class MefftranValidationMarinelliTests(unittest.TestCase):
         for folder in ("Composition", "Material"):
             shutil.copyfile(fixture / folder / "polypropylene.txt", data_dir / folder / "polypropylene.txt")
 
-        # 2. Reference calibration points from D2 / M1_1000.CAL
+        # 2. Reference calibration points of the 1 L Marinelli standard
         cal_points = [
             {"energy_keV": 59.54, "efficiency": 0.01632278, "u_rel_percent": 3.86},
             {"energy_keV": 88.03, "efficiency": 0.03555380, "u_rel_percent": 3.57},
@@ -56,7 +56,7 @@ class MefftranValidationMarinelliTests(unittest.TestCase):
             {"energy_keV": 1836.07, "efficiency": 0.00609458, "u_rel_percent": 2.67},
         ]
 
-        # 3. Expected transfer factors (F = sample_eff / std_eff) from reference.CAL
+        # 3. Expected transfer factors (F = sample_eff / std_eff) from the reference .CAL
         expected_transfer_factors = {
             59.54: 1.2084,
             88.03: 1.1831,
@@ -75,7 +75,7 @@ class MefftranValidationMarinelliTests(unittest.TestCase):
             1836.07: 1.0520,
         }
 
-        # 4. Expected TCS correction factors from reference.RPT
+        # 4. Expected TCS correction factors from the reference report
         expected_summing_factors = {
             ("CO-60", 1173): 1.0690,
             ("CO-60", 1332): 1.0711,

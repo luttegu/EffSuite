@@ -208,7 +208,7 @@ Every difference from the original programs is documented in [CHANGES_FROM_ORIGI
 | **Token handling** | Failed on denormalized or empty tokens | Strict token parser (Fortran `D` exponents accepted); since v0.3.0 a NaN or infinite engine value stops the calculation instead of being replaced by $10^{-15}$ |
 | **WEFFTRAN spatial patch** | Zero-volume integration defect on tall samples | Full spatial integration over cylinder and well volume, eliminating negative/near-singular factors |
 | **Ray-tracing boundary** | Critical ray boundary condition bugs in well cavity | Fixed Fortran boundary crossing in `path_fixed.f` |
-| **Well calculation speed** | — (spatial integration is new in EffSuite) | Compiled Fortran ray tracing (`raytrace`, v0.3.0): W1 complete analysis 12.5 s instead of 108 s, peak memory below 1 GB |
+| **Well calculation speed** | — (spatial integration is new in EffSuite) | Compiled Fortran ray tracing (`raytrace`, v0.3.0): well detector W1, complete analysis 12.5 s instead of 108 s, peak memory below 1 GB |
 | **Genie 2000 integration** | Manual text copy-paste / in-place COM overwrite | Non-destructive CAM `.CAL`/`.NLB`/`.CTF` reading and safe writing with round-trip verification |
 | **GammaVision integration** | `gv.f` (`EFFTRAN.Lib` in-place overwrite + `gv.txt`) & Excel macro `.EFT` | Pure-Python non-destructive `.LIB` & `.EFT` reader/writer with round-trip verification and `<name>_gv.txt` report (*implemented as in EFFTRAN, untested — volunteers welcome*) |
 | **Materials** | External Excel spreadsheet macros | Native Python parser + NIST XCOM 3.1 with automatic material library cache |

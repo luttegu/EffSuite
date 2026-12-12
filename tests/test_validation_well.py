@@ -1,4 +1,4 @@
-"""W1 well-detector validation against an EGSnrc Monte Carlo (ETM hybrid) report,
+"""Well-detector (W1) validation against an EGSnrc Monte Carlo (ETM hybrid) report,
 and regression tests for the five WEFFTRAN/EffSuite bugs fixed together with it."""
 import json
 from pathlib import Path
@@ -16,7 +16,7 @@ from effsuite.suite import run_project, validate_project
 # Laboratory materials of this validation case (not original EFFTRAN materials, so not bundled).
 MATERIALS = Path(__file__).parent/"data"/"materials"
 
-W1 = [72.0, 69.0, 0.7, 25.5, 43.0, "Ge", "aluminium"]
+WELL_DETECTOR = [72.0, 69.0, 0.7, 25.5, 43.0, "Ge", "aluminium"]
 STANDARD = [17.0, 20.75, 1.5, 1.5, 10.0, "water", "Plastic_vial_well"]
 SAMPLE = [17.0, 58.46, 1.5, 1.5, 10.0, "water", "Plastic_vial_well"]
 
@@ -53,7 +53,7 @@ class WellMonteCarloValidation(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         calibration = [{"energy_keV": e, "efficiency": eff, "u_rel_percent": 1.0}
                        for e, eff in sorted({row[1]: row[4] for row in MC}.items())]
-        project = {"schema_version": 1, "geometry": "well", "task": "both", "detector": W1,
+        project = {"schema_version": 1, "geometry": "well", "task": "both", "detector": WELL_DETECTOR,
                    "standard": STANDARD, "sample": SAMPLE, "calibration": calibration,
                    "nuclides": list(CASCADES), "workers": 0, "data_directory": str(MATERIALS)}
         cls.result = run_project(project, Path(cls.tmp.name)/"w1")
@@ -114,7 +114,7 @@ class WellBugRegressions(unittest.TestCase):
             self.skipTest("raytrace program not built for this platform")
         energies = np.asarray([30.4, 81., 100., 356., 511., 1173.2, 1274.5])
         with_holder = [72.0, 69.0, 0.7, 25.5, 43.0, "Ge", "aluminium", 1.9, 1.5, 2.45, 0.0, "copper"]
-        for detector in (W1, with_holder):
+        for detector in (WELL_DETECTOR, with_holder):
             with self.subTest(holder=len(detector) > 7), tempfile.TemporaryDirectory() as folder:
                 folder = Path(folder)
                 (folder/"detector.txt").write_text("\n".join(map(str, detector))+"\n")
@@ -129,7 +129,7 @@ class WellBugRegressions(unittest.TestCase):
     def local(self, source, order=Quadrature(3, 4, 8, 16)):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
         folder = Path(self.tmp.name)
-        (folder/"detector.txt").write_text("\n".join(map(str, W1))+"\n")
+        (folder/"detector.txt").write_text("\n".join(map(str, WELL_DETECTOR))+"\n")
         (folder/"source.txt").write_text("\n".join(map(str, source))+"\n")
         energies = np.asarray([30.4, 81., 100., 356., 511., 1173.2, 1274.5])
         return prepare_local(MATERIALS, folder, energies, order)
@@ -165,11 +165,11 @@ class WellBugRegressions(unittest.TestCase):
 
 class WellExtendedDetectorTests(unittest.TestCase):
     def test_legacy_7_field_detector_defaults_optional_parameters(self):
-        d = validate_model("well", "detector", W1)
+        d = validate_model("well", "detector", WELL_DETECTOR)
         self.assertEqual(len(d), 12)
-        self.assertEqual(d[:7], W1)
-        self.assertEqual(d[7], W1[2])
-        self.assertEqual(d[8], W1[2])
+        self.assertEqual(d[:7], WELL_DETECTOR)
+        self.assertEqual(d[7], WELL_DETECTOR[2])
+        self.assertEqual(d[8], WELL_DETECTOR[2])
         self.assertEqual(d[9], 0.0)
         self.assertEqual(d[10], 0.0)
         self.assertEqual(d[11], "copper")
@@ -182,7 +182,7 @@ class WellExtendedDetectorTests(unittest.TestCase):
     def test_detector_with_key_values_and_comments(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "det.txt"
-            path.write_text("""# W1 Model with Cu holder and real dead layers
+            path.write_text("""# W1 model with Cu holder and real dead layers
 72.00
 69.00
 0.70
@@ -232,7 +232,7 @@ holder_material = copper
             folder_h = Path(td) / "with_holder"
             folder_no_h.mkdir(); folder_h.mkdir()
 
-            (folder_no_h / "detector.txt").write_text("\n".join(map(str, W1)) + "\n")
+            (folder_no_h / "detector.txt").write_text("\n".join(map(str, WELL_DETECTOR)) + "\n")
             (folder_no_h / "source.txt").write_text("\n".join(map(str, STANDARD)) + "\n")
 
             det_h = [72.0, 69.0, 0.7, 25.5, 43.0, "Ge", "aluminium", 1.9, 1.5, 2.45, 0.0, "copper"]

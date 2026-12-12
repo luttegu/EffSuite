@@ -1,4 +1,4 @@
-"""Regression test validating calculation against EFFTRAN reference dataset (Sample 001)."""
+"""Regression test validating calculation against an EFFTRAN laboratory reference case (cylinder)."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -8,7 +8,7 @@ from effsuite.suite import run_project
 
 
 class EfftranValidationCylinderTests(unittest.TestCase):
-    """End-to-end regression validation for sample 001 vs EFFTRAN v4.7.3."""
+    """End-to-end regression validation of a cylinder sample vs EFFTRAN v4.7.3."""
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -18,7 +18,7 @@ class EfftranValidationCylinderTests(unittest.TestCase):
         self.temporary.cleanup()
 
     def test_efftran_validation_cylinder_transfer_and_summing(self):
-        # 1. Self-contained Glucose material definition matching sample 001 bulk density (1.346 g/cm3)
+        # 1. Self-contained Glucose material definition matching the sample bulk density (1.346 g/cm3)
         data_dir = self.root / "Data"
         data_dir.mkdir()
         (data_dir / "Composition").mkdir()
@@ -32,7 +32,7 @@ class EfftranValidationCylinderTests(unittest.TestCase):
         }
         create_material(comp_def, library=data_dir)
 
-        # 2. Calibration points from D3 / STANDARD.CAL
+        # 2. Calibration points from the reference calibration
         cal_points = [
             {"energy_keV": 46.539, "efficiency": 0.00122617, "u_rel_percent": 4.04},
             {"energy_keV": 59.541, "efficiency": 0.00706926, "u_rel_percent": 3.01},
@@ -47,7 +47,7 @@ class EfftranValidationCylinderTests(unittest.TestCase):
             {"energy_keV": 1836.070, "efficiency": 0.00575819, "u_rel_percent": 3.02},
         ]
 
-        # 3. Project configuration for sample 001
+        # 3. Project configuration of the sample
         project = {
             "schema_version": 1,
             "geometry": "cylindrical",
@@ -102,7 +102,7 @@ class EfftranValidationCylinderTests(unittest.TestCase):
             )
 
         # 5. Verify True Coincidence Summing Correction Factors (C)
-        # Reference factors from EFFTRAN v4.7.3 report reference.RPT
+        # Reference factors from the EFFTRAN v4.7.3 report
         expected_summing = {
             ("CO-60", 1173): 1.0827,
             ("CO-60", 1332): 1.0854,

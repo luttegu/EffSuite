@@ -215,7 +215,7 @@ Compared with the earlier EffSuite double-precision build, total efficiency
 changes by 2·10⁻⁵ (relative), peak efficiency by up to 0.35 %, P/T by up to
 0.43 % and *C* by up to 6·10⁻⁴ (0.2 %). The Linux build
 gives the same files, except 5 of 5,665 TCS correction factors that differ by
-1·10⁻⁷ (relative). The D2 Marinelli validation case still agrees with the
+1·10⁻⁷ (relative). The Marinelli validation case still agrees with the
 laboratory MEFFTRAN results within 0.002.
 
 ---

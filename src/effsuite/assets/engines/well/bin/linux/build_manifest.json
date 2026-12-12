@@ -1,13 +1,7 @@
 {
-  "compiler": "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
+  "compiler": "gfortran",
   "target": "linux",
-  "flags": [
-    "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-    "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-    "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-    "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-    "-fno-use-linker-plugin"
-  ],
+  "flags": [],
   "programs": [
     {
       "geometry": "cylindrical",
@@ -15,7 +9,7 @@
       "source_sha256": "aa87da081c5b1a6ca2ee485e89db5841c2ba2170f2efa638e3dbe98f9075d683",
       "compiled_source_sha256": "9e21e73b35d1f255b5787de3e70de2ccb5130b589c949db50c3e8e7e10025189",
       "output_format_change": null,
-      "binary_sha256": "ffa51faa583ce515e403aecde0d3d09a6a83774d6d6231ff88cec6275e602c9a",
+      "binary_sha256": "9ab4227fb9010c1fc7f5645351939a4653dfe5bb0cbd9b4f5f157a5987be7a2e",
       "command": [
         "gfortran",
         "-O2",
@@ -28,10 +22,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/mine",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/mine.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "mine",
+        "mine.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -39,7 +32,7 @@
       "source_sha256": "4e58fb3ba775acd34c968973c2f1dc58a9bd0addd39e2e84ecfd314594cd5ecc",
       "compiled_source_sha256": "4e58fb3ba775acd34c968973c2f1dc58a9bd0addd39e2e84ecfd314594cd5ecc",
       "output_format_change": null,
-      "binary_sha256": "d3034a89e88231d78df3c0ba1bb56abcab6528cf2d3725fad0176131dd2f73e3",
+      "binary_sha256": "5b7835631b41f930acf0827f3fa3fe3b92957acee661c2b095ed1b914460fc6d",
       "command": [
         "gfortran",
         "-O2",
@@ -52,10 +45,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/energy",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/energy.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "energy",
+        "energy.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -63,7 +55,7 @@
       "source_sha256": "ffc337c703d7a099318c0e2dcc32e0014196e19a60e3203d5a9f0d690bd88f3b",
       "compiled_source_sha256": "c081b819e2d7870156f7184b06daccde0be087c52d20484ae23f60b341e2ce19",
       "output_format_change": null,
-      "binary_sha256": "1ffb6dc2c68b42db474e15a4742eda0f387980298e8ea401f7acdb61aee04075",
+      "binary_sha256": "6bcdfa4a30629e21c75590b98d1039d4f435157be2a54e124c18f26746c2117c",
       "command": [
         "gfortran",
         "-O2",
@@ -76,10 +68,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/total",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/total.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "total",
+        "total.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -87,7 +78,7 @@
       "source_sha256": "fe78b2629004d6367babd740bd6a3a90b6001be7c8def2e1b6f72ee12b537db7",
       "compiled_source_sha256": "1099cf0070055a7a71562a13efa0d768d2dbb018c62ce1e5c312380c7a741619",
       "output_format_change": null,
-      "binary_sha256": "118fb4b0031923c20ee08ca4b8963999fab2a0b860c4f8bac9b8ea6004f774d2",
+      "binary_sha256": "caa552ccf3db8ba542bc5b9c23fc9a51c46b144d074fd088339b9eace604e133",
       "command": [
         "gfortran",
         "-O2",
@@ -100,10 +91,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/scatter",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/scatter.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "scatter",
+        "scatter.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -111,7 +101,7 @@
       "source_sha256": "4805c3b7762f2b4213d61b9e55426b69663e956ee4d393e6bb3ab0df1aa178dd",
       "compiled_source_sha256": "4805c3b7762f2b4213d61b9e55426b69663e956ee4d393e6bb3ab0df1aa178dd",
       "output_format_change": null,
-      "binary_sha256": "4a7dc9d9ae32052270377e77cbc2e143e5d4b3a7f4ef6a3566c923a606b66f0a",
+      "binary_sha256": "14d68ae864e035159fabd5cae82716d6ed27a2ab7eb5dd0b6effe01756aacf6f",
       "command": [
         "gfortran",
         "-O2",
@@ -124,10 +114,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/buildup",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/buildup.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "buildup",
+        "buildup.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -135,7 +124,7 @@
       "source_sha256": "9340099de93562da27ba4a4f112d1e45d040e188196ae4bcaa8c66d94c47b353",
       "compiled_source_sha256": "5ba6a74161596d79789e682c13ff3588c6c83d14e5ee03f4bfd89d25ecc8dda9",
       "output_format_change": null,
-      "binary_sha256": "39915600bae02b6c65cd4c3e149d2119344e42fd243270baa3265d4b38400add",
+      "binary_sha256": "a520fe622139a6d50d19d477b8d61f8b2e261961bbafe4050f15112a313bf475",
       "command": [
         "gfortran",
         "-O2",
@@ -148,10 +137,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/eta",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/eta.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "eta",
+        "eta.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -159,7 +147,7 @@
       "source_sha256": "b3547a5138b3fbaf92ae47ebd1b6d5e2195e1557aea56514494d647bae79db0c",
       "compiled_source_sha256": "82bc3baee01cb3dacb740e9f84ba3f8af7bf6bafe33ef8bfb64753057a33a14c",
       "output_format_change": null,
-      "binary_sha256": "a7fd677b9accac2cca522539f27c3842829e8cc17e12541747abdb87a8e2d4ac",
+      "binary_sha256": "fa2276ee73855ec094c429f3985113581393512cdff2018c035b8db863c2c8fd",
       "command": [
         "gfortran",
         "-O2",
@@ -172,10 +160,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/ptt",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/ptt.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "ptt",
+        "ptt.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -183,7 +170,7 @@
       "source_sha256": "474f7d7b559e42a81601011dca07a1abfec43d677c62fe4132a4e25dc3d1428e",
       "compiled_source_sha256": "474f7d7b559e42a81601011dca07a1abfec43d677c62fe4132a4e25dc3d1428e",
       "output_format_change": null,
-      "binary_sha256": "a13c9318857372f75f7f36c1294b876ced0439861f001f6df8a5c98505033e90",
+      "binary_sha256": "bfa032ccef0a61529e0dd5e2b0a4066ea98b3594d60c1023fff8f228c3f8e196",
       "command": [
         "gfortran",
         "-O2",
@@ -196,10 +183,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/efficiency",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/efficiency.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "efficiency",
+        "efficiency.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -207,7 +193,7 @@
       "source_sha256": "693e817d9fe218186e060901ec13b4712fffcceb3cb8f62b4dbca55e5b3114c2",
       "compiled_source_sha256": "693e817d9fe218186e060901ec13b4712fffcceb3cb8f62b4dbca55e5b3114c2",
       "output_format_change": null,
-      "binary_sha256": "64ed75dfdc16ddc55a1c65587f35b99f574970ebe94809f22ce39db2221e2e2a",
+      "binary_sha256": "6b6c5d06382413627025bc33b4b604e2a1ee3822820919799c1d50bd362dfb07",
       "command": [
         "gfortran",
         "-O2",
@@ -220,10 +206,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/transfer",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/transfer.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "transfer",
+        "transfer.f"
+      ]
     },
     {
       "geometry": "cylindrical",
@@ -231,7 +216,7 @@
       "source_sha256": "e04ac4c4e1fa90720e9d659edc9a7838f36f778ee944568954680dd1fdf701a3",
       "compiled_source_sha256": "82b16d75911c7b6d4e29a6d667669bcb78b0081128b69f3c20f9889a676974be",
       "output_format_change": "Text output F15.3 -> E23.15; scientific arithmetic is unchanged",
-      "binary_sha256": "c5c7388f04ff58d0441fe61d01d7103aeb30add90217148c07e549eaf67d320c",
+      "binary_sha256": "36937bbcca362a96d685e90791564ea1bb0567807d0eb7d0f6b6c66a3db23c47",
       "command": [
         "gfortran",
         "-O2",
@@ -244,10 +229,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/coincidence",
-        "/home/user/effbuild5/src/effsuite/assets/engines/cylindrical/bin/linux/coincidence.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "coincidence",
+        "coincidence.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -255,7 +239,7 @@
       "source_sha256": "01571a6dc522b2649cde6f982dd39c53ad2f74e126f0df074f3f13bdfd837f79",
       "compiled_source_sha256": "09138f2e8be628bbf038250a0429ce4ed8b4b947df03a829ad67bd6b78137d96",
       "output_format_change": null,
-      "binary_sha256": "6bb5d3e181d363c948e1fd9d6afcab909ea64bcdbf7133a6909ce69c602fcd05",
+      "binary_sha256": "4cc435994f9ecf5a2baeefbddd41b0fbd873382c548581dd350f00c274a8d3d2",
       "command": [
         "gfortran",
         "-O2",
@@ -268,10 +252,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/mine",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/mine.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "mine",
+        "mine.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -279,7 +262,7 @@
       "source_sha256": "4e58fb3ba775acd34c968973c2f1dc58a9bd0addd39e2e84ecfd314594cd5ecc",
       "compiled_source_sha256": "4e58fb3ba775acd34c968973c2f1dc58a9bd0addd39e2e84ecfd314594cd5ecc",
       "output_format_change": null,
-      "binary_sha256": "3d580f4e65d2adf210bfec75080ec779a13f141fe0f2de5680e2394e5c7ad1f1",
+      "binary_sha256": "5b7835631b41f930acf0827f3fa3fe3b92957acee661c2b095ed1b914460fc6d",
       "command": [
         "gfortran",
         "-O2",
@@ -292,10 +275,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/energy",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/energy.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "energy",
+        "energy.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -303,7 +285,7 @@
       "source_sha256": "e62f065d71b06b339de5a96435db219f2e5de662948dc67e952bb17e1941fbf5",
       "compiled_source_sha256": "86c7d1f37952a4fd9d18b9f185e3a9777c00ae476e61aec3b4872c5f7a4d1077",
       "output_format_change": null,
-      "binary_sha256": "2ff3b28da03a185934aded1f92df534a6806788630eff50fa43fc805876552a9",
+      "binary_sha256": "e97d5193f3761725a0691cd2d7ae501e6d3387d988bfa8bf5cc3c02de1a2032e",
       "command": [
         "gfortran",
         "-O2",
@@ -316,10 +298,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/total",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/total.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "total",
+        "total.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -327,7 +308,7 @@
       "source_sha256": "1c314a447b385ccaf878a32561d03c3477cc254fd082a594773aca387b1dda9a",
       "compiled_source_sha256": "13de10377565fbf2f34a32fed27f545c6615754617dc5cc7914318aeab5c1cf1",
       "output_format_change": null,
-      "binary_sha256": "a8df9ab53cb064c8c76b242a2ac35f18a6cc1f8d8ae9f448fc9a01605cb3ea2c",
+      "binary_sha256": "b355b28ad0ba334975148ebe56b0bbd423656ee7e4d28d984f255462628c19ab",
       "command": [
         "gfortran",
         "-O2",
@@ -340,10 +321,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/scatter",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/scatter.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "scatter",
+        "scatter.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -351,7 +331,7 @@
       "source_sha256": "4805c3b7762f2b4213d61b9e55426b69663e956ee4d393e6bb3ab0df1aa178dd",
       "compiled_source_sha256": "4805c3b7762f2b4213d61b9e55426b69663e956ee4d393e6bb3ab0df1aa178dd",
       "output_format_change": null,
-      "binary_sha256": "34aa648bc9ed7e567645d943418d66b20e323ea5a40d08ed599d2fd0cce45558",
+      "binary_sha256": "14d68ae864e035159fabd5cae82716d6ed27a2ab7eb5dd0b6effe01756aacf6f",
       "command": [
         "gfortran",
         "-O2",
@@ -364,10 +344,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/buildup",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/buildup.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "buildup",
+        "buildup.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -375,7 +354,7 @@
       "source_sha256": "d04d13513012d457d4073c26b54783f21b79930caabc7b7123a43304162296be",
       "compiled_source_sha256": "fb1a8d9369144bed2c9670eb1f9e1fc2c63f1601735ae67ce862fd43833ad3b4",
       "output_format_change": null,
-      "binary_sha256": "7addfd2dd7f6856b9b7dca862329c834bc2e1e62676632278a9da65b42a4a20d",
+      "binary_sha256": "7340d4046aa10d6257a0756d7f9894c76d37df08ec81e3d53d2986684238dee6",
       "command": [
         "gfortran",
         "-O2",
@@ -388,10 +367,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/eta",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/eta.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "eta",
+        "eta.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -399,7 +377,7 @@
       "source_sha256": "8745f15696668e50ba6025e4c6b7cc9be1982472636a647915699bc911cc9ae4",
       "compiled_source_sha256": "e3c36deb6606fbc92a93163a2e5e876134ea51d39cacb6dd7bd6878a2c7401d8",
       "output_format_change": null,
-      "binary_sha256": "ab6c3b7638e2eec2b9d81246b083ed351e3b0f0881beedbe8d819342fd50c222",
+      "binary_sha256": "aedf8606c6ee57e34e1b8fd2e65ec74c10dc4237b2ef60aeb698d5b0ff7e0e77",
       "command": [
         "gfortran",
         "-O2",
@@ -412,10 +390,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/ptt",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/ptt.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "ptt",
+        "ptt.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -423,7 +400,7 @@
       "source_sha256": "474f7d7b559e42a81601011dca07a1abfec43d677c62fe4132a4e25dc3d1428e",
       "compiled_source_sha256": "474f7d7b559e42a81601011dca07a1abfec43d677c62fe4132a4e25dc3d1428e",
       "output_format_change": null,
-      "binary_sha256": "38e90219048acf7dd4e927466b514e1025c360ea61fac8d1fdaf74bce8075d06",
+      "binary_sha256": "bfa032ccef0a61529e0dd5e2b0a4066ea98b3594d60c1023fff8f228c3f8e196",
       "command": [
         "gfortran",
         "-O2",
@@ -436,10 +413,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/efficiency",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/efficiency.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "efficiency",
+        "efficiency.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -447,7 +423,7 @@
       "source_sha256": "f86e94c39a781b7ec602b1aca8cbab4fd41f6904f6c9007a32b641ee856924b4",
       "compiled_source_sha256": "f86e94c39a781b7ec602b1aca8cbab4fd41f6904f6c9007a32b641ee856924b4",
       "output_format_change": null,
-      "binary_sha256": "89f484ef4bae3091b3be62f4fe9415d2fb6d66cfd43d2ae856747c555a4b9b84",
+      "binary_sha256": "b0cab7c610ab629a59cfb30f63cfa214c3621c706ab5909d3515769de9911da3",
       "command": [
         "gfortran",
         "-O2",
@@ -460,10 +436,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild2/src/effsuite/assets/engines/marinelli/bin/linux/transfer",
-        "/home/user/effbuild2/src/effsuite/assets/engines/marinelli/bin/linux/transfer.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "transfer",
+        "transfer.f"
+      ]
     },
     {
       "geometry": "marinelli",
@@ -471,7 +446,7 @@
       "source_sha256": "e04ac4c4e1fa90720e9d659edc9a7838f36f778ee944568954680dd1fdf701a3",
       "compiled_source_sha256": "82b16d75911c7b6d4e29a6d667669bcb78b0081128b69f3c20f9889a676974be",
       "output_format_change": "Text output F15.3 -> E23.15; scientific arithmetic is unchanged",
-      "binary_sha256": "57c3b94863a64b5f5edc330fb5b2ca1984d4da2c2e179cdce5f731ba0ca0d7a3",
+      "binary_sha256": "36937bbcca362a96d685e90791564ea1bb0567807d0eb7d0f6b6c66a3db23c47",
       "command": [
         "gfortran",
         "-O2",
@@ -484,10 +459,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/coincidence",
-        "/home/user/effbuild/src/effsuite/assets/engines/marinelli/bin/linux/coincidence.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "coincidence",
+        "coincidence.f"
+      ]
     },
     {
       "geometry": "well",
@@ -495,7 +469,7 @@
       "source_sha256": "8e7a5e8a18c7cd6b3b4e26723fde8456816fce258f14d0a4a6b28b67c9dc140c",
       "compiled_source_sha256": "2633b5e240ced75e9cbdcdcaa22a84200becb23e4717fbc03b0a0b9597f36b1c",
       "output_format_change": null,
-      "binary_sha256": "47e43ea3a8fcb418c52557f4fa0ab297fb3f8048d755b2ba55457ab1fbca0e99",
+      "binary_sha256": "8df51b8bacf9cbb509c8ff5efc637865355fff99be3b737d7a7e03e04f5c98e5",
       "command": [
         "gfortran",
         "-O2",
@@ -508,10 +482,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild6/src/effsuite/assets/engines/well/bin/linux/mine",
-        "/home/user/effbuild6/src/effsuite/assets/engines/well/bin/linux/mine.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "mine",
+        "mine.f"
+      ]
     },
     {
       "geometry": "well",
@@ -519,24 +492,21 @@
       "source_sha256": "9bebb65098867670ff50553d5d6d60147475fe387f30105f723404776d081de7",
       "compiled_source_sha256": "9bebb65098867670ff50553d5d6d60147475fe387f30105f723404776d081de7",
       "output_format_change": null,
-      "binary_sha256": "a71fa644642660a7359dcf6e15873f96a5978002e953435da7e341960b3f905a",
+      "binary_sha256": "863c13def9e3848c554daec22b53c48aa8fe8a98e47bddb375fdf7cb41a3701e",
       "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
+        "gfortran",
         "-O2",
         "-std=legacy",
-        "-fallow-argument-mismatch",
         "-fno-fast-math",
         "-ffp-contract=off",
         "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/energy",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/energy.f"
+        "energy",
+        "energy.f"
       ]
     },
     {
@@ -545,7 +515,7 @@
       "source_sha256": "f3dd40258a3480ffc3b8fca09f10a479990cce4d56340191f94604adb5fa15ee",
       "compiled_source_sha256": "0b1d18b18711e74183c4448e434b1caab32d00e6cf070f5a09f0d555639f0102",
       "output_format_change": null,
-      "binary_sha256": "e2f2ef08b5b33ae82ecc597dc03da09f715d15e78085424259d36c7ecaf9e108",
+      "binary_sha256": "365c6ed274173d68b525f9ddfeb4be822f22a0e7bcf978bf936bc25ff7b6e023",
       "command": [
         "gfortran",
         "-O2",
@@ -558,10 +528,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild6/src/effsuite/assets/engines/well/bin/linux/total",
-        "/home/user/effbuild6/src/effsuite/assets/engines/well/bin/linux/total.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "total",
+        "total.f"
+      ]
     },
     {
       "geometry": "well",
@@ -569,7 +538,7 @@
       "source_sha256": "af557b834a1c99498ac93f7fdfa42628e6279350e415f76e6cda19747028e93c",
       "compiled_source_sha256": "cb343052f240b7d769d349e4d2a8527e37526f3cc781ee90528b26fbad56eea4",
       "output_format_change": null,
-      "binary_sha256": "cf00df698f6c3a6eafdb7d17d157b42449816f61d77706fc42f0f0dda41747a1",
+      "binary_sha256": "45e979a2d12162a78c67655fcd2246962d4f1a753f07bcf87f5c3be2fd62e25e",
       "command": [
         "gfortran",
         "-O2",
@@ -582,10 +551,9 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild6/src/effsuite/assets/engines/well/bin/linux/scatter",
-        "/home/user/effbuild6/src/effsuite/assets/engines/well/bin/linux/scatter.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "scatter",
+        "scatter.f"
+      ]
     },
     {
       "geometry": "well",
@@ -593,24 +561,21 @@
       "source_sha256": "3b94bf187f04192cb1099e750e5ba5acde05b1fdd2b22eae73208a21e19044fc",
       "compiled_source_sha256": "3b94bf187f04192cb1099e750e5ba5acde05b1fdd2b22eae73208a21e19044fc",
       "output_format_change": null,
-      "binary_sha256": "7309017f434cc43efee1efe16bf2bc7041709540bed1aa33036ca776f97f3164",
+      "binary_sha256": "ab54c24690a1fa188b5f88d37e07c2f1ee51326caf8ff81c4c1e1b8f4f5e7d60",
       "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
+        "gfortran",
         "-O2",
         "-std=legacy",
-        "-fallow-argument-mismatch",
         "-fno-fast-math",
         "-ffp-contract=off",
         "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/buildup",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/buildup.f"
+        "buildup",
+        "buildup.f"
       ]
     },
     {
@@ -619,59 +584,7 @@
       "source_sha256": "1b7ec160e29e78c91fc3a81dfabfa7e01cf78042dc63c5718662514349657182",
       "compiled_source_sha256": "e0554ad23859c0f1524bdfa046c477dfc4bf1a0d0d143f70995b1fc8e65818e7",
       "output_format_change": null,
-      "binary_sha256": "61973efaad60e390173acacd946009285b3a18c9c1f9dae7c5c46a0a55167023",
-      "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
-        "-O2",
-        "-std=legacy",
-        "-fallow-argument-mismatch",
-        "-fno-fast-math",
-        "-ffp-contract=off",
-        "-fno-use-linker-plugin",
-        "-w",
-        "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/eta",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/eta.f"
-      ]
-    },
-    {
-      "geometry": "well",
-      "stage": "ptt",
-      "source_sha256": "8c1caa3df8f0c703f543def8e292611d4270de2ed909edf105321a1bfe4797ce",
-      "compiled_source_sha256": "5eee8532d6b112dbdf5d962e02e5238810eeefb7666d75eb7cfc7e8103b8a577",
-      "output_format_change": null,
-      "binary_sha256": "e280c8217e7605a0aff40a225667412a33dd056eded05e1f048e790a34b9a443",
-      "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
-        "-O2",
-        "-std=legacy",
-        "-fallow-argument-mismatch",
-        "-fno-fast-math",
-        "-ffp-contract=off",
-        "-fno-use-linker-plugin",
-        "-w",
-        "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/ptt",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/ptt.f"
-      ]
-    },
-    {
-      "geometry": "well",
-      "stage": "efficiency",
-      "source_sha256": "3d4d92609939bb00d482d577f6a9f3e069c91baec50b3e6344e235ed8b8212f0",
-      "compiled_source_sha256": "3d4d92609939bb00d482d577f6a9f3e069c91baec50b3e6344e235ed8b8212f0",
-      "output_format_change": null,
-      "binary_sha256": "92dbfd031ffe3148ce92052b5ae780b3bd5c623f749ea9de4e86c77872ac0b2c",
+      "binary_sha256": "e0a1f3f1ba28220c548f1b75d2236d0cdd1b3b01450cf6a0a5788d7f29d3bac0",
       "command": [
         "gfortran",
         "-O2",
@@ -684,10 +597,55 @@
         "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/home/user/effbuild6/src/effsuite/assets/engines/well/bin/linux/efficiency",
-        "/home/user/effbuild6/src/effsuite/assets/engines/well/bin/linux/efficiency.f"
-      ],
-      "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+        "eta",
+        "eta.f"
+      ]
+    },
+    {
+      "geometry": "well",
+      "stage": "ptt",
+      "source_sha256": "8c1caa3df8f0c703f543def8e292611d4270de2ed909edf105321a1bfe4797ce",
+      "compiled_source_sha256": "5eee8532d6b112dbdf5d962e02e5238810eeefb7666d75eb7cfc7e8103b8a577",
+      "output_format_change": null,
+      "binary_sha256": "9a2e8006b849732799ae6e408f6166fb40f9c4dda79093937be17e698b633a20",
+      "command": [
+        "gfortran",
+        "-O2",
+        "-std=legacy",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
+        "-w",
+        "-o",
+        "ptt",
+        "ptt.f"
+      ]
+    },
+    {
+      "geometry": "well",
+      "stage": "efficiency",
+      "source_sha256": "3d4d92609939bb00d482d577f6a9f3e069c91baec50b3e6344e235ed8b8212f0",
+      "compiled_source_sha256": "3d4d92609939bb00d482d577f6a9f3e069c91baec50b3e6344e235ed8b8212f0",
+      "output_format_change": null,
+      "binary_sha256": "1b4c8bc85ca8c74c919162a48f9b1a25b6b8edd7c954bfe6896eb8c1e79b53ea",
+      "command": [
+        "gfortran",
+        "-O2",
+        "-std=legacy",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
+        "-w",
+        "-o",
+        "efficiency",
+        "efficiency.f"
+      ]
     },
     {
       "geometry": "well",
@@ -695,24 +653,21 @@
       "source_sha256": "6de8b7f59352db24bf80f090e9f1504e6f3de97f0594d5757663c56ae8c89c0f",
       "compiled_source_sha256": "6de8b7f59352db24bf80f090e9f1504e6f3de97f0594d5757663c56ae8c89c0f",
       "output_format_change": null,
-      "binary_sha256": "f08ba6c26c726914c13a203a9f26fccff9c0421bca47efb5c80a6be45893a856",
+      "binary_sha256": "2be1196350dc54562b13ac7efba94f0debc7e83f82650182117816755eadb60c",
       "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
+        "gfortran",
         "-O2",
         "-std=legacy",
-        "-fallow-argument-mismatch",
         "-fno-fast-math",
         "-ffp-contract=off",
         "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/transfer",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/transfer.f"
+        "transfer",
+        "transfer.f"
       ]
     },
     {
@@ -721,24 +676,21 @@
       "source_sha256": "fef4dfed70295e40ad44b81d2d144492b4b7b3e3c7aedf25e3b248822ebc14fe",
       "compiled_source_sha256": "fef4dfed70295e40ad44b81d2d144492b4b7b3e3c7aedf25e3b248822ebc14fe",
       "output_format_change": null,
-      "binary_sha256": "42b3291bdf19a5a4f52f595ef6fc2992fa5a204c31cc63bbf7420c69a7ec972c",
+      "binary_sha256": "1c7f28750ca4d0f20386176acc7ed46d6ca986fa7c55f5b699f99ad222f71efb",
       "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
+        "gfortran",
         "-O2",
         "-std=legacy",
-        "-fallow-argument-mismatch",
         "-fno-fast-math",
         "-ffp-contract=off",
         "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/initialize",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/initialize.f"
+        "initialize",
+        "initialize.f"
       ]
     },
     {
@@ -747,24 +699,21 @@
       "source_sha256": "18f49cb09beeadaa8a65b8a2cd1637215a07a1ca8d5a6d6d477ca352784374b2",
       "compiled_source_sha256": "18f49cb09beeadaa8a65b8a2cd1637215a07a1ca8d5a6d6d477ca352784374b2",
       "output_format_change": null,
-      "binary_sha256": "4ca0c228e0fede84604ec25ef3c24e7a3e4b0de8a29a061676048c7e49574d38",
+      "binary_sha256": "4e4e74b621db36d37824aa4c7f0281078be37013d8ee9eed8e0eacc741ec3554",
       "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
+        "gfortran",
         "-O2",
         "-std=legacy",
-        "-fallow-argument-mismatch",
         "-fno-fast-math",
         "-ffp-contract=off",
         "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/emissions",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/emissions.f"
+        "emissions",
+        "emissions.f"
       ]
     },
     {
@@ -773,24 +722,21 @@
       "source_sha256": "9f8a029c8673ab7a225dd7e4e9f47f95c7e00a59141d90034190d69640244d25",
       "compiled_source_sha256": "9f8a029c8673ab7a225dd7e4e9f47f95c7e00a59141d90034190d69640244d25",
       "output_format_change": null,
-      "binary_sha256": "cd06ffc0d07b1db23d1ff58ad57f2dbaed66249631cd4759bd309dd73fb7bf36",
+      "binary_sha256": "974b9941776e07ca3af1b9ceb13c1bc3e28043e4bd1f3a36a2f326b748ffd7f1",
       "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
+        "gfortran",
         "-O2",
         "-std=legacy",
-        "-fallow-argument-mismatch",
         "-fno-fast-math",
         "-ffp-contract=off",
         "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/emissions2",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/emissions2.f"
+        "emissions2",
+        "emissions2.f"
       ]
     },
     {
@@ -799,26 +745,22 @@
       "source_sha256": "02eb1ccb579873f15dbbbef5f1b25d0fc42fc3cc184ad87a60517ec7a036683a",
       "compiled_source_sha256": "02eb1ccb579873f15dbbbef5f1b25d0fc42fc3cc184ad87a60517ec7a036683a",
       "output_format_change": null,
-      "binary_sha256": "ab2002a7b8f65fb3af0e380679d23aa07f3a3bc812af0f2859420b9ed32606d8",
+      "binary_sha256": "b0384386f3c09fb5885ce49d9c3425d5ab5847cd28875cfdc86017b64054855f",
       "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
+        "gfortran",
         "-O2",
         "-std=legacy",
-        "-fallow-argument-mismatch",
         "-fno-fast-math",
         "-ffp-contract=off",
         "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/peak",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/peak.f"
-      ],
-      "source_note": "Tim Vidmar's permission notice restored in the header comment after this build (v0.3.1). The binary was built from the previous source, which differs only in those comment lines."
+        "peak",
+        "peak.f"
+      ]
     },
     {
       "geometry": "well",
@@ -826,26 +768,23 @@
       "source_sha256": "e848fe66136b336f74fe75acdd72dec89d450d3e996ee4f8a9b46c3a54ae712a",
       "compiled_source_sha256": "e848fe66136b336f74fe75acdd72dec89d450d3e996ee4f8a9b46c3a54ae712a",
       "output_format_change": null,
-      "binary_sha256": "91709d83d4ccb02d6d9b5d42ed54261bf1377645199bfd91f0d9debf27857069",
+      "binary_sha256": "2ff2383f8a1917b1ca13510f8d5d52f66a90e2720783c3dfb00de5b2a3e165fb",
       "command": [
-        "/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/bin/x86_64-linux-gnu-gfortran-13",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/libexec/gcc/x86_64-linux-gnu/13/",
-        "-B/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
-        "-L/workspace/scratch/95f55ffea964/fortran_reference_compiler/extracted/usr/lib/gcc/x86_64-linux-gnu/13",
-        "-fno-use-linker-plugin",
+        "gfortran",
         "-O2",
         "-std=legacy",
-        "-fallow-argument-mismatch",
         "-fno-fast-math",
         "-ffp-contract=off",
         "-fno-use-linker-plugin",
+        "-finit-local-zero",
+        "-fno-strict-aliasing",
+        "-fallow-argument-mismatch",
         "-w",
         "-o",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/correct",
-        "/workspace/scratch/95f55ffea964/effsuite_blueprint/src/effsuite/assets/engines/well/bin/linux/correct.f"
+        "correct",
+        "correct.f"
       ]
     }
   ],
-  "compiler_version": "GNU Fortran (Ubuntu 13.3.0-13ubuntu1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  "compiler_version": "GNU Fortran (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
 }

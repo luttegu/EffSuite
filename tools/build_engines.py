@@ -50,8 +50,10 @@ def build(compiler, target, extra=()):
         if target != "windows": text = text.replace("\\\\", "/")
         copy.write_text(text)
         binary = output/(stage+(".exe" if target == "windows" else ""))
-        cmd = [compiler, *extra, *flags, "-w", "-o", str(binary), str(copy)]
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=env)
+        # Relative names, run from the output folder: gfortran embeds the source path in the
+        # binary, and an absolute one would publish the build machine's folders.
+        cmd = [compiler, *extra, *flags, "-w", "-o", binary.name, copy.name]
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=env, cwd=output)
         if result.returncode: raise RuntimeError(f"{mode}/{stage}: {result.stderr}")
         copy.unlink()
         print(mode, stage, flush=True)

@@ -25,9 +25,9 @@ programs and the real XCOM, and cover:
   7-line models still load.
 - **Laboratory benchmark cases.**
   - `test_validation_cylinder.py`: cylinder, against a reference
-    laboratory dataset (D3; compared with EFFTRAN 4.8, transfer factors
+    laboratory dataset (compared with EFFTRAN 4.8, transfer factors
     within ±0.0001, TCS correction factors within ±0.0004 over 247 lines).
-  - `test_validation_marinelli.py`: Marinelli, against the D2 laboratory
+  - `test_validation_marinelli.py`: Marinelli, against a laboratory
     dataset.
   - `test_validation_well.py`: well, against an EGSnrc Monte Carlo
     benchmark (17 nuclides, 41 lines), with the extended 12-field detector

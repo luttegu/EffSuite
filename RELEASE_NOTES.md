@@ -1,5 +1,10 @@
 # Release Notes
 
+## Unreleased
+
+- **Laboratory identifiers removed** from the tests, documentation and figures. The validation tests are now `test_validation_cylinder.py`, `test_validation_marinelli.py` and `test_validation_well.py`. Detectors and containers in the comparison report are labelled D1–D9, C1–C7 and M1; the well detector is W1. Values and results are unchanged.
+- **Linux engines rebuilt** from the same Fortran sources with the same compiler (GNU Fortran 14.4.1) and flags. `tools/build_engines.py` now compiles from the output folder with relative file names, so the build machine's folders are no longer written into the binaries. The rebuilt engines give byte-identical results on the cylinder, Marinelli and well examples.
+
 ## EffSuite 2026.12.09.2 (December 2026)
 
 - **Fixed: crash when closing the GUI** ("EffSuite_GUI.exe a cessé de fonctionner", fault in `pyside6.abi3.dll`). It happened after the window had closed, in sessions where a dialog had been opened, most often the first-run disclaimer right after installation. The window and its dialogs are now deleted before Python shuts down. Results were never affected.
@@ -247,7 +252,7 @@ The EFFTRAN and MEFFTRAN Fortran engines are unchanged. Cylindrical and Marinell
 
 - **Extended well detector geometry and holder backscatter.**
   - Optional extended well-detector parameters (`mantle_dead_layer`, `bottom_dead_layer`, `holder_thickness`, `sample_offset`, `holder_material`). 7-line files still load, and the live 2D CAD view draws the new parts.
-  - Verified against the W1 EGSnrc Monte Carlo benchmark and the D2 Marinelli laboratory dataset.
+  - Verified against the W1 EGSnrc Monte Carlo benchmark and the Marinelli laboratory dataset.
 - **Repository and packaging cleanup.** Unified asset structure, updated Windows installer (`EffSuite.iss`), and added attribution and the mandatory scientific disclaimers.
 
 ## EffSuite 0.1.0-beta (November 2026)

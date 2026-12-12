@@ -37,7 +37,7 @@ passed to Genie 2000. A difference can therefore come from the change of engine 
 
 - 759 routine analyses from 5 January to 27 November 2026: 632 cylinder (EFFTRAN) and
   127 Marinelli (MEFFTRAN). Superseded analyses were not used.
-- 9 HPGe detectors.
+- 9 HPGe detectors, labelled D1 to D9.
 - 8 containers: 7 cylindrical (C1 to C7) and a Marinelli beaker (M1).
 - 23 sample materials.
 - Transfer factors (sample over standard efficiency) from 0.12 to 2.49.
@@ -229,7 +229,7 @@ in section 4.
 band would have to be ±1.4 % for efficiency and ±5.9 % for TCS correction factors.
 
 - **Efficiency, +1.37 % at 46.5 keV** (+0.90 % at 59.5 keV in the same analysis). One
-  analysis of dense dry soil in a C1 container, where self-attenuation dominates the
+  analysis of dense dry soil in container C1, where self-attenuation dominates the
   transfer. These differences reflect the photon-attenuation data and energy grid at low
   energy, and stay well within the 4 % calibration uncertainty at 46.5 keV.
 - **TCS, up to +5.9 %.** Two test measurements (water in C1, polystyrene in C2),
