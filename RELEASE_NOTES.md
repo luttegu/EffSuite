@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Laboratory identifiers removed** from the tests, documentation and figures. The validation tests are now `test_validation_cylinder.py`, `test_validation_marinelli.py` and `test_validation_well.py`. Detectors and containers in the comparison report are labelled D1–D9, C1–C7 and M1; the well detector is W1. Values and results are unchanged.
-- **Linux engines rebuilt** from the same Fortran sources with the same compiler (GNU Fortran 14.4.1) and flags. `tools/build_engines.py` now compiles from the output folder with relative file names, so the build machine's folders are no longer written into the binaries. The rebuilt engines give byte-identical results on the cylinder, Marinelli and well examples.
+- **Linux engines rebuilt** (all cylinder and Marinelli programs; well `mine`, `scatter`, `total`, `efficiency`) from the same Fortran sources with the same compiler (GNU Fortran 14.4.1) and flags. `tools/build_engines.py` now compiles from the output folder with relative file names, so the build machine's folders are no longer written into the binaries. The rebuilt engines give byte-identical results on the cylinder, Marinelli and well examples.
 
 ## EffSuite 2026.12.09.2 (December 2026)
 
