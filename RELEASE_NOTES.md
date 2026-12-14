@@ -2,14 +2,11 @@
 
 ## EffSuite 2026.12.14.1 (December 2026)
 
-- `Build_Linux.sh --no-stamp` builds without stamping a new version, e.g. the Linux bundle of a release already stamped by `Build_Windows.bat`.
-- **Linux in the documentation.** The README has a Linux quick start (release bundle or source), with the requirements of each and the Linux test and build commands. The CLI guide gives the Linux program paths, `ARCHITECTURE.md` the release procedure with the Linux bundle, and the web page a Linux download button.
-
-## EffSuite 2026.12.14 (December 2026)
-
+- **`Setup_Linux.sh` and `Build_Linux.sh`**, the Linux counterparts of `Setup_Windows.bat` and `Build_Windows.bat`. On Debian/Ubuntu (`apt`) and Fedora/RHEL (`dnf`), `Setup_Linux.sh` installs the missing system packages (Python venv, `libgfortran`, Qt libraries, `binutils`, `libpython`) with `sudo`. Tested on Debian 13 and AlmaLinux 10. `Build_Linux.sh` produces `dist/EffSuite/` with `EffSuite_GUI` and `EffSuite_CLI`; `Build_Linux.sh --no-stamp` builds without stamping a new version, e.g. the Linux bundle of a release already stamped by `Build_Windows.bat`.
+- **Linux bundle** `EffSuite_<version>_Linux_x86_64.tar.gz` attached to the release, next to the Windows installer. It needs glibc 2.39 or later and `libgfortran`.
 - **Fixed: Linux engines not executable in a git clone.** The 34 Linux engine programs and `xcom` were stored in git without the executable bit, so every engine call on Linux failed with `Permission denied`. The programs themselves are unchanged.
+- **Linux in the documentation.** The README has a Linux quick start (release bundle or source), with the requirements of each and the Linux test and build commands. The CLI guide gives the Linux program paths, `ARCHITECTURE.md` the release procedure with the Linux bundle, and the web page a Linux download button.
 - `test_onedrive_detection` runs on Windows only: its test paths are Windows paths.
-- **`Setup_Linux.sh` and `Build_Linux.sh`**, the Linux counterparts of `Setup_Windows.bat` and `Build_Windows.bat`. On Debian/Ubuntu (`apt`) and Fedora/RHEL (`dnf`), `Setup_Linux.sh` installs the missing system packages (Python venv, `libgfortran`, Qt libraries, `binutils`, `libpython`) with `sudo`. Tested on Debian 13 and AlmaLinux 10. `Build_Linux.sh` produces `dist/EffSuite/` with `EffSuite_GUI` and `EffSuite_CLI`.
 
 ## EffSuite 2026.12.12 (December 2026)
 
