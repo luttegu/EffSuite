@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Version-2026.12.14-yellow.svg" alt="Version 2026.12.14" />
   <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg" alt="Python Version" />
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-0078D6.svg" alt="Windows Platform" />
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20%7C%20Linux%20(x64)-0078D6.svg" alt="Platform: Windows 10, 11 and Linux, x64" />
   <img src="https://img.shields.io/badge/Genie%202000-CAM%20%7C%20CAL%20%7C%20NLB%20%7C%20CTF-8A2BE2.svg" alt="Genie 2000 Integration" />
   <img src="https://img.shields.io/badge/GammaVision-EFT%20%7C%20LIB%20(Untested)-008080.svg" alt="GammaVision Integration (Untested)" />
   <img src="https://img.shields.io/badge/Physics%20Engines-EFFTRAN%205.1%20%7C%20MEFFTRAN%202.0%20%7C%20WEFFTRAN-2ea44f.svg" alt="Physics Engines" />
@@ -81,8 +81,8 @@ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
 4. **TCS correction factor uncertainty**: a relative standard uncertainty u(C) for every factor, which the original programs do not provide ([details](docs/TCS_UNCERTAINTY.md)).
 5. **Genie 2000 and GammaVision**: reads `.CAL` efficiency calibrations, `.NLB` nuclide libraries and `.CTF` certificates, and writes verified corrected copies (the library dialog opens in `C:\GENIE2K\CAMFILES` when that folder exists). GammaVision `.LIB` and `.EFT` files are handled in pure Python.
 6. **NIST XCOM materials**: composition editor and automatic XCOM 3.1 attenuation tables; the 19 original EFFTRAN / MEFFTRAN materials are bundled; your own materials live in your data folder (changeable with **Tools → Default data folder…** or `CLI.bat config --data-dir`).
-7. **Command line**: `EffSuite_CLI.exe` (or `python -m effsuite.app_cli`) for scripts, LIMS integration and batch runs.
-8. **Update check**: **Help → Check for updates…** (or `CLI.bat check-update`) compares the installed version with the newest GitHub release and can download, verify and run its installer; data, results and settings are kept. A check at every start can be turned off.
+7. **Command line**: `EffSuite_CLI.exe` (Linux: `EffSuite_CLI`, or `python -m effsuite.app_cli`) for scripts, LIMS integration and batch runs.
+8. **Update check**: **Help → Check for updates…** (or `CLI.bat check-update`) compares the installed version with the newest GitHub release and on Windows can download, verify and run its installer; data, results and settings are kept. On Linux it opens the release page. A check at every start can be turned off.
 
 > [!IMPORTANT]
 > **GammaVision has been implemented as EFFTRAN is doing it, but I cannot test it because I do not have the software. Volunteers are welcome to test it and provide feedback.**
@@ -92,7 +92,7 @@ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
 ## Quick start on Windows
 
 ### Option 1: Standalone Windows installation (recommended for labs)
-1. Download or compile the installer (`installer/EffSuite.iss`).
+1. Download `EffSuite_<version>_Setup.exe` from the [releases page](https://github.com/luttegu/EffSuite/releases), or compile it yourself (`installer/EffSuite.iss`).
 2. Run the installer. It installs per-user without requiring Administrator rights to:
    ```text
    C:\GENIE2K\EffSuite\          (Genie 2000 installed: program, Data and Results together)
@@ -116,7 +116,42 @@ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
    Start_GUI.bat
    ```
 
-On Linux (x86-64, glibc 2.34 or later: Debian 12, Ubuntu 22.04, Fedora 35, RHEL 9 or newer), run `./Setup_Linux.sh` (optionally `./Setup_Linux.sh python3.12`). With `apt` (Debian, Ubuntu) or `dnf` (Fedora, RHEL), it installs the missing system packages through `sudo`: Python venv support, `libgfortran` for the engines, the libraries of the Qt GUI and what PyInstaller needs. Tested on Debian 13 and AlmaLinux 10. Then start `.venv/bin/effsuite-gui` or `.venv/bin/effsuite`. EffSuite needs Python 3.11 or later; on Ubuntu 22.04 (Python 3.10), give a newer interpreter as the argument.
+## Quick start on Linux
+
+x86-64 only. Tested on Debian 13 and AlmaLinux 10 (Fedora family). Data and results go to `~/Documents/EffSuite/` (or `~/EffSuite/` without a Documents folder).
+
+Genie 2000 files (`.CAL`, `.NLB`, `.CTF`) need Windows with the Genie CAM components, so on Linux use text/CSV calibrations or the GammaVision formats (`.EFT`, `.LIB`). Transfer and TCS correction factors are calculated the same way on both systems.
+
+### Option 1: Linux bundle (no Python needed)
+Requires glibc 2.39 or later: Debian 13, Ubuntu 24.04, Fedora 40, RHEL 10 or newer.
+1. Download `EffSuite_<version>_Linux_x86_64.tar.gz` from the [releases page](https://github.com/luttegu/EffSuite/releases).
+2. Install the Fortran runtime of the engines and the Qt cursor library, if missing:
+   ```sh
+   sudo apt install libgfortran5 libxcb-cursor0        # Debian, Ubuntu
+   sudo dnf install libgfortran xcb-util-cursor        # Fedora, RHEL
+   ```
+   Desktop systems normally have the other libraries of the GUI; `Setup_Linux.sh` lists them all.
+3. Unpack and start:
+   ```sh
+   tar xzf EffSuite_<version>_Linux_x86_64.tar.gz
+   EffSuite_<version>_Linux_x86_64/EffSuite_GUI      # or EffSuite_CLI
+   ```
+
+### Option 2: Running from source
+Requires glibc 2.34 or later (Debian 12, Ubuntu 22.04, Fedora 35, RHEL 9 or newer) and Python 3.11 or later.
+1. Clone or extract the repository.
+2. Run `Setup_Linux.sh`. With `apt` (Debian, Ubuntu) or `dnf` (Fedora, RHEL), it installs the missing system packages through `sudo` (Python venv support, `libgfortran` for the engines, the libraries of the Qt GUI and what PyInstaller needs), then creates `.venv` and installs EffSuite:
+   ```sh
+   ./Setup_Linux.sh
+   ./Setup_Linux.sh python3.12      # a specific Python; needed on Ubuntu 22.04, whose python3 is 3.10
+   ```
+3. Start the GUI or the CLI:
+   ```sh
+   .venv/bin/effsuite-gui
+   .venv/bin/effsuite --help
+   ```
+
+Updates: **Help → Check for updates…** opens the release page on Linux; it installs nothing. Update a source copy with `git pull`.
 
 ---
 
@@ -143,7 +178,7 @@ Step-by-step instructions: [User Guide](docs/USER_GUIDE.md).
 
 ## Command-line interface (CLI) and automation
 
-EffSuite has a headless CLI (`EffSuite_CLI.exe` or `CLI.bat`) for batch automation and scripting:
+EffSuite has a headless CLI (`EffSuite_CLI.exe` or `CLI.bat`; on Linux `EffSuite_CLI` or `.venv/bin/effsuite`) for batch automation and scripting:
 
 ### 1. Re-running a saved GUI project
 ```cmd
@@ -267,6 +302,10 @@ or directly in the virtual environment (parallel runner across CPU cores):
 ```cmd
 .venv\Scripts\python.exe tools\run_tests.py
 ```
+On Linux:
+```sh
+.venv/bin/python tools/run_tests.py      # without a display: QT_QPA_PLATFORM=offscreen .venv/bin/python tools/run_tests.py
+```
 
 ### Building the standalone executable
 ```cmd
@@ -274,7 +313,12 @@ Build_Windows.bat
 ```
 Produces standalone `dist\EffSuite\` containing `EffSuite_GUI.exe` and `EffSuite_CLI.exe`.
 
-On Linux, `./Build_Linux.sh` produces `dist/EffSuite/` with `EffSuite_GUI` and `EffSuite_CLI`. Like `Build_Windows.bat`, it first stamps the version with the build date; `./Build_Linux.sh --no-stamp` keeps the current version, to build the Linux bundle of a release already stamped on Windows.
+On Linux:
+```sh
+./Build_Linux.sh              # version = build date, then PyInstaller
+./Build_Linux.sh --no-stamp   # keep the current version: the Linux bundle of a release already stamped on Windows
+```
+Produces `dist/EffSuite/` containing `EffSuite_GUI` and `EffSuite_CLI`. The bundle needs the glibc version of the build machine or later: build on the oldest distribution you want to support.
 
 ### Compiling the installer
 Open `installer\EffSuite.iss` in Inno Setup 7 and compile, or run:

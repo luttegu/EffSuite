@@ -65,8 +65,8 @@ the request header. Without internet access the startup check fails silently.
 The update check exists from version 0.4.0; older versions are updated
 by running the new installer by hand. In 0.4.0 and 0.5.0, **Download and
 install** downloads the installer but does not start it: install 0.5.1 or
-later by hand once. Updates from the Help menu work from 0.5.1 on. A copy run from source (not installed) opens the release page instead of
-installing; update it with `git pull`. Releases:
+later by hand once. Updates from the Help menu work from 0.5.1 on. A copy run from source (not installed) and the Linux bundle open the release page instead of
+installing; update a source copy with `git pull`, and the Linux bundle by unpacking the new archive. Releases:
 <https://github.com/luttegu/EffSuite/releases>.
 
 ## 2. Detector and source models

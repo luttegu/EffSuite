@@ -6,10 +6,11 @@
 
 ## Automated tests
 
-`tools/run_tests.py` (or `Run_Tests_Windows.bat`) runs 19 test modules with
-195 tests in parallel. All pass on Windows 11 x86-64 (CPython 3.11+, NumPy,
-Matplotlib, PySide6) and on Linux x86-64. They use the real bundled native
-programs and the real XCOM, and cover:
+`tools/run_tests.py` (or `Run_Tests_Windows.bat`) runs 20 test modules with
+203 tests in parallel. All pass on Windows 11 x86-64 (CPython 3.11+, NumPy,
+Matplotlib, PySide6) and on Linux x86-64 (Debian 13 and AlmaLinux 10, from a
+fresh clone set up with `Setup_Linux.sh`; one Windows-only test is skipped).
+They use the real bundled native programs and the real XCOM, and cover:
 
 - **Engines.** Preparation and calculation with the bundled cylinder
   (EFFTRAN 5.1), Marinelli (MEFFTRAN 2.0) and well (WEFFTRAN) engines.
@@ -134,6 +135,9 @@ uncertainties.
 - **Linux.** Cylinder, Marinelli and the well stages `mine`, `total`,
   `scatter` and `efficiency` built with GNU Fortran 14.4; the other well
   stages with GNU Fortran 13.3.
+- **Linux bundle.** The PyInstaller bundle of a release, built on AlmaLinux 10,
+  runs the cylinder, Marinelli and well examples with all factors valid on
+  Debian 13 and AlmaLinux 10, and its GUI starts.
 - **Records.** Each `assets/engines/*/bin/*/build_manifest.json` records the
   source and binary hashes, the compiler version and the flags.
 

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `Build_Linux.sh --no-stamp` builds without stamping a new version, e.g. the Linux bundle of a release already stamped by `Build_Windows.bat`.
+- **Linux in the documentation.** The README has a Linux quick start (release bundle or source), with the requirements of each and the Linux test and build commands. The CLI guide gives the Linux program paths, `ARCHITECTURE.md` the release procedure with the Linux bundle, and the web page a Linux download button.
 
 ## EffSuite 2026.12.14 (December 2026)
 

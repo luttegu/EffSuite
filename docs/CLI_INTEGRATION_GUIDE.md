@@ -8,6 +8,8 @@ How to call the **EffSuite Command-Line Interface (CLI)** from other programs (s
 
 `EffSuite_CLI.exe` is a standalone console program that runs the efficiency transfer and true coincidence summing calculations without the GUI.
 
+On Linux the program is `EffSuite_CLI` (or `.venv/bin/effsuite` from source), with the same options and exit codes. The examples below use Windows syntax: on Linux, continue lines with `\` instead of `^` and use POSIX paths. Genie 2000 files (`.CAL`, `.NLB`, `.CTF`) need Windows with the Genie CAM components; on Linux use text/CSV calibrations or the GammaVision formats (`.EFT`, `.LIB`).
+
 ### Typical executable paths
 - **Installed with the Inno Setup installer (per-user default)**:
   `%LOCALAPPDATA%\Programs\EffSuite\EffSuite_CLI.exe`
@@ -15,6 +17,10 @@ How to call the **EffSuite Command-Line Interface (CLI)** from other programs (s
   `C:\GENIE2K\EffSuite\EffSuite_CLI.exe`
 - **Standalone build**:
   `C:\PGM\EffSuite\dist\EffSuite\EffSuite_CLI.exe`
+- **Linux bundle** (unpacked release archive):
+  `EffSuite_<version>_Linux_x86_64/EffSuite_CLI`
+- **Linux, from source after `Setup_Linux.sh`**:
+  `.venv/bin/effsuite`
 - **From Python (installed package or virtual environment)**:
   `python -m effsuite.app_cli`
 

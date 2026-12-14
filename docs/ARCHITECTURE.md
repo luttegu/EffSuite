@@ -100,7 +100,8 @@ EffSuite/
 ├── comparison/                   # templates for the laboratory comparison tool
 ├── installer/                    # Inno Setup script
 ├── third_party/                  # original notices and licences
-└── *.bat                         # Windows setup, launch, test and build scripts
+├── *.bat                         # Windows setup, launch, test and build scripts
+└── *.sh                          # Linux setup and build scripts
 ```
 
 ## Native programs
@@ -121,12 +122,36 @@ Setup_Windows.bat                          :: create .venv and install dependenc
 .venv\Scripts\python.exe tools\run_tests.py :: all test modules in parallel (or Run_Tests_Windows.bat)
 Build_Windows.bat                          :: version = build date, then PyInstaller: dist\EffSuite\EffSuite_GUI.exe and EffSuite_CLI.exe
 Build_Installer.bat                        :: Inno Setup installer (installer\EffSuite.iss)
-./Setup_Linux.sh, ./Build_Linux.sh         :: the same on Linux: dist/EffSuite/EffSuite_GUI and EffSuite_CLI
 python tools\set_version.py 2026.12.09     :: set the version everywhere by hand
 ```
 
-The version is the compilation date. `Build_Windows.bat` runs `tools\stamp_version.py` before PyInstaller: the
+```sh
+./Setup_Linux.sh                  # system packages (apt or dnf, through sudo), .venv and dependencies
+.venv/bin/python tools/run_tests.py
+./Build_Linux.sh                  # version = build date, then PyInstaller: dist/EffSuite/EffSuite_GUI and EffSuite_CLI
+./Build_Linux.sh --no-stamp       # same build, current version kept
+```
+
+A PyInstaller bundle carries the Python and libraries of the build machine, so it needs that machine's
+glibc version or later. The 2026.12.14 Linux bundle was built on AlmaLinux 10 (glibc 2.39). The engines
+themselves need glibc 2.34 and `libgfortran.so.5` (GFORTRAN_8 symbols, any GCC 8 or later runtime).
+
+The version is the compilation date. `Build_Windows.bat` (and `Build_Linux.sh`) runs `tools\stamp_version.py` before PyInstaller: the
 version becomes `YYYY.MM.DD` (2026.12.09), then `2026.12.09.1`, `.2`, ... for the next builds the same day, and
 `__build_time__` the date and time of the build. The main window title shows `(compiled 2026-12-09 14:32)` in the
 built program and `(sources)` when EffSuite runs from the sources. The installer's Windows file version has no
 leading zeros (`2026.12.9.1`); `pyproject.toml` gets the same PEP 440 form (`2026.12.9.1`).
+
+## Releasing
+
+1. `Run_Tests_Windows.bat`: all modules pass.
+2. `Build_Windows.bat` stamps the version; commit it as `Version <version>, build of <date time>`.
+3. Change the `## Unreleased` heading of `RELEASE_NOTES.md` to `## EffSuite <version> (<month year>)`, and in
+   `docs/index.html` the release label and both download links (Windows installer and Linux bundle). Copy
+   `RELEASE_NOTES.md` into `dist\EffSuite\` and `dist\EffSuite\_internal\`, then run `Build_Installer.bat`:
+   the installer then carries the final release notes. Commit as `Release <version>: ...` and push.
+4. Linux bundle, on a Linux machine (WSL works) with the oldest glibc to support: clean checkout of that
+   commit, `./Setup_Linux.sh`, `./Build_Linux.sh --no-stamp`, then rename `dist/EffSuite` to
+   `EffSuite_<version>_Linux_x86_64` and pack it as `EffSuite_<version>_Linux_x86_64.tar.gz`.
+5. `gh release create v<version>` with both files. The update check of the Windows program only accepts an
+   asset named `EffSuite_<version>_Setup.exe` from this repository's release downloads.
