@@ -1,5 +1,9 @@
 # Release Notes
 
+## Unreleased
+
+- `Build_Linux.sh --no-stamp` builds without stamping a new version, e.g. the Linux bundle of a release already stamped by `Build_Windows.bat`.
+
 ## EffSuite 2026.12.14 (December 2026)
 
 - **Fixed: Linux engines not executable in a git clone.** The 34 Linux engine programs and `xcom` were stored in git without the executable bit, so every engine call on Linux failed with `Permission denied`. The programs themselves are unchanged.

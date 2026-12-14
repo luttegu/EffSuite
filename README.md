@@ -274,7 +274,7 @@ Build_Windows.bat
 ```
 Produces standalone `dist\EffSuite\` containing `EffSuite_GUI.exe` and `EffSuite_CLI.exe`.
 
-On Linux, `./Build_Linux.sh` produces `dist/EffSuite/` with `EffSuite_GUI` and `EffSuite_CLI`.
+On Linux, `./Build_Linux.sh` produces `dist/EffSuite/` with `EffSuite_GUI` and `EffSuite_CLI`. Like `Build_Windows.bat`, it first stamps the version with the build date; `./Build_Linux.sh --no-stamp` keeps the current version, to build the Linux bundle of a release already stamped on Windows.
 
 ### Compiling the installer
 Open `installer\EffSuite.iss` in Inno Setup 7 and compile, or run:
