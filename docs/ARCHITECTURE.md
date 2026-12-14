@@ -121,6 +121,7 @@ Setup_Windows.bat                          :: create .venv and install dependenc
 .venv\Scripts\python.exe tools\run_tests.py :: all test modules in parallel (or Run_Tests_Windows.bat)
 Build_Windows.bat                          :: version = build date, then PyInstaller: dist\EffSuite\EffSuite_GUI.exe and EffSuite_CLI.exe
 Build_Installer.bat                        :: Inno Setup installer (installer\EffSuite.iss)
+./Setup_Linux.sh, ./Build_Linux.sh         :: the same on Linux: dist/EffSuite/EffSuite_GUI and EffSuite_CLI
 python tools\set_version.py 2026.12.09     :: set the version everywhere by hand
 ```
 

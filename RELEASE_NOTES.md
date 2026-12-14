@@ -4,6 +4,7 @@
 
 - **Fixed: Linux engines not executable in a git clone.** The 34 Linux engine programs and `xcom` were stored in git without the executable bit, so every engine call on Linux failed with `Permission denied`. The programs themselves are unchanged.
 - `test_onedrive_detection` runs on Windows only: its test paths are Windows paths.
+- **`Setup_Linux.sh` and `Build_Linux.sh`**, the Linux counterparts of `Setup_Windows.bat` and `Build_Windows.bat`. On Debian/Ubuntu (`apt`) and Fedora/RHEL (`dnf`), `Setup_Linux.sh` installs the missing system packages (Python venv, `libgfortran`, Qt libraries, `binutils`, `libpython`) with `sudo`. Tested on Debian 13 and AlmaLinux 10. `Build_Linux.sh` produces `dist/EffSuite/` with `EffSuite_GUI` and `EffSuite_CLI`.
 
 ## EffSuite 2026.12.12 (December 2026)
 

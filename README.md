@@ -116,6 +116,8 @@ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
    Start_GUI.bat
    ```
 
+On Linux (x86-64, glibc 2.34 or later: Debian 12, Ubuntu 22.04, Fedora 35, RHEL 9 or newer), run `./Setup_Linux.sh` (optionally `./Setup_Linux.sh python3.12`). With `apt` (Debian, Ubuntu) or `dnf` (Fedora, RHEL), it installs the missing system packages through `sudo`: Python venv support, `libgfortran` for the engines, the libraries of the Qt GUI and what PyInstaller needs. Tested on Debian 13 and AlmaLinux 10. Then start `.venv/bin/effsuite-gui` or `.venv/bin/effsuite`. EffSuite needs Python 3.11 or later; on Ubuntu 22.04 (Python 3.10), give a newer interpreter as the argument.
+
 ---
 
 ## Graphical user interface (GUI)
@@ -247,7 +249,8 @@ EffSuite/
 ├── comparison/      # templates for the laboratory comparison tool
 ├── installer/       # Inno Setup script
 ├── third_party/     # original notices and licences
-└── *.bat            # Setup_Windows, Start_GUI, CLI, Run_Tests_Windows, Compare_Lab, Build_Windows, Build_Installer
+├── *.bat            # Setup_Windows, Start_GUI, CLI, Run_Tests_Windows, Compare_Lab, Build_Windows, Build_Installer
+└── *.sh             # Setup_Linux, Build_Linux
 ```
 
 Module-level details: [Architecture](docs/ARCHITECTURE.md).
@@ -270,6 +273,8 @@ or directly in the virtual environment (parallel runner across CPU cores):
 Build_Windows.bat
 ```
 Produces standalone `dist\EffSuite\` containing `EffSuite_GUI.exe` and `EffSuite_CLI.exe`.
+
+On Linux, `./Build_Linux.sh` produces `dist/EffSuite/` with `EffSuite_GUI` and `EffSuite_CLI`.
 
 ### Compiling the installer
 Open `installer\EffSuite.iss` in Inno Setup 7 and compile, or run:

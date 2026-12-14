@@ -28,6 +28,7 @@ def main():
         for path in (ROOT/"src/effsuite/assets/xcom/bin"/("macos" if sys.platform=="darwin" else "linux")).glob("*"):
             if path.is_file() and not path.suffix:path.chmod(path.stat().st_mode|0o111)
     subprocess.run([str(python),"-m","effsuite.app_cli","doctor"],check=True)
-    print("Setup complete. Open Start_GUI.bat or use CLI.bat run your_project.eff.")
+    if sys.platform=="win32":print("Setup complete. Open Start_GUI.bat or use CLI.bat run your_project.eff.")
+    else:print("Setup complete. Open .venv/bin/effsuite-gui or use .venv/bin/effsuite run your_project.eff.")
 
 if __name__=="__main__":main()
