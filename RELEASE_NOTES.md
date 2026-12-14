@@ -1,6 +1,6 @@
 # Release Notes
 
-## Unreleased
+## EffSuite 2026.12.14 (December 2026)
 
 - **Fixed: Linux engines not executable in a git clone.** The 34 Linux engine programs and `xcom` were stored in git without the executable bit, so every engine call on Linux failed with `Permission denied`. The programs themselves are unchanged.
 - `test_onedrive_detection` runs on Windows only: its test paths are Windows paths.
