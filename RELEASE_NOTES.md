@@ -1,5 +1,10 @@
 # Release Notes
 
+## Unreleased
+
+- **Fixed: Linux engines not executable in a git clone.** The 34 Linux engine programs and `xcom` were stored in git without the executable bit, so every engine call on Linux failed with `Permission denied`. The programs themselves are unchanged.
+- `test_onedrive_detection` runs on Windows only: its test paths are Windows paths.
+
 ## EffSuite 2026.12.12 (December 2026)
 
 - **Laboratory identifiers removed** from the tests, documentation and figures. The validation tests are now `test_validation_cylinder.py`, `test_validation_marinelli.py` and `test_validation_well.py`. Detectors and containers in the comparison report are labelled D1–D9, C1–C7 and M1; the well detector is W1. Values and results are unchanged.

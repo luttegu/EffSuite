@@ -65,6 +65,8 @@ class UserFolderChoice(unittest.TestCase):
         with patch.dict(os.environ, {"EFFSUITE_ROOT": str(self.base / "lab")}):
             self.assertEqual(paths.get_effsuite_root(), self.base / "lab")
 
+    # The test paths are Windows paths; a POSIX Path does not split them at backslashes.
+    @unittest.skipUnless(os.name == "nt", "Windows paths")
     def test_onedrive_detection(self):
         with patch.dict(os.environ, {"OneDriveCommercial": r"C:\Users\x\OneDrive - Lab"}):
             self.assertTrue(paths.is_onedrive_path(Path(r"C:\Users\x\OneDrive - Lab\Documents")))
