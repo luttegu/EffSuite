@@ -133,7 +133,7 @@ python tools\set_version.py 2026.12.09     :: set the version everywhere by hand
 ```
 
 A PyInstaller bundle carries the Python and libraries of the build machine, so it needs that machine's
-glibc version or later. The 2026.12.14.1 Linux bundle was built on AlmaLinux 10 (glibc 2.39). The engines
+glibc version or later. The 2026.12.17 Linux bundle was built on AlmaLinux 10 (glibc 2.39). The engines
 themselves need glibc 2.34 and `libgfortran.so.5` (GFORTRAN_8 symbols, any GCC 8 or later runtime).
 
 The version is the compilation date. `Build_Windows.bat` (and `Build_Linux.sh`) runs `tools\stamp_version.py` before PyInstaller: the
