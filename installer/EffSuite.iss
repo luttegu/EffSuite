@@ -4,9 +4,9 @@
 ; =====================================================================
 
 #define MyAppName "EffSuite"
-#define MyAppVersion "2026.12.14.1"
+#define MyAppVersion "2026.12.17"
 ; Windows file version: numbers only, no leading zeros (tools/set_version.py)
-#define MyAppNumVersion "2026.12.14.1"
+#define MyAppNumVersion "2026.12.17.0"
 #define MyAppPublisher "GL"
 #define MyAppURL "https://github.com/luttegu/EffSuite"
 #define MyAppExeName "EffSuite_GUI.exe"

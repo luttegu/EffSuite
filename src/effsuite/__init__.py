@@ -3,8 +3,8 @@
 # Build_Windows.bat sets both (tools/stamp_version.py): the version is the compilation date, YYYY.MM.DD, then
 # YYYY.MM.DD.1, .2, ... for the next builds the same day; the build time is shown in the main window title
 # ("" before the first compilation).
-__version__ = "2026.12.14.1"
-__build_time__ = "2026-12-14 19:12"
+__version__ = "2026.12.17"
+__build_time__ = "2026-12-17 20:47"
 
 import os
 
