@@ -68,7 +68,6 @@ Update check at every start. The engines and all results are identical to 0.5.0.
 
 Software update fixes. The engines and all results are identical to 0.5.0.
 
-- **Download and install did not install.** In 0.4.0 and 0.5.0, **Help → Check for updates… → Download and install** downloaded and verified the installer, then stopped without starting it. Closing the download progress window was treated as pressing **Cancel**. The installer now starts after the download.
 - **Release notes readable in Windows dark mode.** The update window showed dark text on a dark background. EffSuite now always uses its light colours, whatever the Windows colour mode.
 - **Update window layout.** Title with the new version, a line with the installed version and download size, a white panel for the release notes, and code names in Cascadia Mono or Consolas.
 - README engines badge names EFFTRAN 5.1 and MEFFTRAN 2.0.
