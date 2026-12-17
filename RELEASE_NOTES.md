@@ -63,15 +63,12 @@ Update check at every start. The engines and all results are identical to 0.5.0.
 
 - **Update check at every start.** EffSuite checked at startup only once a day, and any check, including **Help → Check for updates…**, reset that day. After a check or **Remind me later**, a restart showed nothing until the next day. EffSuite now checks at every start; **Remind me later** asks again at the next start. The `update_last_check` setting is no longer used.
 - **Don't ask again** button in the update window: turns off the check at startup, as **Help → Check for updates at startup** does. A manual check still works.
-- **Users of 0.4.0 and 0.5.0 must install by hand** (see 0.5.1).
 
 ## EffSuite 0.5.1 (November 2026)
 
 Software update fixes. The engines and all results are identical to 0.5.0.
 
 - **Download and install did not install.** In 0.4.0 and 0.5.0, **Help → Check for updates… → Download and install** downloaded and verified the installer, then stopped without starting it. Closing the download progress window was treated as pressing **Cancel**. The installer now starts after the download.
-  - **Users of 0.4.0 and 0.5.0 must install 0.5.1 by hand**: download `EffSuite_0.5.1_Setup.exe` from the release page and run it. Data, results and settings are kept. Updates from the Help menu work from 0.5.1 on.
-  - An installer already downloaded by 0.4.0 or 0.5.0 is in `%TEMP%\EffSuite_update` and can be run from there.
 - **Release notes readable in Windows dark mode.** The update window showed dark text on a dark background. EffSuite now always uses its light colours, whatever the Windows colour mode.
 - **Update window layout.** Title with the new version, a line with the installed version and download size, a white panel for the release notes, and code names in Cascadia Mono or Consolas.
 - README engines badge names EFFTRAN 5.1 and MEFFTRAN 2.0.
@@ -106,7 +103,6 @@ The engines and all results are unchanged.
   - **Download and install** downloads the installer, verifies its size and SHA-256 against GitHub, closes EffSuite after the unsaved-project prompt and runs the installer in place. Data, results and settings are kept. **Remind me later** and **Skip this version** are also offered.
   - EffSuite checks once a day at startup; turn it off with **Help → Check for updates at startup**. Settings are stored in `%APPDATA%\EffSuite\settings.json` (`update_check_at_startup`, `update_last_check`, `update_skipped_version`).
   - Installer: a silent upgrade started with `/RELAUNCH=1` restarts EffSuite when it finishes.
-  - EffSuite 0.3.3 and older have no update check: install this release once by hand; later releases can then be installed from **Help → Check for updates…**.
   - New CLI command `check-update` reports the newest release without installing it.
   - A copy run from source opens the release page instead of installing.
 - **Plainer GUI text.** Buttons, menus, tabs and group titles use sentence case without emoji; buttons for open, save, folder, run, stop, next, refresh, apply and clear show an icon. Some labels changed:
