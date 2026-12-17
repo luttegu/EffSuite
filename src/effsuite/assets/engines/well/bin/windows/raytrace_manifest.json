@@ -11,8 +11,21 @@
     "-std=f2018",
     "-static"
   ],
-  "source_sha256": "c43be97b2aacc3d5288f3cc8226ea54425b60ca6680384e8101944271ca0fc6d",
-  "binary_sha256": "0f6ac7268d902ad8d3f821a6800a80ce6666e25cb6ba3f81281e63b4360af06d",
+  "source_sha256": "9198485fc88fa2ac12148f048bee79ee941051eadb3d0bd060d373b18f1026e3",
+  "math_source_sha256": "a4609ec3274a99b97cb2e40a65e7e0fdcd8b1f2ae2b76b1385fe02ad4d01b9fc",
+  "binary_sha256": "a15e1c4c98da26c78accc239bdf5c27e0dfd06f99c55024ef7f786496c74fbd2",
+  "math_command": [
+    "C:/GENIE2K/EFFTRAN2026/w64devkit/bin/gfortran.exe",
+    "-c",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-strict-aliasing",
+    "-std=c11",
+    "-o",
+    "C:\\PGM\\EffSuite\\src\\effsuite\\assets\\engines\\well\\bin\\windows\\raytrace_build\\exp_musl.o",
+    "C:\\PGM\\EffSuite\\src\\effsuite\\assets\\engines\\well\\source\\exp_musl.c"
+  ],
   "command": [
     "C:/GENIE2K/EFFTRAN2026/w64devkit/bin/gfortran.exe",
     "-O2",
@@ -25,6 +38,7 @@
     "C:\\PGM\\EffSuite\\src\\effsuite\\assets\\engines\\well\\bin\\windows\\raytrace_build",
     "-o",
     "C:\\PGM\\EffSuite\\src\\effsuite\\assets\\engines\\well\\bin\\windows\\raytrace.exe",
-    "C:\\PGM\\EffSuite\\src\\effsuite\\assets\\engines\\well\\source\\raytrace.f90"
+    "C:\\PGM\\EffSuite\\src\\effsuite\\assets\\engines\\well\\source\\raytrace.f90",
+    "C:\\PGM\\EffSuite\\src\\effsuite\\assets\\engines\\well\\bin\\windows\\raytrace_build\\exp_musl.o"
   ]
 }

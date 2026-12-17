@@ -20,6 +20,8 @@
 !   peak(1:ne), total(1:ne), pair_miss, pair_single, largest_raw_total
 !
 ! Build: see tools/build_raytrace.py (gfortran, double precision, no fast-math).
+! exp and expm1 come from exp_musl.c (musl libc), linked in place of the C
+! library ones, which are slow on MinGW-w64.
 
 module raytrace_data
   use, intrinsic :: iso_fortran_env, only: int32, real64
@@ -60,7 +62,7 @@ module raytrace_data
   real(dp) :: plus_inf, minus_inf
 
   interface
-    ! expm1(x) = exp(x) - 1, accurate for small x (from the C library, like NumPy).
+    ! expm1(x) = exp(x) - 1, accurate for small x (C function, from exp_musl.c).
     pure function expm1(x) bind(c, name="expm1") result(y)
       import :: c_double
       real(c_double), value :: x

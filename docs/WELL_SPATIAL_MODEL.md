@@ -41,7 +41,8 @@ never replaced by one or clipped.
 
 The local peak and total efficiencies come from the compiled `raytrace`
 program (`assets/engines/well/source/raytrace.f90`, built by
-`tools/build_raytrace.py`; double precision, no fast-math). It agrees with
+`tools/build_raytrace.py`; double precision, no fast-math; `exp` and `expm1`
+from musl libc, `exp_musl.c`). It agrees with
 the Python implementation to about 10⁻¹⁴. The Python code is used
 automatically when the program is not built for the platform; set
 `EFFSUITE_PYTHON_RAYTRACE=1` to force it.

@@ -169,7 +169,7 @@ bundles its own well models, which are always kept: `Detector/well.txt`
 ### 1.8 Compilation
 
 All 35 native Windows programs (10 cylinder, 10 Marinelli and 15 well
-programs, including the EffSuite `raytrace`) are built with GNU Fortran 15.2.0 (w64devkit). The Linux cylinder and Marinelli programs (rebuilt for
+programs, including the EffSuite `raytrace`) are built with GNU Fortran 15.2.0 (w64devkit). `raytrace` also contains one C file, `exp_musl.c` (musl libc `exp` and `expm1`), compiled by the same GCC with the same numerical flags. The Linux cylinder and Marinelli programs (rebuilt for
 EFFTRAN 5.1 and MEFFTRAN 2.0) are built with GNU Fortran 14.4, as are the Linux
 well programs `mine`, `total`, `scatter` and `efficiency`; the other Linux
 well programs with GNU Fortran 13.3. This replaced MinGW GCC 7.3 builds that failed on Windows
@@ -313,6 +313,10 @@ and only then forms the ratio:
 * Since v0.3.0, the ray tracing runs in the compiled `raytrace` program,
   which agrees with the Python version to about 10⁻¹⁴. W1 complete
   analysis: 12.5 s instead of 108 s, peak memory under 1 GB.
+* `raytrace` links the musl libc `exp` and `expm1` (`exp_musl.c`) instead
+  of the slow x87 MinGW-w64 versions. Results change only at rounding level
+  (at most 4.5·10⁻¹⁶ relative on the W1 factors and efficiencies); the W1
+  complete analysis takes 3.4 s.
 
 Details, commands and the regression evidence are in
 [WELL_SPATIAL_MODEL.md](WELL_SPATIAL_MODEL.md).

@@ -3,7 +3,10 @@
 The EFFTRAN, MEFFTRAN and WEFFTRAN engines are NOT rebuilt (use
 build_engines.py for those). The program is written to
 src/effsuite/assets/engines/well/bin/<target>/ with its own manifest
-raytrace_manifest.json (compiler, flags and SHA-256 of source and binary).
+raytrace_manifest.json (compiler, flags and SHA-256 of sources and binary).
+
+exp_musl.c (the musl exp and expm1) is linked in place of the C library's
+functions, which are slow on MinGW-w64; see the comment at its top.
 
 Usage:
     python tools/build_raytrace.py --compiler C:/path/to/gfortran.exe
@@ -20,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WELL = ROOT / "src/effsuite/assets/engines/well"
 SOURCE = WELL / "source/raytrace.f90"
+MATH_SOURCE = WELL / "source/exp_musl.c"
 
 # Same numerical flags as build_engines.py: no fast-math and no fused
 # multiply-add, so the floating-point results are predictable.
@@ -36,8 +40,13 @@ def build(compiler: str, target: str) -> dict:
     env["PATH"] = str(Path(compiler).resolve().parent) + os.pathsep + env.get("PATH", "")
     work = output / "raytrace_build"   # the compiler writes a .mod file here
     work.mkdir(exist_ok=True)
-    command = [compiler, *flags, "-J", str(work), "-o", str(binary), str(SOURCE)]
-    result = subprocess.run(command, capture_output=True, text=True, env=env, timeout=300)
+    math_object = work / "exp_musl.o"
+    math_command = [compiler, "-c", *(f for f in FLAGS if not f.startswith("-std=")), "-std=c11", "-o", str(math_object), str(MATH_SOURCE)]
+    # An object file is linked before the C library, so its exp and expm1 are used.
+    command = [compiler, *flags, "-J", str(work), "-o", str(binary), str(SOURCE), str(math_object)]
+    result = subprocess.run(math_command, capture_output=True, text=True, env=env, timeout=300)
+    if not result.returncode:
+        result = subprocess.run(command, capture_output=True, text=True, env=env, timeout=300)
     for leftover in work.iterdir():
         leftover.unlink()
     work.rmdir()
@@ -46,7 +55,8 @@ def build(compiler: str, target: str) -> dict:
     version = subprocess.run([compiler, "--version"], capture_output=True, text=True, env=env).stdout.splitlines()[0]
     manifest = {"program": "raytrace", "compiler": compiler, "compiler_version": version, "target": target,
                 "flags": flags, "source_sha256": sha256(SOURCE.read_bytes()).hexdigest(),
-                "binary_sha256": sha256(binary.read_bytes()).hexdigest(), "command": command}
+                "math_source_sha256": sha256(MATH_SOURCE.read_bytes()).hexdigest(),
+                "binary_sha256": sha256(binary.read_bytes()).hexdigest(), "math_command": math_command, "command": command}
     (output / "raytrace_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"Built {binary}")
     return manifest

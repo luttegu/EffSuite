@@ -1,5 +1,10 @@
 # Release Notes
 
+## Unreleased
+
+- **Well calculations about 3.5 times faster.** The `raytrace` program spent about 80 % of its time in the `exp` and `expm1` functions of the MinGW-w64 C library, which use slow x87 code (25–37 ns per call). It now links the musl libc versions (`assets/engines/well/source/exp_musl.c`, MIT licence). `exp` is as accurate as before (0.506 ulp against 0.501 ulp), `expm1` more accurate (0.78 ulp against 1.8 ulp). Well detector W1, complete analysis: 3.4 s instead of 12.7 s. Results change only at rounding level: correction factors and transferred efficiencies by at most 4.5·10⁻¹⁶ relative. Cylinder and Marinelli results are unchanged.
+- **Well ray tracing uses more CPUs above 16.** With **Workers** on Auto, the compiled `raytrace` program now runs as many copies as the other engines (number of CPUs minus 2) instead of at most 16. On a 24-CPU computer the three well summing passes take about 14 % less time. Computers with 16 CPUs or fewer are not affected. The results are byte-identical; only the `spatial_summing.py` code hash in `results.json` changes.
+
 ## EffSuite 2026.12.14.1 (December 2026)
 
 - **`Setup_Linux.sh` and `Build_Linux.sh`**, the Linux counterparts of `Setup_Windows.bat` and `Build_Windows.bat`. On Debian/Ubuntu (`apt`) and Fedora/RHEL (`dnf`), `Setup_Linux.sh` installs the missing system packages (Python venv, `libgfortran`, Qt libraries, `binutils`, `libpython`) with `sudo`. Tested on Debian 13 and AlmaLinux 10. `Build_Linux.sh` produces `dist/EffSuite/` with `EffSuite_GUI` and `EffSuite_CLI`; `Build_Linux.sh --no-stamp` builds without stamping a new version, e.g. the Linux bundle of a release already stamped by `Build_Windows.bat`.

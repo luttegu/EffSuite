@@ -652,8 +652,12 @@ def well_local_response(installation: Path, detector, source, energies, order=Qu
         payload = (np.asarray([RAYTRACE_FORMAT] + sizes, dtype="<i4").tobytes()
                    + np.asarray(scalars, dtype="<f8").tobytes()
                    + b"".join(np.ascontiguousarray(a, dtype="<f8").tobytes() for a in arrays))
+        # The cap of 16 above was set for the Python threads, before this
+        # program existed. Above 16 CPUs, the program runs faster with the
+        # usual auto count (CPUs minus 2); at 16 CPUs or fewer nothing changes.
+        processes = min(workers or max(auto_threads, (os.cpu_count() or 4) - 2), len(points))
         peak, total, pair_miss, pair_single, raw_max = _run_raytrace(program, payload, len(points), len(energies),
-                                                                     num_threads, cancel)
+                                                                     processes, cancel)
     elif num_threads <= 1:
         for item in enumerate(points):
             idx, pk_row, tot_row, pm, ps, pt_raw_max = _eval_point(item)

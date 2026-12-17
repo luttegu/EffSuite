@@ -101,6 +101,15 @@ The compiler toolchains themselves are not included.
   `third_party/` (`gcc-mingw-w64-base-copyright.txt`,
   `mingw-w64-common-copyright.txt`, `mingw-w64-x86-64-dev-copyright.txt`).
 
+## musl libc exp and expm1
+
+The well `raytrace` program contains the `exp` and `expm1` functions of musl
+libc 1.2.5 (`src/effsuite/assets/engines/well/source/exp_musl.c`). musl is
+licensed under the MIT licence, Copyright (c) 2005-2020 Rich Felker, et al.
+(`third_party/musl-COPYRIGHT.txt`); `exp` and its table are Copyright (c) 2018
+Arm Limited (MIT), `expm1` is from FreeBSD/Sun fdlibm (Copyright (C) 1993 Sun
+Microsystems, freely distributable with its notice).
+
 ## Python and Python packages
 
 NumPy, Matplotlib, PySide6 (Qt for Python) and xlrd, with their own

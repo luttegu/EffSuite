@@ -88,6 +88,21 @@ mass and material. Full report:
   the same set-up were left out.
 - Well detectors (WEFFTRAN) are not included; they will be checked later.
 
+## Verified for the musl exp and expm1 in raytrace
+
+- **Accuracy of the functions.** Against 40-digit `Decimal` references on
+  180 000 arguments from −750 to 710: `exp` at most 0.506 ulp (MinGW-w64:
+  0.501 ulp), `expm1` at most 0.778 ulp (MinGW-w64: 1.80 ulp). Zero, −0,
+  underflow and large arguments give the expected values.
+- **raytrace output.** On the five W1 ray-tracing inputs (initial and refined
+  quadratures, 32 to 256 points), peak, total and 511 keV pair values differ
+  by at most 9.6·10⁻¹⁶ relative from the previous program.
+- **W1 complete analysis.** TCS correction factors differ by at most
+  4.4·10⁻¹⁶ and transferred efficiencies by 4.5·10⁻¹⁶ relative; statuses and
+  the convergence result are unchanged. Run time 3.4 s instead of 12.7 s
+  (24-CPU Core Ultra 9). Cylinder and Marinelli results are byte-identical.
+- `test_fortran_raytrace_matches_python` passes (agreement to 10⁻¹²).
+
 ## Verified in v0.3.0
 
 - **Compiled well ray tracing (`raytrace`).** Compared with the Python

@@ -20,7 +20,8 @@ for any purpose. It is provided 'as is' without express or implied warranty.
 
 EffSuite's changes to these files are listed in
 docs/CHANGES_FROM_ORIGINALS.md (section 2). raytrace.f90 is EffSuite code
-(see section 1.8 of that document).
+(see section 1.8 of that document). exp_musl.c is from musl libc (MIT
+licence, see its header and third_party/musl-COPYRIGHT.txt).
 
 
 Third-party routines contained in these files
