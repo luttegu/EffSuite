@@ -84,13 +84,31 @@ class ClassicGuiTests(unittest.TestCase):
         self.assertEqual(self.window.summing_result["project"]["detector"],project["detector"])
         self.assertEqual(self.window.library_table.rowCount(),len(self.window.summing_result["summing"]))
         self.assertTrue((self.root/"result/results.json").exists())
-        # Exports are enabled only once their result exists: the sample efficiency now;
-        # not the library, since no .NLB / .LIB file was opened (typed nuclide list).
+        # Built-in example has no .CAL / .NLB source files: both export buttons
+        # are enabled for CSV export once calculated, and disabled after edits.
         exports={kind:[b for b,k in self.window._export_buttons if k==kind] for kind in ("cal","nlb")}
         self.assertTrue(all(b.isEnabled() for b in exports["cal"]))
-        self.assertFalse(any(b.isEnabled() for b in exports["nlb"]))
+        self.assertTrue(all(b.isEnabled() for b in exports["nlb"]))
+        self.assertTrue(all(".csv" in b.text() for b in exports["cal"]))
+        self.assertTrue(all(".csv" in b.text() for b in exports["nlb"]))
+        eff_csv = self.root / "sample_eff.csv"
+        sum_csv = self.root / "summing_out.csv"
+        with patch("effsuite.gui.documents", side_effect=directory):
+            with patch("effsuite.gui.QFileDialog.getSaveFileName", return_value=(str(eff_csv), "CSV (*.csv)")) as save_cal:
+                self.window.export_calibration()
+            self.assertTrue(save_cal.call_args[0][2].endswith(".csv"))
+            self.assertTrue(save_cal.call_args[0][3].startswith("CSV (*.csv)"))
+            with patch("effsuite.gui.QFileDialog.getSaveFileName", return_value=(str(sum_csv), "CSV (*.csv)")) as save_sum:
+                self.window.export_genie("nlb")
+            self.assertTrue(save_sum.call_args[0][2].endswith("summing_factors.csv"))
+        self.assertFalse(self.errors, self.errors)
+        self.assertTrue(eff_csv.is_file())
+        self.assertTrue(sum_csv.is_file())
+        self.assertIn("energy_keV,efficiency,u_rel_percent", eff_csv.read_text(encoding="utf-8"))
+        self.assertIn("nuclide,energy_keV,activity_multiplier,status", sum_csv.read_text(encoding="utf-8"))
         self.window.changed()
         self.assertFalse(any(b.isEnabled() for b in exports["cal"]))
+        self.assertFalse(any(b.isEnabled() for b in exports["nlb"]))
     def test_material_editor_runs_xcom_and_refreshes_model_choices(self):
         editor=self.window.material_editor
         editor.set_definition({'name':'GUI_test_water','density_g_cm3':1.,'components':[{'formula':'H2O','weight':1.}]})
@@ -401,3 +419,28 @@ class ClassicGuiTests(unittest.TestCase):
             self.window.reset_default_data()
             self.assertEqual(paths.data_dir_source(),"built-in")
             self.assertEqual(self.window.data_directory,str(paths.builtin_data_dir()))
+
+    def test_export_path_respects_selected_filter_and_summary_dialog_matches_example(self):
+        from PySide6.QtWidgets import QDialog, QPushButton
+        # Omitting extension uses the selected filter rather than forcing .CAL.
+        with patch("effsuite.gui.QFileDialog.getSaveFileName", return_value=(str(self.root / "no_ext"), "CSV (*.csv)")):
+            chosen = self.window._ask_new_export_path("Save", str(self.root / "x.csv"), ".CAL", "Genie 2000 calibration", allow_csv=True, csv_first=True)
+        self.assertEqual(chosen, self.root / "no_ext.csv")
+        with patch("effsuite.gui.QFileDialog.getSaveFileName", return_value=(str(self.root / "no_ext_cal"), "Genie 2000 calibration (*.CAL)")):
+            chosen_cal = self.window._ask_new_export_path("Save", str(self.root / "x.csv"), ".CAL", "Genie 2000 calibration", allow_csv=True, csv_first=True)
+        self.assertEqual(chosen_cal, self.root / "no_ext_cal.CAL")
+
+        # Complete-analysis summary shows CSV export buttons when no .CAL/.NLB files were loaded.
+        self.window.load_example()
+        result = {"efficiency": [{"energy_keV": 100.0, "sample_efficiency": 0.01, "sample_relative_uncertainty_percent_legacy": 3.0}],
+                  "summing": [{"nuclide": "CO-60", "energy_keV": 1173.2, "activity_multiplier": 1.1, "status": "candidate"}],
+                  "output_directory": str(self.root)}
+        with patch("effsuite.gui.QApplication.platformName", return_value="windows"):
+            self.window.show_complete_analysis_summary(result)
+            dialogs = self.window.findChildren(QDialog)
+            self.assertTrue(dialogs)
+            dialog = dialogs[-1]
+            texts = [b.text() for b in dialog.findChildren(QPushButton)]
+            self.assertIn("Export sample efficiency (.csv)…", texts)
+            self.assertIn("Export summing factors (.csv)…", texts)
+            dialog.close()

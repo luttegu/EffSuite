@@ -2172,7 +2172,10 @@ class MainWindow(QMainWindow):
         bl.setSpacing(4)
         t = QLabel("<b>Complete analysis finished</b>")
         t.setStyleSheet(f"font-size:12pt;color:{theme.SUCCESS_TEXT};")
-        d = QLabel("Both output files are calculated and ready to export.")
+        has_cal_export = bool((result.get("genie_exports") or {}).get("cal")) or bool(self.calibration_template)
+        has_sum_export = bool((result.get("genie_exports") or {}).get(self.summing_source))
+        d = QLabel("Both output files are calculated and ready to export." if (has_cal_export and has_sum_export)
+                   else "Both results are calculated and ready to export.")
         d.setStyleSheet(f"color:{theme.TEXT};")
         bl.addWidget(t)
         bl.addWidget(d)
@@ -2185,8 +2188,12 @@ class MainWindow(QMainWindow):
         cal_sw = "GammaVision" if cal_is_gv else "Genie 2000"
         cal_ext = ".EFT" if cal_is_gv else ".CAL"
         row1 = QHBoxLayout()
-        info1 = QLabel(f"<b>1. Sample efficiency ({cal_sw} {cal_ext})</b><br><span style='color:{theme.TEXT_SECONDARY};font-size:9pt;'>Transferred efficiency calibration for the sample geometry</span>")
-        btn1 = with_icon(set_role(QPushButton(f"Export sample {cal_ext} ({cal_sw})…"), "tinted"), SAVE)
+        if has_cal_export:
+            info1 = QLabel(f"<b>1. Sample efficiency ({cal_sw} {cal_ext})</b><br><span style='color:{theme.TEXT_SECONDARY};font-size:9pt;'>Transferred efficiency calibration for the sample geometry</span>")
+            btn1 = with_icon(set_role(QPushButton(f"Export sample {cal_ext} ({cal_sw})…"), "tinted"), SAVE)
+        else:
+            info1 = QLabel(f"<b>1. Sample efficiency (CSV)</b><br><span style='color:{theme.TEXT_SECONDARY};font-size:9pt;'>Transferred efficiency calibration (no .CAL / .EFT template loaded)</span>")
+            btn1 = with_icon(set_role(QPushButton("Export sample efficiency (.csv)…"), "tinted"), SAVE)
         btn1.clicked.connect(self.export_calibration)
         info1.setWordWrap(True)
         row1.addWidget(info1, 1)
@@ -2202,8 +2209,12 @@ class MainWindow(QMainWindow):
         lib_ext = ".LIB" if lib_is_gv else (".NLB" if self.summing_source=="nlb" else ".CTF")
         kind_name = f"nuclide library ({lib_sw} {lib_ext})" if self.summing_source=="nlb" else "certificate (Genie 2000 .CTF)"
         desc_sum = "Yields P / C corrected for cascade coincidence summing" if self.summing_source=="nlb" else "Emission rates R / C corrected for cascade coincidence summing"
-        info2 = QLabel(f"<b>2. Corrected {kind_name}</b><br><span style='color:{theme.TEXT_SECONDARY};font-size:9pt;'>{desc_sum}</span>")
-        btn2 = with_icon(set_role(QPushButton(f"Export corrected {lib_ext} ({lib_sw})…"), "tinted"), SAVE)
+        if has_sum_export:
+            info2 = QLabel(f"<b>2. Corrected {kind_name}</b><br><span style='color:{theme.TEXT_SECONDARY};font-size:9pt;'>{desc_sum}</span>")
+            btn2 = with_icon(set_role(QPushButton(f"Export corrected {lib_ext} ({lib_sw})…"), "tinted"), SAVE)
+        else:
+            info2 = QLabel(f"<b>2. Coincidence summing factors (CSV)</b><br><span style='color:{theme.TEXT_SECONDARY};font-size:9pt;'>TCS correction factors C and u(C) (no .NLB / .LIB / .CTF file loaded)</span>")
+            btn2 = with_icon(set_role(QPushButton("Export summing factors (.csv)…"), "tinted"), SAVE)
         btn2.clicked.connect(lambda:self.export_genie(self.summing_source))
         info2.setWordWrap(True)
         row2.addWidget(info2, 1)
@@ -2296,11 +2307,18 @@ class MainWindow(QMainWindow):
             if kind=="cal":
                 ready = bool(self.transfer_result)
                 why = "Calculate the efficiency transfer first"
+                has_cal = bool(self.calibration_template) or bool((self.transfer_result or {}).get("genie_exports", {}).get("cal"))
+                button.setText("Export sample efficiency (.csv)…" if (ready and not has_cal)
+                               else "Export sample efficiency (.CAL / .EFT)…")
             else:
                 source = self.summing_source if kind=="summing" else kind
-                ready = bool(self.summing_result and (self.library_file if source=="nlb" else self.certificate_file))
-                why = ("Open the "+("library (.NLB / .LIB)" if source=="nlb" else "certificate (.CTF)")
-                       +" and calculate coincidence summing first")
+                has_file = bool(self.library_file if source=="nlb" else self.certificate_file)
+                ready = bool(self.summing_result)
+                why = "Calculate coincidence summing first"
+                if ready and not has_file:
+                    button.setText("Export summing factors (.csv)…")
+                else:
+                    button.setText("Export corrected "+("certificate (.CTF)…" if source=="ctf" else "library (.NLB / .LIB)…"))
             button.setEnabled(ready)
             button.setToolTip("" if ready else why)
     def populate_summing(self):
@@ -2340,21 +2358,30 @@ class MainWindow(QMainWindow):
                 table.setItem(i, 3, u_item)
                 table.setItem(i, 4, ast_item)
         self._sync_export_buttons()
-    def _ask_new_export_path(self, title, default_path, extension, description, allow_csv=False):
+    def _ask_new_export_path(self, title, default_path, extension, description, allow_csv=False, csv_first=False):
         """Ask where to save an export. Only the file's real format is offered.
 
         Returns the chosen path, or None when the user cancels. Existing files
         are refused (exports never overwrite a file).
         """
-        filters = f"{description} (*{extension})"+(";;CSV (*.csv)" if allow_csv else "")
+        if extension.lower()==".csv":
+            filters = "CSV (*.csv)"
+        elif allow_csv and csv_first:
+            filters = f"CSV (*.csv);;{description} (*{extension})"
+        else:
+            filters = f"{description} (*{extension})"+(";;CSV (*.csv)" if allow_csv else "")
         # We check for existing files ourselves: Qt's "Replace?" question would
         # be misleading because the export never overwrites a file.
-        filename, _ = QFileDialog.getSaveFileName(self, title, default_path, filters, options=QFileDialog.Option.DontConfirmOverwrite)
+        filename, selected_filter = QFileDialog.getSaveFileName(self, title, default_path, filters, options=QFileDialog.Option.DontConfirmOverwrite)
         if not filename:
             return None
         path = Path(filename)
-        if path.suffix.lower() not in {extension.lower(), ".csv" if allow_csv else extension.lower()}:
-            path = path.with_suffix(extension)
+        allowed = {extension.lower()}
+        if allow_csv:
+            allowed.add(".csv")
+        if path.suffix.lower() not in allowed:
+            default_ext = ".csv" if (allow_csv and "*.csv" in (selected_filter or "").lower()) or extension.lower()==".csv" else extension
+            path = path.with_suffix(default_ext)
         if path.exists():
             self.error(f"{path.name} already exists. Choose a new file name; exports never overwrite a file.")
             return None
@@ -2379,19 +2406,23 @@ class MainWindow(QMainWindow):
         stem = Path(self.calibration_template).stem if self.calibration_template else "sample_efficiency"
         verified = (self.transfer_result.get("genie_exports") or {}).get("cal")
         # The format follows the template file (.CAL = Genie 2000, .EFT = GammaVision).
+        # When no template was loaded (e.g. built-in example or CSV/manual table), default to CSV.
+        csv_first = not verified and not self.calibration_template
         if verified:
             extension = Path(verified["file"]).suffix.upper()
         else:
             extension = ".EFT" if Path(self.calibration_template or "").suffix.lower()==".eft" else ".CAL"
         description = "GammaVision efficiency" if extension==".EFT" else "Genie 2000 calibration"
-        path = self._ask_new_export_path(f"Export sample efficiency calibration ({description})",
-                                         str(default_dir/(stem+"_sample"+extension)), extension, description, allow_csv=True)
+        default_ext = ".csv" if csv_first else extension
+        path = self._ask_new_export_path(f"Export sample efficiency calibration ({'CSV' if csv_first else description})",
+                                         str(default_dir/(stem+"_sample"+default_ext)), extension, description,
+                                         allow_csv=True, csv_first=csv_first)
         if path is None:
             return
         if path.suffix.lower()==".csv":
             import csv
             try:
-                with open(path, "w", newline="") as f:
+                with open(path, "w", newline="", encoding="utf-8") as f:
                     writer = csv.writer(f)
                     writer.writerow(["energy_keV", "efficiency", "u_rel_percent"])
                     for row in self.transfer_result["efficiency"]:
@@ -2399,7 +2430,8 @@ class MainWindow(QMainWindow):
             except OSError as exc:
                 self.error(f"Could not write {path.name}: {exc}")
                 return
-            self.status.setText("Exported "+str(path))
+            self.status.setText(f"Exported {path.name}")
+            self.append_log(f"Exported {path}")
             return
         if verified:
             self._copy_verified(self.transfer_result, "cal", path)
@@ -2413,10 +2445,30 @@ class MainWindow(QMainWindow):
         self.start_task(lambda log:export_copy(source, path,
                                                self.transfer_result, "cal"), lambda r:self.status.setText(f"{label(source)} calibration exported to {path.name}"))
     def export_genie(self, kind, *unused):
-        """Save the corrected library or certificate (copy of the verified export)."""
+        """Save the corrected library/certificate, or summing factors as CSV when no source file was loaded."""
+        if not self.summing_result:
+            self.error("Calculate coincidence summing first.")
+            return
         source = self.library_file if kind=="nlb" else self.certificate_file
-        if not source or not self.summing_result:
-            self.error("Open the source Genie/GammaVision file and calculate its nuclides first.")
+        default_dir = documents("Export")
+        default_dir.mkdir(parents=True, exist_ok=True)
+        if not source:
+            path = self._ask_new_export_path("Export coincidence summing factors (CSV)",
+                                             str(default_dir/"summing_factors.csv"), ".csv", "CSV")
+            if path is None:
+                return
+            import csv
+            columns = ["nuclide", "energy_keV", "activity_multiplier", "status", *tcs_uncertainty.FIELDS]
+            try:
+                with open(path, "w", newline="", encoding="utf-8") as f:
+                    writer = csv.DictWriter(f, fieldnames=columns)
+                    writer.writeheader()
+                    writer.writerows({key: row.get(key) for key in columns} for row in self.summing_result["summing"])
+            except OSError as exc:
+                self.error(f"Could not write {path.name}: {exc}")
+                return
+            self.status.setText(f"Exported {path.name}")
+            self.append_log(f"Exported {path}")
             return
         verified = (self.summing_result.get("genie_exports") or {}).get(kind)
         if not verified:
@@ -2425,8 +2477,6 @@ class MainWindow(QMainWindow):
         extension = Path(verified["file"]).suffix.upper()
         description = {".LIB":"GammaVision Library", ".NLB":"Genie 2000 Library",
                        ".CTF":"Genie 2000 Certificate"}.get(extension, "Corrected file")
-        default_dir = documents("Export")
-        default_dir.mkdir(parents=True, exist_ok=True)
         path = self._ask_new_export_path(f"Export corrected {description} ({extension})",
                                          str(default_dir/(Path(source).stem+"_corrected"+extension)), extension, description)
         if path is not None:
