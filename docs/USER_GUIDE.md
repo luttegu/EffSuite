@@ -268,8 +268,11 @@ the Genie CAM components registered. EffSuite tries the installed 32-bit and
   never overwritten.
 * **In the GUI.** The calculation itself exports the corrected files into its
   result folder. The **Export** buttons then copy that verified file to
-  the place you choose. They stay greyed out until that file exists; their
-  tooltip says what is missing.
+  the place you choose. When no vendor template (`.CAL` / `.EFT`) or source
+  file (`.NLB` / `.LIB` / `.CTF`) was loaded — for example with the built-in
+  example, a CSV calibration or typed nuclides — the buttons export CSV files
+  instead (`*_sample.csv`, `summing_factors.csv`). They stay greyed out until
+  the calculation finishes; their tooltip says what is missing.
 * **`.CAL` template.** A `.CAL` export needs a vendor `.CAL` template with
   the same number of points as the transferred calibration. A `.CAL` imported
   as the reference supplies it; for a text/CSV calibration the GUI asks for
