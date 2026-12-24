@@ -1,5 +1,9 @@
 # Release Notes
 
+## EffSuite 2026.12.24 (December 2026)
+
+- **CSV export in the GUI without vendor templates.** When no `.CAL` / `.EFT` template or `.NLB` / `.LIB` / `.CTF` source file is loaded (such as the built-in example, a pasted/CSV calibration, or typed nuclides), the GUI export buttons and the complete-analysis summary dialog now switch to CSV export (`*_sample.csv` and `summing_factors.csv`) instead of staying disabled or requiring a vendor template. Omitting the file extension in the save dialog now uses the selected file filter. Engines and calculation results are unchanged.
+
 ## EffSuite 2026.12.17 (December 2026)
 
 - **Well calculations about 3.5 times faster (Windows).** The Windows `raytrace` program spent about 80 % of its time in the `exp` and `expm1` functions of the MinGW-w64 C library, which use slow x87 code (25–37 ns per call). It now links the musl libc versions (`assets/engines/well/source/exp_musl.c`, MIT licence). `exp` is as accurate as before (0.506 ulp against 0.501 ulp), `expm1` more accurate (0.78 ulp against 1.8 ulp). Well detector W1, complete analysis: 3.4 s instead of 12.7 s. Results change only at rounding level: correction factors and transferred efficiencies by at most 4.5·10⁻¹⁶ relative. Cylinder and Marinelli results are unchanged. On Linux, where the well ray tracing runs in Python, nothing changes.
